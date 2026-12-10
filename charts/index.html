@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Музыкальные чарты — Nikita Sinopalnikov</title>
+<meta name="description" content="Музыкальные чарты Apple Music, Spotify, Shazam, Яндекс Музыки и VK Музыки: позиции, изменение места и пик трека по регионам.">
+<meta name="author" content="Nikita Sinopalnikov">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://nikita-sinopalnikov-marketer.ru/charts/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nikita Sinopalnikov">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Музыкальные чарты">
+<meta property="og:description" content="Музыкальные чарты Apple Music, Spotify, Shazam, Яндекс Музыки и VK Музыки: позиции, изменение места и пик трека по регионам.">
+<meta property="og:url" content="https://nikita-sinopalnikov-marketer.ru/charts/">
+<meta property="og:image" content="https://nikita-sinopalnikov-marketer.ru/charts/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Музыкальные чарты. By Nikita Sinopalnikov">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Музыкальные чарты">
+<meta name="twitter:description" content="Музыкальные чарты Apple Music, Spotify, Shazam, Яндекс Музыки и VK Музыки: позиции, изменение места и пик трека по регионам.">
+<meta name="twitter:image" content="https://nikita-sinopalnikov-marketer.ru/charts/og.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* Стиль взят с nikita-sinopalnikov-marketer.ru: белый фон, чёрный #0B0B0C, оранжевый #FF5B1F,
+   заголовки Unbounded 600 с плотным трекингом, текст Golos Text, подписи капсом с разрядкой,
+   чипсы-пилюли (активная — чёрная), плитки с радиусом 14px, чередование белых и чёрных блоков. */
+:root{--white:#FFFFFF;--black:#0B0B0C;--orange:#FF5B1F;--acc:#CC3F0A;--grey:#6B6B70;--line:#E4E4E6;--soft:#F4F4F5;
+  --bg:var(--white);--fg:var(--black);--mut:var(--grey);--rule:var(--line);
+  --up:#13834a;--down:#CC3F0A;
+  --f-disp:"Unbounded","Arial Black",sans-serif;--f-body:"Golos Text","Segoe UI",Arial,sans-serif;color-scheme:light}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--white);color:var(--black);font:16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:24px}
+.band{padding-block:clamp(40px,6vw,72px)}
+.lbl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;margin:0 0 14px}
+h1{font-family:var(--f-disp);font-weight:600;font-size:clamp(34px,6vw,72px);line-height:1;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1 span{color:var(--orange)}
+h2{font-family:var(--f-disp);font-weight:600;font-size:clamp(26px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.lead{margin:0 0 24px;font-size:17px;color:var(--mut);max-width:40em}
+/* верхняя полоса */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-disp);font-weight:600;font-size:16px;letter-spacing:-.02em}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--black);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;position:relative}
+.logo i::after{content:"";position:absolute;right:4px;bottom:5px;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.top nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.top nav a{text-decoration:none;font-size:14px;font-weight:600;padding:10px 14px;border-radius:20px;border:1px solid transparent;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{border-color:var(--line)}
+.top nav .cta{background:var(--orange);color:var(--black)}
+/* шапка */
+.hero{padding-block:56px 36px}
+.hero .lead{margin-top:22px;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:40px}
+.stat{display:flex;flex-direction:column;gap:6px;padding:18px 16px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:var(--f-disp);font-weight:600;font-size:clamp(18px,1.9vw,26px);line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat:first-child b{color:var(--acc)}
+.stat i{font-style:normal;font-size:13px;line-height:1.3;color:var(--grey)}
+/* фильтры */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:600 14px/1 var(--f-body);padding:10px 14px;border-radius:20px;border:1px solid var(--line);background:var(--white);color:var(--black);cursor:pointer;min-height:44px;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--black)}
+.chip[aria-pressed="true"]{background:var(--black);color:var(--white);border-color:var(--black)}
+.chip sup{font-size:11px;margin-left:3px;opacity:.6}
+.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.filters label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:600}
+select,input{font:16px var(--f-body);letter-spacing:0;text-transform:none;color:var(--black);background:var(--soft);border:1px solid transparent;border-radius:14px;padding:10px 14px;min-height:46px;width:100%}
+select:hover,input:hover{border-color:var(--line)}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;font-size:14px;color:var(--grey)}
+button{font:600 14px var(--f-body);cursor:pointer;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--white);color:var(--black);padding:0 16px}
+button:hover{border-color:var(--black)}
+.demo{display:none;background:var(--soft);border-left:3px solid var(--orange);border-radius:4px 14px 14px 4px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+/* ТОП-3 */
+.inv{background:var(--black);color:var(--white);--mut:#9A9AA0;--rule:#2A2A2D;--acc:var(--orange)}
+.tops{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.tcard{background:#17171A;outline:1px solid #2A2A2D;outline-offset:-1px;border-radius:14px;padding:18px}
+.tcard h3{margin:0;font-family:var(--f-disp);font-weight:600;font-size:16px;letter-spacing:-.01em}
+.tcard small{color:var(--mut);font-size:13px}
+.tcard ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.tcard li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding-top:10px;border-top:1px solid #2A2A2D}
+.medal{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-disp);font-weight:600;font-size:16px;background:#2A2A2D;color:#fff}
+li:first-child .medal{background:var(--orange);color:var(--black)}
+.tt{font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ta{color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.days{font-size:12px;font-weight:600;white-space:nowrap;padding:6px 10px;border-radius:20px;border:1px solid #2A2A2D;color:var(--mut)}
+.days.on{background:var(--white);color:var(--black);border-color:var(--white)}
+/* таблица */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:600;text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover{background:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.pos{font-family:var(--f-disp);font-weight:600;font-size:18px;width:64px}
+.mv{font-size:13px;font-weight:600;white-space:nowrap}.mv.u{color:var(--up)}.mv.d{color:var(--down)}.mv.s{color:var(--grey)}
+.mv.e{background:var(--orange);color:var(--black);padding:3px 8px;border-radius:20px;font-size:12px}
+.src{font-size:13px;color:var(--grey);white-space:nowrap}
+.empty{padding:48px 10px;text-align:center;color:var(--grey)}
+.more{display:flex;justify-content:center;margin-top:20px}
+table.one tr>:nth-child(6),table.nost tr>:nth-child(8){display:none}
+/* бот */
+.bgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px 56px;align-items:start}
+.feat{list-style:none;padding:0;margin:0 0 24px;counter-reset:d}
+.feat li{position:relative;padding:11px 0 11px 34px;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
+.feat li::before{counter-increment:d;content:counter(d,decimal-leading-zero);position:absolute;left:0;top:13px;font-size:12px;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums}
+.chat{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:8px;font-size:15px;max-width:420px}
+.msg{background:var(--white);border-radius:14px 14px 14px 4px;padding:10px 12px}
+.msg.me{background:var(--black);color:#fff;border-radius:14px 14px 4px 14px;justify-self:end}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.plan{background:var(--soft);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.plan.best{background:var(--orange)}
+.plan.dark{background:var(--black);color:#fff}
+.plan h3{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.plan .price{font-family:var(--f-disp);font-weight:600;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.1;white-space:nowrap;margin-top:auto}
+.plan small{font-size:13px;opacity:.75}
+.tag{align-self:flex-start;background:var(--black);color:#fff;font-size:12px;font-weight:600;border-radius:20px;padding:5px 11px}
+.free{margin-top:14px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:24px;background:var(--black);color:#fff;text-decoration:none;font-weight:600}
+.btn::after{content:"→";width:28px;height:28px;border-radius:50%;background:var(--orange);color:var(--black);display:grid;place-items:center;margin-right:-12px}
+/* о данных */
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.about p{margin:0;padding:16px 0;border-top:1px solid var(--line)}
+.about b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+footer{padding-block:36px;border-top:1px solid var(--line);color:var(--grey);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer b{color:var(--black)}
+footer .legal{flex-basis:100%;font-size:13px}footer .legal a{color:var(--grey);text-underline-offset:3px}footer .legal a:hover{color:var(--black)}
+@media(max-width:1000px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:last-child{grid-column:1/-1}.bgrid,.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wrap{padding-inline:16px}.filters{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:minmax(0,1fr)}
+  .top nav{margin-left:0}.top nav a:not(.cta){display:none}.stats{grid-template-columns:minmax(0,1fr)}.stat{border-left:0;padding-left:0;border-top:1px solid var(--line)}.stat:first-child{border-top:0}
+  .mob thead{display:none}.mob tr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;column-gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .mob td{border:0;padding:0;grid-column:2;font-size:13px;color:var(--grey)}
+  .mob td.pos{grid-column:1;grid-row:1/span 4;font-size:18px;color:var(--black);text-align:left}
+  .mob td:nth-child(2){grid-column:3;grid-row:1}.mob td:nth-child(3){grid-row:1;font-size:15px;color:var(--black)}
+  .mob td:nth-child(7),.mob td:nth-child(8){display:none}.mob td.empty{grid-column:1/-1}}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-block:28px 24px}
+.ctl .chips{margin:0;flex:0 1 auto;max-width:100%}
+a.by{font-weight:600;color:var(--black);text-decoration:none;display:inline-block;padding-block:10px 4px;border-bottom:2px solid var(--orange)}
+.ctl select{width:auto;min-width:180px;font-weight:600}
+.ctl label{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:600}
+.cap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.cap h2{margin:0}.cap small{color:var(--mut);font-size:14px}
+.tops3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tops3 .t{background:#17171A;outline:1px solid #2A2A2D;outline-offset:-1px;border-radius:14px;padding:18px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center}
+.tops3 .t:first-child{background:var(--orange);color:var(--black);outline:0}
+.tops3 .t:first-child .medal{background:var(--black);color:#fff}.tops3 .t:first-child .ta{color:rgba(11,11,12,.7)}
+.tops3 .t:first-child .days.on{background:var(--black);color:#fff;border-color:var(--black)}
+.tops3 .medal{width:48px;height:48px;font-size:20px}
+.tops3 .tt{font-size:17px}.tops3 .days{justify-self:start;grid-column:2;margin-top:-6px}
+.fn{font-size:13px;color:var(--mut);margin:14px 0 0}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;min-height:44px;font-family:var(--f-disp);font-weight:600;font-size:clamp(16px,1.6vw,20px);letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary .chev{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--black);font-family:var(--f-body);font-size:16px;transition:transform .25s}
+details[open] summary .chev{transform:rotate(180deg);background:var(--black);color:#fff}
+details .body{padding:0 0 20px;max-width:70ch}
+details .body p{margin:0 0 8px}
+.kv{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:10px}
+.kv b{font-family:var(--f-disp);font-weight:600;font-size:22px;letter-spacing:-.02em;display:block;line-height:1.1}
+.kv i{font-style:normal;font-size:13px;color:var(--grey)}
+@media(max-width:800px){.tops3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ctl select{width:100%}.ctl label{width:100%;flex-direction:column;align-items:stretch}}
+/* строки чарта в духе Billboard */
+.chead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--grey);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.chead #capDate{font-weight:600;color:var(--black);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.chart{list-style:none;margin:0;padding:0}
+.row{border-bottom:1px solid var(--line)}
+.rbtn{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:72px 64px 56px minmax(0,1fr) auto 44px;gap:14px;align-items:center;padding:10px 0;min-height:84px}
+.rbtn:hover{background:var(--soft)}
+.rbtn:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.num{font-family:var(--f-disp);font-weight:600;font-size:28px;letter-spacing:-.03em;text-align:center;align-self:stretch;display:grid;place-items:center;border-radius:10px}
+.row.first .num{background:var(--orange)}
+.cov{width:64px;height:64px;border-radius:8px;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;color:#B5B5BA;font-size:22px;overflow:hidden}
+.cov img{width:100%;height:100%;object-fit:cover;display:block}
+.trend{display:grid;place-items:center;font-size:13px;font-weight:600;text-align:center;line-height:1.1}
+.trend .a{font-size:20px;line-height:1}
+.trend.u{color:var(--up)}.trend.d{color:var(--down)}.trend.s{color:#B5B5BA}
+.badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:20px;background:var(--orange);color:var(--black)}
+.badge.re{background:var(--black);color:#fff}
+.ti{min-width:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.ti small{font-size:14px!important}
+.lhead{display:grid;grid-template-columns:72px 64px 56px minmax(0,1fr) auto 44px;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:600}
+.lhead .ti{display:grid}.lhead .ti span{font-size:12px}
+footer .wrap{align-items:center}
+.top-by{margin-left:auto;font-size:14px;padding-block:6px 2px!important}
+@media(max-width:600px){.top .wrap{flex-wrap:nowrap;gap:10px}.logo{font-size:13px;gap:8px}.logo i{width:28px;height:28px;flex:none}.top-by{font-size:11px;white-space:nowrap}}
+.lhead .nums{visibility:hidden}
+.ti b{display:block;font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ti span{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ti small{display:block;font-size:13px;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nums{display:grid;grid-template-columns:auto auto;gap:2px 12px;align-items:baseline;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.nums b{font-size:15px;color:var(--black);letter-spacing:0;font-variant-numeric:tabular-nums;text-align:right;min-width:2ch}
+.tog{width:36px;height:36px;border-radius:50%;background:var(--orange);color:var(--black);display:grid;place-items:center;font-size:16px;transition:transform .25s}
+.row.open .tog{transform:rotate(180deg);background:var(--black);color:#fff}
+.det{background:var(--black);color:#fff;padding:28px clamp(16px,4vw,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.det[hidden]{display:none}
+.box{border:1px solid #2A2A2D;border-radius:14px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:150px}
+.box h4{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9A9AA0;font-weight:600}
+.box .v{font-family:var(--f-disp);font-weight:600;font-size:clamp(34px,4vw,52px);line-height:1;color:var(--orange);letter-spacing:-.03em}
+.box .lock{display:block}
+.box small{font-size:13px;color:#9A9AA0}
+.box.on{border-color:var(--orange)}
+.box.locked{position:relative;cursor:help}
+.box.locked:hover,.box.locked:focus-visible{border-color:#9A9AA0}
+.tipx{position:absolute;left:50%;bottom:calc(100% + 10px);z-index:5;width:max-content;max-width:min(300px,80vw);padding:12px 14px;border-radius:10px;background:var(--white);color:var(--black);font-size:13px;line-height:1.4;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translate(-50%,4px);transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.tipx::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--white)}
+.tipx{display:none}.box.locked:hover .tipx,.box.locked:focus .tipx{display:block;opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(max-width:600px){.tipx{max-width:240px}}
+.dnote{grid-column:1/-1;font-size:13px;color:#9A9AA0;margin:4px 0 0}
+@media(max-width:800px){.det{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rbtn{grid-template-columns:44px 52px minmax(0,1fr) 36px;gap:10px;min-height:72px}
+  .num{font-size:20px}.cov{width:52px;height:52px}
+  .trend{grid-column:1;grid-row:2;font-size:11px}.trend .a{font-size:15px}
+  .nums{grid-column:3;grid-row:2;display:flex;gap:4px 12px;flex-wrap:wrap;font-size:11px}.nums b{font-size:13px;min-width:0}
+  .tog{grid-column:4;grid-row:1;width:32px;height:32px}.ti{display:block}.lhead{display:none}.ti b{font-size:15px}.ti span{font-size:14px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><i>№1</i>Музыкальные чарты</a>
+  <a class="by top-by" href="https://nikita-sinopalnikov-marketer.ru/">by Nikita Sinopalnikov</a>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <div class="ctl">
+    <div class="chips" id="chips" role="group" aria-label="Стриминговый сервис"></div>
+    <label id="regWrap" hidden>Регион <select id="fCountry"></select></label>
+  </div>
+  <div class="demo" id="demo">Это демо-данные для просмотра оформления. Настоящие чарты появятся, когда в странице будет указан адрес API.</div>
+</div></section>
+
+<section style="padding-bottom:64px"><div class="wrap">
+  <div class="chead"><span id="capDate"></span><span class="hint">Нажмите на строку, чтобы открыть подробности</span></div>
+  <div class="lhead" aria-hidden="true"><span></span><span></span><span></span><span class="ti"><span>Трек</span><span>Артист</span><span>Лейбл</span></span><span class="nums"><span>Прошл.</span><b>00</b><span>Пик</span><b>00</b></span><span></span></div>
+  <ol class="chart" id="chart"></ol>
+  <div class="more"><button id="more" type="button" hidden>Показать ещё</button></div>
+</div></section>
+
+<section class="band" id="about" style="background:var(--soft)"><div class="wrap">
+  <h2>О данных</h2>
+  <div style="margin-top:20px">
+    <details><summary>Старт сбора статистики<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
+      <div class="kv"><span><b>10.12.2026</b><i>начало сбора</i></span><span><b id="upd">…</b><i>последнее обновление, МСК</i></span></div>
+      <p>Чарты обновляются по мере выхода новых версий: VK Музыка примерно раз в 4 часа, остальные сервисы раз в сутки.</p>
+    </div></details>
+    <details><summary>Охват<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
+      <div class="kv"><span><b id="cnt">…</b><i>чартов на сайте</i></span><span><b id="regs">…</b><i>регионов</i></span><span><b id="svc">…</b><i>сервисов</i></span></div>
+      <p id="svcList"></p>
+    </div></details>
+    <details><summary>Источники<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
+      <p>Все позиции взяты из открытых источников: публичных чартов и плейлистов Apple Music, Spotify, Shazam, Яндекс Музыки и VK Музыки. Лейблы определяются по открытым данным Deezer и Apple Music.</p>
+    </div></details>
+    <details><summary>Правообладатели<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
+      <p>Сайт не связан с Apple, Spotify, Shazam, Яндексом, VK и Deezer. Названия сервисов и треков принадлежат их владельцам.</p>
+    </div></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><b>Музыкальные чарты</b> · статистика с 10.12.2026</span>
+  <span id="fupd"></span>
+  <a class="by" href="https://nikita-sinopalnikov-marketer.ru/">by Nikita Sinopalnikov</a>
+  <span class="legal"><a href="/legal/privacy/">Политика конфиденциальности</a></span>
+</div></footer>
+
+<script>
+{
+/* ===== Настройки ===== */
+// Адрес веб-приложения Apps Script (…/exec). Пусто — показываются демо-данные.
+const API_URL = '';
+const DEFAULT = ['vk_music','ru'];   // что открыто при первом заходе
+/* ===================== */
+
+const PLAT={vk_music:'VK Музыка',yandex_music:'Яндекс Музыка',apple_music:'Apple Music',spotify:'Spotify',shazam:'Shazam'};
+const PLAT_ORDER=['vk_music','yandex_music','apple_music','spotify','shazam'];
+const CTRY={ru:'Россия',cis:'СНГ',kz:'Казахстан',by:'Беларусь',ua:'Украина',uz:'Узбекистан',kg:'Киргизия',tj:'Таджикистан',tm:'Туркменистан',md:'Молдова',am:'Армения',az:'Азербайджан',ge:'Грузия',global:'Мир'};
+const CTRY_ORDER=Object.keys(CTRY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=s=>{const m=String(s||'').match(/^(\d{4})-(\d\d)-(\d\d)(?:[ T](\d\d:\d\d))?/);return m?`${m[3]}.${m[2]}.${m[1]}${m[4]?' '+m[4]:''}`:String(s||'')};
+const plural=(n,a,b,c)=>{const k=n%10,h=n%100;return k===1&&h!==11?a:k>=2&&k<=4&&(h<12||h>14)?b:c};
+const byOrder=(ord)=>(a,b)=>(ord.indexOf(a)+1||99)-(ord.indexOf(b)+1||99);
+
+let DATA={sources:[]},plat='',ctry='',shown=100;
+
+function demo(){
+  const srcs=[['vk_music','ru'],['vk_music','kz'],['vk_music','by'],['yandex_music','ru'],['apple_music','ru'],['apple_music','kz'],['spotify','kz'],['shazam','ru']];
+  let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const labels=['Лейбл А','Лейбл Б','Лейбл В','Лейбл Г',''];
+  return {updated:'2026-12-11T12:00:00+03:00',stats_from:'2026-12-10',sources:srcs.map(([p,c])=>({platform:p,country:c,chart:'top',chart_date:'2026-12-11',
+    rows:Array.from({length:100},(_,i)=>{const t=1+Math.floor(r()*80);const prev=r()<.15?null:Math.max(1,i+1+Math.round((r()-.5)*10));
+      return [i+1,prev,null,'Трек '+t,'Артист '+(1+t%30),labels[t%5],null,i<3&&r()<.5?1+Math.floor(r()*3):null,'',prev==null?(r()<.5?'new':'re'):null]})}))};
+}
+
+// Запрос к API: JSON, а если браузер не пустил — JSONP.
+function api(params){
+  const url=API_URL+(API_URL.includes('?')?'&':'?')+new URLSearchParams(params).toString();
+  return fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>new Promise((ok,fail)=>{
+    const cb='__charts'+Date.now()+Math.floor(Math.random()*1e6);const s=document.createElement('script');
+    window[cb]=d=>{delete window[cb];s.remove();ok(d)};
+    s.onerror=()=>{delete window[cb];s.remove();fail(new Error('load'))};
+    s.src=url+'&callback='+cb;document.body.appendChild(s);
+  }));
+}
+
+let DEMO=null;
+function load(){
+  if(!API_URL){DEMO=demo();start({...DEMO,sources:DEMO.sources.map(({rows,...m})=>m)},true);return}
+  api({}).then(d=>start(d,false)).catch(()=>{start({sources:[]},false);$('chart').innerHTML='<li class="empty">Не удалось загрузить данные</li>'});
+}
+
+// Строки чарта подгружаются только для выбранного сервиса и региона.
+const ROWS={};
+function rowsFor(p,c){
+  const k=p+'|'+c;
+  if(ROWS[k])return Promise.resolve(ROWS[k]);
+  const got=DEMO?Promise.resolve({source:DEMO.sources.find(s=>s.platform===p&&s.country===c)}):api({platform:p,country:c});
+  return got.then(d=>(ROWS[k]=(d.source&&d.source.rows)||[]));
+}
+
+const plats=()=>[...new Set(DATA.sources.map(s=>s.platform))].sort(byOrder(PLAT_ORDER));
+const ctrs=p=>DATA.sources.filter(s=>s.platform===p).map(s=>s.country).sort(byOrder(CTRY_ORDER));
+
+function start(d,isDemo){
+  DATA=d&&d.sources?d:{sources:[]};$('demo').style.display=isDemo?'block':'none';
+  const S=DATA.sources;
+  $('upd').textContent=d.updated?fmtDate(d.updated):'—';
+  $('fupd').textContent=d.updated?'Обновлено '+fmtDate(d.updated):'';
+  $('cnt').textContent=S.length;
+  $('regs').textContent=new Set(S.map(s=>s.country).filter(c=>c!=='global'&&c!=='cis')).size;
+  $('svc').textContent=plats().length;
+  $('svcList').textContent=plats().map(p=>`${PLAT[p]||p}: ${ctrs(p).map(c=>CTRY[c]||c.toUpperCase()).join(', ')}`).join('. ')+'.';
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('charts-sel'))}catch(e){}
+  const want=saved&&S.some(s=>s.platform===saved[0]&&s.country===saved[1])?saved:DEFAULT;
+  plat=plats().includes(want[0])?want[0]:(plats()[0]||'');
+  ctry=ctrs(plat).includes(want[1])?want[1]:(ctrs(plat)[0]||'');
+  $('chips').innerHTML=plats().map(p=>`<button type="button" class="chip" data-v="${esc(p)}">${esc(PLAT[p]||p)}</button>`).join('');
+  render();
+}
+
+function setPlat(p){
+  if(p===plat)return;plat=p;
+  const cs=ctrs(p);ctry=cs.includes(ctry)?ctry:cs.includes('ru')?'ru':(cs[0]||'');
+  shown=100;render();
+}
+
+function mv(r,s){
+  if(r[1]==null)return DATA.stats_from&&s.chart_date>DATA.stats_from?'<span class="mv e">вход</span>':'<span class="mv s">—</span>';
+  const d=r[1]-r[0];return d>0?`<span class="mv u">↑${d}</span>`:d<0?`<span class="mv d">↓${-d}</span>`:'<span class="mv s">=</span>';
+}
+
+let req=0;
+function render(){
+  for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',String(b.dataset.v===plat));
+  const cs=ctrs(plat);
+  $('fCountry').innerHTML=cs.map(c=>`<option value="${esc(c)}">${esc(CTRY[c]||c.toUpperCase())}</option>`).join('');
+  $('fCountry').value=ctry;$('regWrap').hidden=!plat;
+  try{localStorage.setItem('charts-sel',JSON.stringify([plat,ctry]))}catch(e){}
+  const s=DATA.sources.find(x=>x.platform===plat&&x.country===ctry);
+  $('capDate').textContent=s?`${PLAT[plat]||plat} · ${CTRY[ctry]||ctry} · ${fmtDate(s.chart_date)}`:'';
+  if(!s){draw(null,[]);return}
+  const my=++req;
+  if(!ROWS[plat+'|'+ctry])$('chart').innerHTML='<li class="empty">Загружаем чарт…</li>';
+  rowsFor(plat,ctry).then(rows=>{if(my===req)draw(s,rows)}).catch(()=>{if(my===req){draw(s,[]);$('chart').innerHTML='<li class="empty">Не удалось загрузить чарт</li>'}});
+}
+
+function trend(r){
+  if(r[9]==='new')return '<span class="trend"><span class="badge">Новинка</span></span>';
+  if(r[9]==='re')return '<span class="trend"><span class="badge re">Возврат</span></span>';
+  if(r[1]==null)return '<span class="trend s"><span class="a">–</span></span>';
+  const d=r[1]-r[0];
+  return d>0?`<span class="trend u"><span class="a">↑</span>${d}</span>`:d<0?`<span class="trend d"><span class="a">↓</span>${-d}</span>`:'<span class="trend s"><span class="a">=</span></span>';
+}
+const TIP='<span class="tipx" role="tooltip">Полная история трека: дата и место дебюта, дни в чарте с учётом вылетов и возвращений, дни на первом месте. Будет доступна в Telegram-боте.</span>';
+const LOCK=TIP+'<svg class="lock" width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><rect x="2" y="14" width="26" height="18" rx="4" fill="#FF5B1F"/><path d="M8 14V10a7 7 0 0 1 14 0v4" fill="none" stroke="#FF5B1F" stroke-width="3"/><circle cx="15" cy="23" r="2.5" fill="#0B0B0C"/></svg><small>Скоро</small>';
+function rowHtml(r,i){
+  const cover=/^https:\/\//.test(r[8]||'')?`<img src="${esc(r[8])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+  const days=r[7]?`<div class="box on"><h4>Дней в чарте</h4><div class="v">${r[7]}</div><small>новый трек в ТОП-3</small></div>`:`<div class="box locked" tabindex="0"><h4>Дней в чарте</h4>${LOCK}</div>`;
+  return `<li class="row${r[0]===1?' first':''}" data-i="${i}"><button class="rbtn" type="button" aria-expanded="false" aria-controls="d${i}">
+    <span class="num">${r[0]}</span><span class="cov">${cover||'♪'}</span>${trend(r)}
+    <span class="ti"><b>${esc(r[3])}</b><span>${esc(r[4])}</span><small>${esc(r[5])||'лейбл не найден'}</small></span>
+    <span class="nums"><span>Прошл.</span><b>${r[1]??'—'}</b><span>Пик</span><b>${r[2]??r[0]}</b></span>
+    <span class="tog" aria-hidden="true">↓</span></button>
+    <div class="det" id="d${i}" hidden>
+      <div class="box on"><h4>Пиковое место</h4><div class="v">${r[2]??r[0]}</div><small>с ${esc(fmtDate(DATA.stats_from||''))}</small></div>
+      ${days}
+      <div class="box locked" tabindex="0"><h4>Дебют в чарте</h4>${LOCK}</div>
+      <div class="box locked" tabindex="0"><h4>Дней на №1</h4>${LOCK}</div>
+    </div></li>`;
+}
+let CUR=[];
+function draw(s,all){
+  CUR=all.slice().sort((a,b)=>a[0]-b[0]);
+  $('chart').innerHTML=CUR.length?CUR.slice(0,shown).map(rowHtml).join(''):'<li class="empty">Нет данных по этому чарту</li>';
+  $('more').hidden=CUR.length<=shown;$('more').textContent=`Показать ещё (${Math.max(0,CUR.length-shown)})`;
+}
+$('chart').addEventListener('click',e=>{
+  const b=e.target.closest('.rbtn');if(!b)return;const li=b.parentElement,open=!li.classList.contains('open');
+  li.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));li.querySelector('.det').hidden=!open;
+});
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setPlat(b.dataset.v)});
+$('fCountry').addEventListener('change',e=>{ctry=e.target.value;shown=100;render()});
+$('more').addEventListener('click',()=>{shown+=200;render()});
+load();
+}
+</script>
+</body>
+</html>
