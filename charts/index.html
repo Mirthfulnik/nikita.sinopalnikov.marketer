@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Музыкальные чарты — Nikita Sinopalnikov</title>
-<meta name="description" content="Музыкальные чарты Apple Music, Spotify, Shazam, Яндекс Музыки и VK Музыки: позиции, изменение места и пик трека по регионам.">
+<meta name="description" content="Музыкальные чарты Apple Music, Spotify, Shazam, Яндекс Музыки, VK Музыки, Звука и КИОН Музыки: позиции, изменение места и пик трека по регионам.">
 <meta name="author" content="Nikita Sinopalnikov">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="canonical" href="https://nikita-sinopalnikov-marketer.ru/charts/">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Nikita Sinopalnikov">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Музыкальные чарты">
-<meta property="og:description" content="Музыкальные чарты Apple Music, Spotify, Shazam, Яндекс Музыки и VK Музыки: позиции, изменение места и пик трека по регионам.">
+<meta property="og:description" content="Музыкальные чарты Apple Music, Spotify, Shazam, Яндекс Музыки, VK Музыки, Звука и КИОН Музыки: позиции, изменение места и пик трека по регионам.">
 <meta property="og:url" content="https://nikita-sinopalnikov-marketer.ru/charts/">
 <meta property="og:image" content="https://nikita-sinopalnikov-marketer.ru/charts/og.png">
 <meta property="og:image:type" content="image/png">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Музыкальные чарты. By Nikita Sinopalnikov">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Музыкальные чарты">
-<meta name="twitter:description" content="Музыкальные чарты Apple Music, Spotify, Shazam, Яндекс Музыки и VK Музыки: позиции, изменение места и пик трека по регионам.">
+<meta name="twitter:description" content="Музыкальные чарты Apple Music, Spotify, Shazam, Яндекс Музыки, VK Музыки, Звука и КИОН Музыки: позиции, изменение места и пик трека по регионам.">
 <meta name="twitter:image" content="https://nikita-sinopalnikov-marketer.ru/charts/og.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
@@ -277,10 +277,10 @@ footer .wrap{align-items:center}
       <p id="svcList"></p>
     </div></details>
     <details><summary>Источники<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
-      <p>Все позиции взяты из открытых источников: публичных чартов и плейлистов Apple Music, Spotify, Shazam, Яндекс Музыки и VK Музыки. Лейблы и обложки определяются по открытым данным Deezer, Apple Music, Яндекс Музыки и VK Музыки.</p>
+      <p>Все позиции взяты из открытых источников: публичных чартов и плейлистов Apple Music, Spotify, Shazam, Яндекс Музыки, VK Музыки, Звука и КИОН Музыки. Лейблы и обложки определяются по открытым данным Deezer, Apple Music, Яндекс Музыки и VK Музыки.</p>
     </div></details>
     <details><summary>Правообладатели<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
-      <p>Сайт не связан с Apple, Spotify, Shazam, Яндексом, VK и Deezer. Названия сервисов и треков принадлежат их владельцам.</p>
+      <p>Сайт не связан с Apple, Spotify, Shazam, Яндексом, VK, Звуком, МТС и Deezer. Названия сервисов и треков принадлежат их владельцам.</p>
     </div></details>
   </div>
 </div></section>
@@ -301,8 +301,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycby4TbucLmNF1vDWFG5gygJ_
 const DEFAULT = ['vk_music','ru'];   // что открыто при первом заходе
 /* ===================== */
 
-const PLAT={vk_music:'VK Музыка',yandex_music:'Яндекс Музыка',apple_music:'Apple Music',spotify:'Spotify',shazam:'Shazam'};
-const PLAT_ORDER=['vk_music','yandex_music','apple_music','spotify','shazam'];
+const PLAT={vk_music:'VK Музыка',yandex_music:'Яндекс Музыка',zvuk:'Звук',kion_music:'КИОН Музыка',apple_music:'Apple Music',spotify:'Spotify',shazam:'Shazam'};
+const PLAT_ORDER=['vk_music','yandex_music','zvuk','kion_music','apple_music','spotify','shazam'];
 const CTRY={ru:'Россия',cis:'СНГ',kz:'Казахстан',by:'Беларусь',ua:'Украина',uz:'Узбекистан',kg:'Киргизия',tj:'Таджикистан',tm:'Туркменистан',md:'Молдова',am:'Армения',az:'Азербайджан',ge:'Грузия',global:'Мир'};
 const CTRY_ORDER=Object.keys(CTRY);
 const $=id=>document.getElementById(id);
@@ -314,7 +314,7 @@ const byOrder=(ord)=>(a,b)=>(ord.indexOf(a)+1||99)-(ord.indexOf(b)+1||99);
 let DATA={sources:[]},plat='',ctry='',shown=100;
 
 function demo(){
-  const srcs=[['vk_music','ru'],['vk_music','kz'],['vk_music','by'],['yandex_music','ru'],['apple_music','ru'],['apple_music','kz'],['spotify','kz'],['shazam','ru']];
+  const srcs=[['vk_music','ru'],['vk_music','kz'],['vk_music','by'],['yandex_music','ru'],['zvuk','ru'],['kion_music','ru'],['apple_music','ru'],['apple_music','kz'],['spotify','kz'],['shazam','ru']];
   let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const labels=['Лейбл А','Лейбл Б','Лейбл В','Лейбл Г',''];
   return {updated:'2026-12-11T12:00:00+03:00',stats_from:'2026-12-10',sources:srcs.map(([p,c])=>({platform:p,country:c,chart:'top',chart_date:'2026-12-11',
