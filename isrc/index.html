@@ -57,7 +57,7 @@ h2{font-family:var(--f-disp);font-weight:600;font-size:clamp(24px,3.2vw,40px);li
 form{display:flex;gap:10px;max-width:760px;margin:32px auto 0}
 input{flex:1;font:17px var(--f-body);color:var(--black);background:var(--soft);border:2px solid transparent;border-radius:16px;padding:12px 18px;min-height:58px;width:100%}
 input:hover{border-color:var(--line)}input:focus{outline:0;border-color:var(--black);background:#fff}
-.go{font:600 16px var(--f-body);cursor:pointer;min-height:58px;border-radius:16px;border:0;background:var(--orange);color:var(--black);padding:0 26px;white-space:nowrap}
+.go{font:600 16px var(--f-body);cursor:pointer;min-height:58px;border-radius:16px;border:0;background:var(--orange);color:#fff;padding:0 26px;white-space:nowrap}
 .go:hover{background:var(--black);color:#fff}
 .go[disabled]{opacity:.6;cursor:progress}
 .ex{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px;font-size:14px;color:var(--grey);align-items:center}
@@ -140,11 +140,12 @@ a.by{font-weight:600;color:var(--black);text-decoration:none;border-bottom:2px s
 @media(max-width:600px){.t5h .wrap{padding-block:44px 52px}.t5{flex-basis:78%}.t5go{width:100%;justify-content:center}}
 .top-by{margin-left:auto;font-size:14px;padding-block:6px 2px;white-space:nowrap}
 @media(max-width:640px){.top-by{font-size:11px}}
+.logo .lgo{color:var(--orange);font-weight:inherit}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <h1><a class="logo" href="/isrc/"><i>№1</i><span>Поиск ISRC</span></a></h1>
+  <h1><a class="logo" href="/isrc/"><i>№1</i><span>Поиск <b class="lgo">ISRC</b></span></a></h1>
   <a class="by top-by" href="https://nikita-sinopalnikov-marketer.ru/">by Nikita Sinopalnikov</a>
 </div></header>
 
