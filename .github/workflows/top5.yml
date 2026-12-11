@@ -1,4 +1,4 @@
-# Обновляет сводный ТОП-5 на странице чартов, чтобы его видели поисковики.
+# Обновляет сводный ТОП-5 на странице чартов и блок «ТОП-5 треков СНГ» на главной (/, /en/, /ka/), чтобы его видели поисковики.
 # Нужны секреты репозитория (Settings → Secrets and variables → Actions):
 #   APPS_URL — адрес веб-приложения Apps Script (…/exec)
 #   APPS_KEY — тот же ключ, что API_KEY в свойствах Apps Script
@@ -29,11 +29,11 @@ jobs:
         env:
           APPS_URL: ${{ secrets.APPS_URL || vars.APPS_URL }}
           APPS_KEY: ${{ secrets.APPS_KEY || vars.APPS_KEY }}
-        run: node .github/scripts/top5.js charts/index.html
+        run: node .github/scripts/top5.js charts/index.html index.html en/index.html ka/index.html
       - name: Опубликовать, если изменился
         run: |
-          git diff --quiet && exit 0
+          [ -z "$(git status --porcelain)" ] && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -am "ТОП-5 на $(date -u +%F)"
+          git add -A && git commit -m "ТОП-5 на $(date -u +%F)"
           git push

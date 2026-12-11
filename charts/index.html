@@ -568,7 +568,9 @@ function start(d,isDemo){
   $('svc').textContent=plats().length;
   $('svcList').textContent=plats().map(p=>`${PLAT[p]||p}: ${ctrs(p).map(c=>CTRY[c]||c.toUpperCase()).join(', ')}`).join('. ')+'.';
   let saved=null;try{saved=JSON.parse(localStorage.getItem('charts-sel'))}catch(e){}
-  const want=saved&&S.some(s=>s.platform===saved[0]&&s.country===saved[1])?saved:DEFAULT;
+  let want=saved&&S.some(s=>s.platform===saved[0]&&s.country===saved[1])?saved:DEFAULT;
+  const ureg=new URLSearchParams(location.search).get("region");
+  if(ureg&&S.some(s=>s.country===ureg))want=[S.some(s=>s.platform===want[0]&&s.country===ureg)?want[0]:S.find(s=>s.country===ureg).platform,ureg];
   plat=plats().includes(want[0])?want[0]:(plats()[0]||'');
   ctry=ctrs(plat).includes(want[1])?want[1]:(ctrs(plat)[0]||'');
   $('chips').innerHTML=plats().map(p=>`<button type="button" class="chip" data-v="${esc(p)}">${esc(PLAT[p]||p)}</button>`).join('');

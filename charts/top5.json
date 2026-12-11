@@ -1,0 +1,380 @@
+{
+ "global": [
+  {
+   "track": "Stop The Wedding",
+   "artist": "Ashe",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/556af4b24a45d8fd6912014d706ff7d4/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Snowman",
+   "artist": "Sia",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/41213c7f0cc443663830556afdfda846/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Babydoll",
+   "artist": "Jamie Miller",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1cd86a85a96a4aff4153dbbae008f3eb/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "All I Want For Christmas Is You",
+   "artist": "Mariah Carey",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Housewife",
+   "artist": "Tate McRae",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0717657c0f9540946fb9813d3383a500/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "cis": [
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Земляк",
+   "artist": "Koss & ПЛУТТО",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "ДИНАСТИЯ",
+   "artist": "VILLIAN & madk1d",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "КИС Ю",
+   "artist": "NEXTIME & Даник",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5c31bca0ae6e38343a9cbc8e8d988b94/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Шадэ",
+   "artist": "By Индия, Xcho & МОТ",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0281439452f99ed1988d4660c92cf8c0/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "az": [
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Sebebi Yar",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Kayıp Kalp",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Kırgınım",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "KUSURA BAKMA",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/33963b8fe7e24493e1d68c51b9087683/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "am": [
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Hishum Es",
+   "artist": "Arshavir Martirosyan & DJ LYOFF",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a1aab089aeda4f2169d3974945b27925/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Была, не была",
+   "artist": "Jakone & Kiliana",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/96960ed5ec8f8a131a4a9d0632a1d0f7/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Sofia Coppola",
+   "artist": "YASMI & MACAN",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ae4708fc75f66cc36a41a27b3fa32611/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Сгореть",
+   "artist": "NAVAI",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "by": [
+  {
+   "track": "Украсть тебя",
+   "artist": "МАЯК X",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/00ba9e36fb230e7403ee50a83fbd9fb6/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Международная",
+   "artist": "Weeka",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fda313d5c62929f5041fc076e12bdbf0/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Сгореть",
+   "artist": "NAVAI",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Весь этот мир",
+   "artist": "NEMIGA & Дорогой Дневник",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9f5a6d2c3caa4a2b86bd281df5428d3b/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Земляк",
+   "artist": "Koss & ПЛУТТО",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "ge": [
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Flower In A Hurricane",
+   "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Last Christmas (Single Version)",
+   "artist": "Wham!",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/02a714c827c267c60b3d3d99ab4499a4/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "ДИНАСТИЯ",
+   "artist": "VILLIAN & madk1d",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "VOGUE (feat. Tame Impala & FKA twigs)",
+   "artist": "Don Toliver",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e957e889e9d7ebb3b6ba36d7632bb5e1/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "kz": [
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Aq pen Qara",
+   "artist": "Kairat Nurtas & V $ X V PRiNCE",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/322eeeaf78dc6ab0027c2b63624f4b49/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Бақытты бол",
+   "artist": "Nurzhan Kermenbayev",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/18eb1b1280233fb570f63483b7a9b74c/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Reflections",
+   "artist": "The Neighbourhood",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a9d9bda18a953e9ae74e2af5d3d45610/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Біз жолығамыз",
+   "artist": "Abzal Uteshov",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a3ca8eb9387bc25baa6ff14edf55ac10/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "kg": [
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Эзилем",
+   "artist": "Adik Jumabekov",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1c1c59c2f6ae418c356e470b173436f5/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Ошол күнү",
+   "artist": "FreeMan996 & Begish",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/02/49/63024954-f880-cccd-70ad-392b8f1b679c/8721466831886.png/300x300bb.jpg"
+  },
+  {
+   "track": "ДИНАСТИЯ",
+   "artist": "VILLIAN & madk1d",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "BbY WOW",
+   "artist": "KAROL G, Judeline & rusowsky",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f794dd1931dac42fc13f938850b686c6/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "md": [
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Minimum",
+   "artist": "Misha Miller & Cristian Porcari",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1b3cc5a56d31e61eeaf50a49b75df037/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Sofia Coppola",
+   "artist": "YASMI & MACAN",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ae4708fc75f66cc36a41a27b3fa32611/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Сгореть",
+   "artist": "NAVAI",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Флирт",
+   "artist": "Icegergert",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "ru": [
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Земляк",
+   "artist": "Koss & ПЛУТТО",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "КИС Ю",
+   "artist": "NEXTIME & Даник",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/5c31bca0ae6e38343a9cbc8e8d988b94/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "ДИНАСТИЯ",
+   "artist": "VILLIAN & madk1d",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Феникс",
+   "artist": "BEARWOLF",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3fb09e3ec1b4fc96a9a1c680c20ac8ac/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "tj": [
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "ДИНАСТИЯ",
+   "artist": "VILLIAN & madk1d",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Шадэ",
+   "artist": "By Индия, Xcho & МОТ",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0281439452f99ed1988d4660c92cf8c0/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Сгореть",
+   "artist": "NAVAI",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "red flag",
+   "artist": "MACAN",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/72fb894f6b1add13826e483c3063138a/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "tm": [
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "KUSURA BAKMA",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/33963b8fe7e24493e1d68c51b9087683/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "BbY WOW",
+   "artist": "KAROL G, Judeline & rusowsky",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f794dd1931dac42fc13f938850b686c6/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Sebebi Yar",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Barsam bolyamy (feat. MAD Nazarov)",
+   "artist": "Jelil",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f277416aba45bca37f9e035bedb1cdfd/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "uz": [
+  {
+   "track": "Sebebi Yar",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Kayıp Kalp",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Сгореть",
+   "artist": "NAVAI",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Yoring Bölay",
+   "artist": "G'aybulla Tursunov",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a19d040fee1b591bde7473b9f7205973/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Shaytanat (feat. Sherali Jo'rayev)",
+   "artist": "Shohjahon Jo'rayev",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a706f62446478bde697a280b25046eb0/250x250-000000-80-0-0.jpg"
+  }
+ ],
+ "ua": [
+  {
+   "track": "Shotta's.",
+   "artist": "Season 25",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/00c3dfa99e8ddbd978acf0437af2d9f6/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Международная",
+   "artist": "Weeka",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fda313d5c62929f5041fc076e12bdbf0/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Дві весни",
+   "artist": "Jerry Heil & Sviatoslav Vakarchuk",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/33c97c948128a5734cfe8ad0d5c54134/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Loser",
+   "artist": "Tame Impala",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/23b006b2e956536d97612847bbd7a3b7/250x250-000000-80-0-0.jpg"
+  }
+ ]
+}

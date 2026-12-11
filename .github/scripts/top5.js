@@ -9,6 +9,7 @@
 // Блок вписывается между <!--TOP5--> и <!--/TOP5-->. Если данных мало, страница не меняется.
 
 const fs = require('fs');
+const path = require("path");
 
 const PLAT = { vk_music: 'VK Музыка', yandex_music: 'Яндекс Музыка', zvuk: 'Звук', kion_music: 'КИОН Музыка', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam' };
 const ORDER = Object.keys(PLAT);
@@ -104,6 +105,29 @@ ${panels}
 <!--/TOP5-->`;
 }
 
+// Блок «ТОП-5 треков СНГ» на странице «Артистам» (главная /, /en/, /ka/) — между <!--T5HOME--> и <!--/T5HOME-->.
+const HOME = {
+  ru: { h: "ТОП-5 треков <span class=\"t5r\">СНГ</span>", go: "Смотреть чарты", cover: "Обложка" },
+  en: { h: "Top 5 tracks in the <span class=\"t5r\">CIS</span>", go: "View charts", cover: "Cover" },
+  ka: { h: "ტოპ-5 ტრეკი <span class=\"t5r\">დსთ</span>-ში", go: "ჩარტების ნახვა", cover: "ყდა" }
+};
+function renderHome(res, lang) {
+  const L = HOME[lang] || HOME.ru, list = res.cis || res.ru || [];
+  const card = (t, i) => {
+    const img = t.cover ? `<img src="${esc(t.cover)}" alt="${L.cover}: ${esc(t.track)} — ${esc(t.artist)}" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+    return `<li class="t5"><span class="t5n">${i + 1}</span><span class="t5c">${img}</span><span class="t5t"><b title="${esc(t.track)}">${esc(t.track)}</b><span title="${esc(t.artist)}">${esc(t.artist)}</span></span></li>`;
+  };
+  return `<!--T5HOME-->
+<section class="t5h" id="top5" aria-labelledby="h-t5"><div class="wrap">
+ <h2 class="t5hd" id="h-t5">${L.h}</h2>
+ <ol class="t5l">
+  ${list.map(card).join("\n  ")}
+ </ol>
+ <a class="t5go" href="/charts/?region=cis">${L.go} <span aria-hidden="true">→</span></a>
+</div></section>
+<!--/T5HOME-->`;
+}
+
 async function fromApps() {
   const APPS_URL = (process.env.APPS_URL || '').trim(), APPS_KEY = (process.env.APPS_KEY || '').trim();
   const miss = [['APPS_URL', APPS_URL], ['APPS_KEY', APPS_KEY]].filter(([, v]) => !v).map(([n]) => n);
@@ -128,26 +152,33 @@ async function fromApps() {
 }
 
 async function main() {
-  const [file, flag, input] = process.argv.slice(2);
-  if (!file) throw new Error('укажите путь к charts/index.html');
-  let res, got = '';
-  if (flag === '--result') res = JSON.parse(fs.readFileSync(input, 'utf8'));
+  const args = process.argv.slice(2), fi = args.findIndex(a => a.startsWith("--"));
+  const files = fi < 0 ? args : args.slice(0, fi), flag = fi < 0 ? null : args[fi], input = fi < 0 ? null : args[fi + 1];
+  const [file, ...homes] = files;
+  if (!file) throw new Error("укажите путь к charts/index.html (и, по желанию, к страницам с блоком «Артистам»)");
+  let res, got = "";
+  if (flag === "--result") res = JSON.parse(fs.readFileSync(input, "utf8"));
   else {
-    const charts = (flag === '--input' ? JSON.parse(fs.readFileSync(input, 'utf8')) : await fromApps()).filter(c => c.rows && c.rows.length);
+    const charts = (flag === "--input" ? JSON.parse(fs.readFileSync(input, "utf8")) : await fromApps()).filter(c => c.rows && c.rows.length);
     const np = new Set(charts.map(c => c.platform)).size;
-    if (np < MIN_PLATFORMS) { note(`Пришли данные только по ${np} сервисам (${charts.length} чартов) — ТОП-5 не меняю`, 'warning'); return; }
+    if (np < MIN_PLATFORMS) { note(`Пришли данные только по ${np} сервисам (${charts.length} чартов) — ТОП-5 не меняю`, "warning"); return; }
     res = compute(charts);
     got = `${charts.length} чартов, ${np} сервисов`;
   }
-  const html = fs.readFileSync(file, 'utf8');
-  const re = /<!--TOP5-->[\s\S]*?<!--\/TOP5-->/;
-  if (!re.test(html)) throw new Error('в странице нет меток <!--TOP5--> … <!--/TOP5-->');
-  const next = html.replace(re, () => render(res));
-  const summary = REGIONS.filter(r => res[r]).map(r => `${CTRY[r]}: ${res[r].map(t => t.track).join(' · ')}`).join('\n');
-  if (next === html) { note(`ТОП-5 не изменился${got ? ' (' + got + ')' : ''}\n` + summary); return; }
-  fs.writeFileSync(file, next);
-  note(`ТОП-5 обновлён${got ? ' (' + got + ')' : ''}\n` + summary);
+  let changed = false;
+  const put = (f, re, fn, label) => {
+    const html = fs.readFileSync(f, "utf8");
+    if (!re.test(html)) throw new Error(`в ${f} нет меток ${label}`);
+    const next = html.replace(re, fn(html));
+    if (next !== html) { fs.writeFileSync(f, next); changed = true; }
+  };
+  put(file, /<!--TOP5-->[\s\S]*?<!--\/TOP5-->/, () => () => render(res), "<!--TOP5-->");
+  for (const h of homes) put(h, /<!--T5HOME-->[\s\S]*?<!--\/T5HOME-->/, html => () => renderHome(res, ((html.match(/<html[^>]*data-pl="(\w+)"/) || [])[1]) || "ru"), "<!--T5HOME-->");
+  const json = path.join(path.dirname(file), "top5.json"), js = JSON.stringify(res, null, 1) + "\n";
+  if (!fs.existsSync(json) || fs.readFileSync(json, "utf8") !== js) { fs.writeFileSync(json, js); changed = true; }
+  const summary = REGIONS.filter(r => res[r]).map(r => `${CTRY[r]}: ${res[r].map(t => t.track).join(" · ")}`).join("\n");
+  note(`ТОП-5 ${changed ? "обновлён" : "не изменился"}${got ? " (" + got + ")" : ""}\n` + summary);
 }
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
-module.exports = { compute, render, keyOf };
+module.exports = { compute, render, renderHome, keyOf };
