@@ -75,7 +75,6 @@ function render(top, charts, date) {
   <ol class="t5l">
     ${items}
   </ol>
-  <p class="t5note">Сводный рейтинг: место в каждом чарте даёт очки (№1 — 100, №100 — 1), очки складываются. Учтены ${esc(names)}.</p>
 </div></section>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <!--/TOP5-->`;
