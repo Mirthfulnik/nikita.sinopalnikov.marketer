@@ -1,0 +1,39 @@
+# Обновляет сводный ТОП-5 на странице чартов, чтобы его видели поисковики.
+# Нужны секреты репозитория (Settings → Secrets and variables → Actions):
+#   APPS_URL — адрес веб-приложения Apps Script (…/exec)
+#   APPS_KEY — тот же ключ, что API_KEY в свойствах Apps Script
+name: ТОП-5 для страницы чартов
+
+on:
+  schedule:
+    - cron: '20 3,9,15,21 * * *'   # каждые 6 часов (06:20, 12:20, 18:20, 00:20 по Москве)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: top5
+  cancel-in-progress: false
+
+jobs:
+  top5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Собрать ТОП-5
+        env:
+          APPS_URL: ${{ secrets.APPS_URL }}
+          APPS_KEY: ${{ secrets.APPS_KEY }}
+        run: node .github/scripts/top5.js charts/index.html
+      - name: Опубликовать, если изменился
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am "ТОП-5 на $(date -u +%F)"
+          git push
