@@ -97,7 +97,7 @@ function render(res) {
   };
   return `<!--TOP5-->
 <section class="t5s" aria-labelledby="t5h"><div class="wrap">
-  <h2 id="t5h">ТОП-5 треков по всем<a class="t5x" href="#about" title="О данных" aria-label="О данных">*</a> площадкам <span class="t5w"><span id="t5word">${esc(CTRY[def])}</span></span></h2>
+  <div class="t5hd"><h2 id="t5h">ТОП-5 треков по всем<a class="t5x" href="#about" title="О данных" aria-label="О данных">*</a> площадкам</h2><span class="t5w"><span id="t5word">${esc(CTRY[def])}</span></span></div>
 ${panels}
 </div></section>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>

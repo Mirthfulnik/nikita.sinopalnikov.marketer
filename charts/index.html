@@ -245,7 +245,8 @@ footer .wrap{align-items:center}
   .tog{grid-column:4;grid-row:1;width:32px;height:32px}.ti{display:block}.ti b{font-size:15px}.ti span{font-size:14px}}
 /* Сводный ТОП-5: компактная горизонтальная полоса над чартом */
 .t5s{padding-block:22px 6px}
-.t5s h2{font-size:clamp(17px,1.8vw,21px);margin:0 0 12px;letter-spacing:-.01em}
+.t5hd{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.35em;margin:0 0 12px;font-family:var(--f-disp);font-weight:600;font-size:clamp(17px,1.8vw,21px);line-height:1.05;letter-spacing:-.01em}
+.t5hd h2{font:inherit;letter-spacing:inherit;margin:0}
 /* Регион ТОП-5 — оранжевое слово, по нему же можно переключиться */
 .t5w{position:relative;display:inline-flex;align-items:center;gap:4px;color:var(--acc);text-transform:uppercase;white-space:nowrap}
 /* Звёздочка-сноска над «всем» ведёт к разделу «О данных» */
@@ -280,7 +281,7 @@ footer .wrap{align-items:center}
 <main>
 <!--TOP5-->
 <section class="t5s" aria-labelledby="t5h"><div class="wrap">
-  <h2 id="t5h">ТОП-5 треков по всем<a class="t5x" href="#about" title="О данных" aria-label="О данных">*</a> площадкам <span class="t5w"><span id="t5word">Россия</span></span></h2>
+  <div class="t5hd"><h2 id="t5h">ТОП-5 треков по всем<a class="t5x" href="#about" title="О данных" aria-label="О данных">*</a> площадкам</h2><span class="t5w"><span id="t5word">Россия</span></span></div>
   <ol class="t5l" data-r="global" data-n="Мир" aria-label="ТОП-5: Мир" hidden>
     <li class="t5"><span class="t5n">1</span><span class="t5c"><img src="https://cdn-images.dzcdn.net/images/cover/556af4b24a45d8fd6912014d706ff7d4/250x250-000000-80-0-0.jpg" alt="Обложка: Stop The Wedding — Ashe" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t5t"><b title="Stop The Wedding">Stop The Wedding</b><span title="Ashe">Ashe</span></span></li>
     <li class="t5"><span class="t5n">2</span><span class="t5c"><img src="https://cdn-images.dzcdn.net/images/cover/41213c7f0cc443663830556afdfda846/250x250-000000-80-0-0.jpg" alt="Обложка: Snowman — Sia" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t5t"><b title="Snowman">Snowman</b><span title="Sia">Sia</span></span></li>
@@ -664,6 +665,9 @@ function trend(r){
   return d>0?`<span class="trend u"><span class="a">↑</span>${d}</span>`:d<0?`<span class="trend d"><span class="a">↓</span>${-d}</span>`:'<span class="trend s"><span class="a">=</span></span>';
 }
 function rowHtml(r,i){
+  // Если трек вошёл в чарт позже старта статистики, считаем от его дебюта.
+  const deb=r[10]||(r[9]==='new'&&CURS?CURS.chart_date:null);
+  const from=b=>deb&&(!b||deb>b)?deb:b;
   const cover=/^https:\/\//.test(r[8]||'')?`<img src="${esc(r[8])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
   // Показываем только те показатели, по которым есть данные.
   const box=(h,v,note)=>v==null||v===''?'':`<div class="box on"><h4>${h}</h4><div class="v">${esc(v)}</div><small>${note||''}</small></div>`;
@@ -674,15 +678,17 @@ function rowHtml(r,i){
     <span class="nums"><span>Прошл.</span><b>${r[1]??'—'}</b><span>Пик</span><b>${r[2]??r[0]}</b></span>
     <span class="tog" aria-hidden="true">↓</span></button>
     <div class="det" id="d${i}" hidden>
-      ${box('Лучшая позиция',r[2]??r[0],since(statsFrom()))}
-      ${box('Дебют в чарте',r[10]?fmtDate(r[10]):null,r[11]!=null?'на '+esc(r[11])+' месте':'')}
-      ${box('Дней в чарте',r[12],since(statsFrom()))}
-      ${box('Дней в ТОП-3',r[7]||null,since(DATA.top_days_from))}
-      ${box('Дней на №1',r[13]||null,since(statsFrom()))}
+      ${box('Лучшая позиция',r[2]??r[0],since(from(statsFrom())))}
+      ${box('Дебют в чарте',deb?fmtDate(deb):null,(r[11]??(r[10]?null:r[0]))!=null?'на '+esc(r[11]??r[0])+' месте':'')}
+      ${box('Дней в чарте',r[12],since(from(statsFrom())))}
+      ${box('Дней в ТОП-3',r[7]||null,since(from(DATA.top_days_from)))}
+      ${box('Дней на №1',r[13]||null,since(from(statsFrom())))}
     </div></li>`;
 }
 let CUR=[];
+let CURS=null;
 function draw(s,all){
+  CURS=s;
   CUR=all.slice().sort((a,b)=>a[0]-b[0]);
   FIRST=CUR.length>1&&CUR.every(r=>r[1]==null);
   $('chart').innerHTML=CUR.length?CUR.slice(0,shown).map(rowHtml).join(''):'<li class="empty">Нет данных по этому чарту</li>';
