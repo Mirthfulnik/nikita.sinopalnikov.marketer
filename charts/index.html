@@ -205,8 +205,8 @@ details .body p{margin:0 0 8px}
 .ti small{font-size:14px!important}
 footer .wrap{align-items:center}
 .h1logo{margin:0;font:inherit;letter-spacing:inherit;line-height:inherit}
-.ph1{font-size:clamp(24px,3.2vw,38px);line-height:1.1;margin:28px 0 0;letter-spacing:-.02em}
-@media(max-width:600px){.ph1{margin-top:20px}}
+.h1logo .lgt{color:var(--black)}.h1logo .lg2{color:var(--acc)}
+@media(max-width:600px){.lgt{display:flex;flex-direction:column;line-height:1.15}.lg2{font-size:11px}}
 .top-by{margin-left:auto;font-size:14px;padding-block:6px 2px!important}
 @media(max-width:600px){.top .wrap{flex-wrap:nowrap;gap:10px}.logo{font-size:13px;gap:8px}.logo i{width:28px;height:28px;flex:none}.top-by{font-size:11px;white-space:nowrap}}
 .ti b{display:block;font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -278,12 +278,11 @@ footer .wrap{align-items:center}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="h1logo"><a class="logo" href="./"><i>№1</i>Музыкальные чарты</a></div>
+  <h1 class="h1logo"><a class="logo" href="./"><i>№1</i><span class="lgt">Музыкальные чарты <span class="lg2">ТОП-100 лучших песен</span></span></a></h1>
   <a class="by top-by" href="https://nikita-sinopalnikov-marketer.ru/">by Nikita Sinopalnikov</a>
 </div></header>
 
 <main>
-<div class="wrap"><h1 class="ph1">Музыкальные чарты ТОП-100 лучших песен</h1></div>
 <!--TOP5-->
 <section class="t5s" aria-labelledby="t5h"><div class="wrap">
   <div class="t5hd"><h2 id="t5h"><span class="t5nw">ТОП-5 треков по всем<a class="t5x" href="#about" title="О данных" aria-label="О данных">*</a></span> площадкам</h2><span class="t5w"><span id="t5word">Россия</span></span></div>
