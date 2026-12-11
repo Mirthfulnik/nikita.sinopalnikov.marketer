@@ -7,6 +7,7 @@
 - [Главная и кейсы](https://nikita-sinopalnikov-marketer.ru/): обо мне, кейсы для бизнеса (#business) и для артистов (#artists)
 - [English version](https://nikita-sinopalnikov-marketer.ru/en/) и [ქართული ვერსია](https://nikita-sinopalnikov-marketer.ru/ka/): та же страница на английском и грузинском
 - [Музыкальные чарты](https://nikita-sinopalnikov-marketer.ru/charts/): ежедневные чарты VK Музыки, Яндекс Музыки, Звука, КИОН Музыки, Apple Music, Spotify и Shazam по России, СНГ и миру; позиции, изменение места, лучшая позиция, лейблы
+- [Поиск ISRC](https://nikita-sinopalnikov-marketer.ru/isrc/): ISRC, лейбл, UPC и дата релиза трека по ссылке Spotify, Deezer, Apple Music, Яндекс Музыки или по артисту и названию; обратный поиск по ISRC и UPC
 - [Политика конфиденциальности](https://nikita-sinopalnikov-marketer.ru/legal/privacy/)
 
 ## Бизнесу

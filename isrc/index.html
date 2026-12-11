@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск ISRC трека — по ссылке или названию | Nikita Sinopalnikov</title>
+<meta name="description" content="Бесплатный поиск ISRC, лейбла, UPC и даты релиза трека по ссылке Spotify, Deezer, Apple Music, Яндекс Музыки или по артисту и названию. Обратный поиск по ISRC и UPC.">
+<meta name="author" content="Nikita Sinopalnikov">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://nikita-sinopalnikov-marketer.ru/isrc/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nikita Sinopalnikov">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Поиск ISRC трека — по ссылке или названию">
+<meta property="og:description" content="ISRC, лейбл, UPC и дата релиза трека по ссылке Spotify, Deezer, Apple Music, Яндекс Музыки или по артисту и названию.">
+<meta property="og:url" content="https://nikita-sinopalnikov-marketer.ru/isrc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Поиск ISRC трека — по ссылке или названию">
+<meta name="twitter:description" content="ISRC, лейбл, UPC и дата релиза трека по ссылке Spotify, Deezer, Apple Music, Яндекс Музыки или по артисту и названию.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://nikita-sinopalnikov-marketer.ru/isrc/#app","name":"Поиск ISRC","url":"https://nikita-sinopalnikov-marketer.ru/isrc/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"description":"Поиск ISRC, лейбла, UPC и даты релиза трека по ссылке или по артисту и названию; обратный поиск по ISRC и UPC.","author":{"@type":"Person","name":"Nikita Sinopalnikov","url":"https://nikita-sinopalnikov-marketer.ru/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nikita Sinopalnikov","item":"https://nikita-sinopalnikov-marketer.ru/"},{"@type":"ListItem","position":2,"name":"Поиск ISRC","item":"https://nikita-sinopalnikov-marketer.ru/isrc/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Что такое ISRC","acceptedAnswer":{"@type":"Answer","text":"ISRC (International Standard Recording Code) — международный код звукозаписи из 12 знаков, например RU-A1D-23-00123. Первые две буквы — страна, затем код владельца, год и номер записи. По ISRC стриминги, дистрибьюторы и авторские общества считают прослушивания и распределяют выплаты. Одна и та же песня может иметь несколько ISRC: ремастер, сингл и версия в альбоме считаются разными записями."}},
+{"@type":"Question","name":"Почему трек не находится","acceptedAnswer":{"@type":"Answer","text":"Поиск идёт по каталогам Deezer и Spotify: только они открыто показывают ISRC. Если релиз выложен только в VK Музыке, Яндекс Музыке или Звуке, ISRC узнать не получится. Попробуйте написать артиста и название латиницей или вставьте ссылку на трек из Spotify или Deezer."}},
+{"@type":"Question","name":"Как найти трек по ISRC или UPC","acceptedAnswer":{"@type":"Answer","text":"Вставьте в поле сам код. По ISRC покажем трек, по UPC (штрихкод релиза, 12–13 цифр) покажем все треки релиза с их ISRC."}},
+{"@type":"Question","name":"Откуда лейбл и строка ℗","acceptedAnswer":{"@type":"Answer","text":"Лейбл берётся из карточки альбома в Deezer. Строка ℗ — из Spotify: в ней указан владелец прав на запись. Если Deezer лейбл не знает, показываем владельца из строки ℗."}}
+]}]}</script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* Тот же стиль, что у сайта и чартов: белый фон, чёрный #0B0B0C, оранжевый #FF5B1F, Unbounded + Golos Text. */
+:root{--white:#FFFFFF;--black:#0B0B0C;--orange:#FF5B1F;--acc:#CC3F0A;--grey:#6B6B70;--line:#E4E4E6;--soft:#F4F4F5;
+  --f-disp:"Unbounded","Arial Black",sans-serif;--f-body:"Golos Text","Segoe UI",Arial,sans-serif;color-scheme:light}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--white);color:var(--black);font:16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:24px}
+.band{padding-block:clamp(40px,6vw,72px)}
+h1{font-family:var(--f-disp);font-weight:600;font-size:clamp(36px,7vw,80px);line-height:1;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1 span{color:var(--orange)}
+h2{font-family:var(--f-disp);font-weight:600;font-size:clamp(24px,3.2vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px;max-width:1240px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-disp);font-weight:600;font-size:16px;letter-spacing:-.02em}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--black);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;position:relative;flex:none}
+.logo i::after{content:"";position:absolute;right:4px;bottom:5px;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{text-decoration:none;font-size:14px;font-weight:600;padding:10px 14px;border-radius:20px;border:1px solid transparent;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.top nav a:hover{border-color:var(--line)}
+.top nav a[aria-current]{background:var(--black);color:#fff}
+.hero{padding-block:clamp(48px,8vw,96px) 28px;text-align:center}
+.lead{margin:20px auto 0;font-size:18px;color:var(--grey);max-width:36em}
+.lead b{color:var(--black);font-weight:600}
+form{display:flex;gap:10px;max-width:760px;margin:32px auto 0}
+input{flex:1;font:17px var(--f-body);color:var(--black);background:var(--soft);border:2px solid transparent;border-radius:16px;padding:12px 18px;min-height:58px;width:100%}
+input:hover{border-color:var(--line)}input:focus{outline:0;border-color:var(--black);background:#fff}
+.go{font:600 16px var(--f-body);cursor:pointer;min-height:58px;border-radius:16px;border:0;background:var(--orange);color:var(--black);padding:0 26px;white-space:nowrap}
+.go:hover{background:var(--black);color:#fff}
+.go[disabled]{opacity:.6;cursor:progress}
+.ex{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px;font-size:14px;color:var(--grey);align-items:center}
+.ex button{font:500 13px var(--f-body);cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--black);border-radius:20px;padding:6px 12px;min-height:36px}
+.ex button:hover{border-color:var(--black)}
+.svc{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-top:22px;font-size:13px;color:var(--grey)}
+.svc span::before{content:"✓ ";color:#13834a;font-weight:700}.svc span.no::before{content:"✕ ";color:var(--acc)}
+#out{max-width:860px;margin:8px auto 0;padding-bottom:64px}
+.msg{padding:16px 18px;border-radius:14px;background:var(--soft);border-left:3px solid var(--orange);margin:20px 0}
+.msg.err{background:#FFF1EB}
+.srcl{font-size:14px;color:var(--grey);margin:20px 0 8px}
+.srcl b{color:var(--black)}
+.card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:20px;border:1px solid var(--line);border-radius:18px;margin-top:14px;background:#fff}
+.card.best{border:2px solid var(--black)}
+.cov{width:120px;height:120px;border-radius:12px;background:var(--soft);object-fit:cover;display:block}
+.cov.ph{display:grid;place-items:center;color:#B5B5BA;font-size:34px}
+.tt{font-family:var(--f-disp);font-weight:600;font-size:20px;letter-spacing:-.01em;line-height:1.2;margin:0}
+.ta{font-size:16px;margin:4px 0 0}
+.tal{font-size:14px;color:var(--grey);margin:2px 0 0}
+.e{display:inline-block;font-size:10px;font-weight:700;background:var(--soft);border-radius:4px;padding:1px 5px;vertical-align:2px;margin-left:6px;color:var(--grey)}
+.isrc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.isrc small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:600}
+.isrc code{font:600 clamp(20px,3vw,26px)/1 var(--f-disp);letter-spacing:.02em;background:var(--orange);color:var(--black);padding:8px 12px;border-radius:10px;user-select:all}
+.copy{font:600 13px var(--f-body);cursor:pointer;min-height:40px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--black);padding:0 14px}
+.copy:hover{border-color:var(--black)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 20px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.kv div{font-size:15px;overflow-wrap:anywhere}
+.kv i{display:block;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:600;margin-bottom:2px}
+.lnk{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.lnk a{font-size:13px;font-weight:600;text-decoration:none;border-radius:20px;padding:7px 12px;background:var(--soft)}
+.lnk a:hover{background:var(--black);color:#fff}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:20px;background:var(--black);color:#fff;margin-left:8px;vertical-align:3px}
+.load{display:flex;align-items:center;gap:12px;justify-content:center;padding:28px;color:var(--grey)}
+.load::before{content:"";width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--orange);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:600;text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line)}td code{font-weight:600}
+.dark{background:var(--black);color:#fff}
+.dark .sub{color:#9A9AA0}
+details{border-top:1px solid #2A2A2D}details:last-child{border-bottom:1px solid #2A2A2D}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;min-height:44px;font-family:var(--f-disp);font-weight:600;font-size:clamp(15px,1.6vw,19px);letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary .chev{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--black);font-family:var(--f-body);font-size:15px;transition:transform .25s}
+details[open] summary .chev{transform:rotate(180deg);background:#fff}
+details .body{padding:0 0 20px;max-width:70ch;color:#D6D6DA}
+details .body p{margin:0 0 10px}
+.promo{background:var(--orange);text-align:center;padding:26px 0;font-weight:600;font-size:18px}
+.promo a{text-decoration:underline;text-underline-offset:3px}
+footer{padding-block:30px;border-top:1px solid var(--line);color:var(--grey);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;max-width:1240px}
+footer b{color:var(--black)}
+a.by{font-weight:600;color:var(--black);text-decoration:none;border-bottom:2px solid var(--orange)}
+.legal{flex-basis:100%;font-size:13px}
+.legal a{color:var(--grey);text-underline-offset:3px}
+.legal a:hover{color:var(--black)}
+.demo{font-size:13px;color:var(--grey);text-align:center;margin-top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:640px){.wrap{padding-inline:16px}form{flex-direction:column}.go{width:100%}
+  .card{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px}.cov{width:72px;height:72px}
+  .tt{font-size:17px}.isrc,.kv,.lnk,.tbl{grid-column:1/-1}.logo span{display:none}.top nav a{padding:8px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/charts/"><i>№1</i><span>Музыкальные чарты</span></a>
+  <nav aria-label="Разделы"><a href="/charts/">Чарты</a><a href="/isrc/" aria-current="page">Поиск ISRC</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <h1>Поиск <span>ISRC</span></h1>
+  <p class="lead">Узнайте ISRC, лейбл, UPC и дату релиза трека. Вставьте <b>ссылку на трек</b> или введите <b>артиста и название</b>.</p>
+  <form id="f" role="search">
+    <label for="q" class="vh">Ссылка на трек, артист и название, ISRC или UPC</label>
+    <input id="q" name="q" type="search" autocomplete="off" placeholder="Ссылка на трек или «Артист - Название»" required>
+    <button class="go" id="go" type="submit">Найти ISRC</button>
+  </form>
+  <div class="ex">Например:
+    <button type="button" data-q="Miyagi & Andy Panda - Minor">Miyagi &amp; Andy Panda - Minor</button>
+    <button type="button" data-q="Макс Корж - Мотылёк">Макс Корж - Мотылёк</button>
+    <button type="button" data-q="FRX202043513">по ISRC: FRX202043513</button>
+  </div>
+  <div class="svc" aria-label="Какие ссылки подходят">
+    <span>Spotify</span><span>Deezer</span><span>Apple Music</span><span>Яндекс Музыка</span><span class="no">VK Музыка и Звук: вводите название</span>
+  </div>
+  <p class="demo" id="demo" hidden>Демо-режим: показан пример ответа. Настоящий поиск заработает, когда в странице будет указан адрес API.</p>
+</div></section>
+
+<section aria-label="Результаты поиска"><div class="wrap"><div id="out" aria-live="polite"></div></div></section>
+
+<section class="band dark" id="faq"><div class="wrap">
+  <h2>Вопросы про ISRC</h2>
+  <p class="sub" style="margin:0 0 20px">Коротко о кодах, которые нужны артистам, лейблам и дистрибьюторам.</p>
+  <details><summary>Что такое ISRC<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
+    <p>ISRC (International Standard Recording Code) — международный код звукозаписи из 12 знаков, например RU-A1D-23-00123. Первые две буквы — страна, затем код владельца, год и номер записи.</p>
+    <p>По ISRC стриминги, дистрибьюторы и авторские общества считают прослушивания и распределяют выплаты. Одна и та же песня может иметь несколько ISRC: ремастер, сингл и версия в альбоме считаются разными записями.</p>
+  </div></details>
+  <details><summary>Почему трек не находится<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
+    <p>Поиск идёт по каталогам Deezer и Spotify: только они открыто показывают ISRC. Если релиз выложен только в VK Музыке, Яндекс Музыке или Звуке, ISRC узнать не получится: эти сервисы его не показывают.</p>
+    <p>Попробуйте написать артиста и название латиницей или так, как они указаны в Spotify, либо вставьте ссылку на трек из Spotify или Deezer.</p>
+  </div></details>
+  <details><summary>Как найти трек по ISRC или UPC<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
+    <p>Вставьте в поле сам код. По ISRC покажем трек, по UPC (штрихкод релиза, 12–13 цифр) покажем все треки релиза с их ISRC.</p>
+  </div></details>
+  <details><summary>Откуда лейбл и строка ℗<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
+    <p>Лейбл берётся из карточки альбома в Deezer. Строка ℗ — из Spotify: в ней указан владелец прав на запись. Если Deezer лейбл не знает, показываем владельца из строки ℗.</p>
+  </div></details>
+  <details><summary>Правообладатели<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
+    <p>Сайт не связан со Spotify, Deezer, Apple, Яндексом, VK и Звуком. Названия сервисов и треков принадлежат их владельцам.</p>
+  </div></details>
+</div></section>
+
+<div class="promo"><div class="wrap">Нужна помощь с дискографией и метаданными? <a href="https://nikita-sinopalnikov-marketer.ru/">Напишите нам</a>.</div></div>
+</main>
+
+<footer><div class="wrap">
+  <span><b>Поиск ISRC</b> · данные Deezer и Spotify</span>
+  <a class="by" href="https://nikita-sinopalnikov-marketer.ru/">by Nikita Sinopalnikov</a>
+  <span class="legal"><a href="/charts/">Музыкальные чарты ТОП-100</a> · <a href="/legal/privacy/">Политика конфиденциальности</a></span>
+</div></footer>
+
+<script>
+{
+/* ===== Настройки ===== */
+// Адрес веб-приложения Apps Script (…/exec) с поиском ISRC. Пусто — показывается пример ответа.
+const API_URL = 'https://script.google.com/macros/s/AKfycby4TbucLmNF1vDWFG5gygJ_EDDnK-cd1mE_0UN20gqHaa6ONfh__dtP1RUPyuaeRjhE/exec';
+/* ===================== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=s=>{const m=String(s||'').match(/^(\d{4})-(\d\d)-(\d\d)/);return m?`${m[3]}.${m[2]}.${m[1]}`:(/^\d{4}$/.test(s)?s:'')};
+const fmtDur=n=>n?`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`:'';
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+
+function api(q){
+  const url=API_URL+(API_URL.includes('?')?'&':'?')+'q='+encodeURIComponent(q);
+  // Если ответ не пришёл за 30 секунд, пробуем через JSONP, а потом показываем ошибку.
+  const ac=window.AbortController?new AbortController():null;const tm=ac&&setTimeout(()=>ac.abort(),30000);
+  return fetch(url,ac?{signal:ac.signal}:{}).then(r=>{clearTimeout(tm);if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>new Promise((ok,fail)=>{
+    const cb='__isrc'+Date.now()+Math.floor(Math.random()*1e6);const s=document.createElement('script');
+    const end=()=>{clearTimeout(t2);window[cb]=()=>{};s.remove()};
+    const t2=setTimeout(()=>{end();fail(new Error('timeout'))},30000);
+    window[cb]=d=>{end();delete window[cb];ok(d)};
+    s.onerror=()=>{end();fail(new Error('load'))};
+    s.src=url+'&callback='+cb;document.body.appendChild(s);
+  }));
+}
+
+const DEMO={ok:true,kind:'name',items:[
+  {title:'Minor',artist:'Miyagi & Andy Panda',album:'YAMAKASI',isrc:'FRX202043513',label:'Hajime records',copyright:'℗ 2020 Hajime records',upc:'3616406883344',release_date:'2020-07-17',duration:175,explicit:true,cover:'https://cdn-images.dzcdn.net/images/cover/ffdd018b853a6fb37a78899ec183fb65/250x250-000000-80-0-0.jpg',deezer_url:'https://www.deezer.com/track/1024499862',spotify_url:'',match:true}]};
+
+const cover=u=>safeUrl(u)?`<img class="cov" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'cov ph',textContent:'♪'}))">`:'<div class="cov ph" aria-hidden="true">♪</div>';
+
+function card(it,i){
+  const kv=[['Лейбл',it.label],['℗ Правообладатель',it.copyright],['UPC релиза',it.upc],['Дата релиза',fmtDate(it.release_date)],['Длительность',fmtDur(it.duration)]]
+    .filter(x=>x[1]).map(([k,v])=>`<div><i>${k}</i>${esc(v)}</div>`).join('');
+  const links=[[safeUrl(it.spotify_url),'Открыть в Spotify'],[safeUrl(it.deezer_url),'Открыть в Deezer']].filter(x=>x[0])
+    .map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
+  return `<article class="card${i===0?' best':''}">${cover(it.cover)}<div>
+    <h3 class="tt">${esc(it.title)}${it.explicit?'<span class="e" title="Ненормативная лексика">E</span>':''}${i===0&&it.match?'<span class="tag">Совпадение</span>':''}</h3>
+    <p class="ta">${esc(it.artist)}</p>${it.album?`<p class="tal">${esc(it.album)}</p>`:''}
+    <div class="isrc"><small>ISRC</small><code>${esc(it.isrc)}</code><button class="copy" type="button" data-copy="${esc(it.isrc)}">Скопировать</button></div>
+    ${kv?`<div class="kv">${kv}</div>`:''}${links?`<div class="lnk">${links}</div>`:''}
+  </div></article>`;
+}
+
+function render(r){
+  const out=$('out');
+  if(!r||!r.ok){out.innerHTML=`<div class="msg err">${esc((r&&r.error)||'Не удалось выполнить поиск. Попробуйте ещё раз.')}</div>`;return}
+  let h='';
+  if(r.source)h+=`<p class="srcl">${esc(r.source.service)}: <b>${esc(r.source.artist)} — ${esc(r.source.title)}</b>${r.source.label?' · лейбл '+esc(r.source.label):''}</p>`;
+  if(r.note)h+=`<div class="msg">${esc(r.note)}</div>`;
+  const items=r.items||[];
+  if(r.kind==='upc'&&(r.album||items.length)){
+    const f=items[0]||{},a=r.album||{title:f.album,artist:f.artist,cover:f.cover,upc:f.upc,label:f.label,release_date:f.release_date};
+    h+=`<article class="card best">${cover(a.cover)}<div>
+      <h3 class="tt">${esc(a.title)}</h3><p class="ta">${esc(a.artist)}</p>
+      <div class="kv"><div><i>UPC</i>${esc(a.upc)}</div>${a.label?`<div><i>Лейбл</i>${esc(a.label)}</div>`:''}${a.release_date?`<div><i>Дата релиза</i>${fmtDate(a.release_date)}</div>`:''}</div>
+      <div class="tbl"><table><thead><tr><th>#</th><th>Трек</th><th>ISRC</th><th><span class="vh">Копировать</span></th></tr></thead><tbody>${items.map((it,i)=>
+        `<tr><td>${i+1}</td><td>${esc(it.title)}<br><small style="color:var(--grey)">${esc(it.artist)}</small></td><td><code>${esc(it.isrc)}</code></td><td><button class="copy" type="button" data-copy="${esc(it.isrc)}">Копировать</button></td></tr>`).join('')}</tbody></table></div>
+    </div></article>`;
+  }else if(items.length){
+    if(items.length>1)h+=`<p class="srcl">Найдено вариантов: <b>${items.length}</b>. У одной песни бывает несколько ISRC: сингл, альбом, ремастер.</p>`;
+    h+=items.map(card).join('');
+  }else if(!r.note){
+    h+=`<div class="msg">Ничего не нашлось. Проверьте написание или вставьте ссылку на трек в Spotify или Deezer.</div>`;
+  }
+  out.innerHTML=h;
+}
+
+let busy=false;
+function search(q,push){
+  q=q.trim();if(!q||busy)return;
+  $('q').value=q;
+  if(push)history.replaceState(null,'','?q='+encodeURIComponent(q));
+  if(!API_URL){$('demo').hidden=false;render(DEMO);return}
+  busy=true;$('go').disabled=true;$('go').textContent='Ищем…';
+  $('out').innerHTML='<div class="load">Ищем в Deezer и Spotify…</div>';
+  api(q).then(render).catch(()=>render({ok:false,error:'Сервер поиска не ответил. Попробуйте ещё раз через минуту.'}))
+    .finally(()=>{busy=false;$('go').disabled=false;$('go').textContent='Найти ISRC'});
+}
+
+$('f').addEventListener('submit',e=>{e.preventDefault();search($('q').value,true)});
+document.querySelectorAll('.ex button').forEach(b=>b.addEventListener('click',()=>search(b.dataset.q,true)));
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  navigator.clipboard.writeText(b.dataset.copy).then(()=>{const t=b.textContent;b.textContent='Скопировано';setTimeout(()=>b.textContent=t,1500)});
+});
+const q0=new URLSearchParams(location.search).get('q');
+if(q0)search(q0,false);
+}
+</script>
+</body>
+</html>
