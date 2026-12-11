@@ -368,7 +368,7 @@ function session(fresh){
   if(SESSION&&!fresh)return Promise.resolve(SESSION);
   return sessionP||(sessionP=captchaToken()
     .then(t=>getJson(PROXY_URL+'?captcha='+encodeURIComponent(t)))
-    .then(({status,d})=>{if(status!==200||!d.session)throw new Error('session');SESSION=d.session;try{sessionStorage.setItem('charts-s',SESSION)}catch(e){}return SESSION})
+    .then(({status,d})=>{if(status!==200||typeof d.session!=='string')throw new Error('session');SESSION=d.session||'-';try{sessionStorage.setItem('charts-s',SESSION)}catch(e){}return SESSION})
     .finally(()=>{sessionP=null}));
 }
 function proxyApi(params,retry){
