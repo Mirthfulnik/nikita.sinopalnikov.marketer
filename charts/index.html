@@ -220,7 +220,7 @@ footer .wrap{align-items:center}
 .nums b{font-size:15px;color:var(--black);letter-spacing:0;font-variant-numeric:tabular-nums;text-align:right;min-width:2ch}
 .tog{width:36px;height:36px;border-radius:50%;background:var(--orange);color:var(--black);display:grid;place-items:center;font-size:16px;transition:transform .25s}
 .row.open .tog{transform:rotate(180deg);background:var(--black);color:#fff}
-.det{background:var(--black);color:#fff;padding:28px clamp(16px,4vw,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.det{background:var(--black);color:#fff;padding:28px clamp(16px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
 .det[hidden]{display:none}
 .box{border:1px solid #2A2A2D;border-radius:14px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:150px}
 .box h4{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9A9AA0;font-weight:600}
@@ -235,7 +235,7 @@ footer .wrap{align-items:center}
 .tipx{display:none}.box.locked:hover .tipx,.box.locked:focus .tipx{display:block;opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media(max-width:600px){.tipx{max-width:240px}}
 .dnote{grid-column:1/-1;font-size:13px;color:#9A9AA0;margin:4px 0 0}
-@media(max-width:800px){.det{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.det{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
 @media(max-width:600px){.rbtn{grid-template-columns:44px 52px minmax(0,1fr) 36px;gap:10px;min-height:72px}
   .num{font-size:20px}.cov{width:52px;height:52px}
   .trend{grid-column:1;grid-row:2;font-size:11px}.trend .a{font-size:15px}
@@ -346,7 +346,8 @@ function load(){
 // Строки чарта подгружаются только для выбранного сервиса и региона.
 const ROWS={};
 // Порядок колонок берём из поля fields ответа API, чтобы не зависеть от их расположения.
-const FIELDS=['position','prev_position','peak_position','track','artist','label','streams','top_days','cover','status'];
+const FIELDS=['position','prev_position','peak_position','track','artist','label','streams','top_days','cover','status',
+  'debut_date','debut_position','chart_days','no1_days']; // последние четыре — история трека, если её отдаёт скрипт
 function norm(rows,fields){
   if(!Array.isArray(fields)||FIELDS.every((n,i)=>fields[i]===n))return rows;
   const ix=FIELDS.map(n=>fields.indexOf(n));
@@ -455,21 +456,22 @@ function trend(r){
   const d=r[1]-r[0];
   return d>0?`<span class="trend u"><span class="a">↑</span>${d}</span>`:d<0?`<span class="trend d"><span class="a">↓</span>${-d}</span>`:'<span class="trend s"><span class="a">=</span></span>';
 }
-const TIP='<span class="tipx" role="tooltip">Полная история трека: дата и место дебюта, дни в чарте с учётом вылетов и возвращений, дни на первом месте. Будет доступна в Telegram-боте.</span>';
-const LOCK=TIP+'<svg class="lock" width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><rect x="2" y="14" width="26" height="18" rx="4" fill="#FF5B1F"/><path d="M8 14V10a7 7 0 0 1 14 0v4" fill="none" stroke="#FF5B1F" stroke-width="3"/><circle cx="15" cy="23" r="2.5" fill="#0B0B0C"/></svg><small>Скоро</small>';
 function rowHtml(r,i){
   const cover=/^https:\/\//.test(r[8]||'')?`<img src="${esc(r[8])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
-  const days=r[7]?`<div class="box on"><h4>Дней в ТОП-3</h4><div class="v">${r[7]}</div><small>${DATA.top_days_from?'с '+esc(fmtDate(DATA.top_days_from)):''}</small></div>`:`<div class="box locked" tabindex="0"><h4>Дней в чарте</h4>${LOCK}</div>`;
+  // Показываем только те показатели, по которым есть данные.
+  const box=(h,v,note)=>v==null||v===''?'':`<div class="box on"><h4>${h}</h4><div class="v">${esc(v)}</div><small>${note||''}</small></div>`;
+  const since=d=>d?'с '+esc(fmtDate(d)):'';
   return `<li class="row${r[0]===1?' first':''}" data-i="${i}"><button class="rbtn" type="button" aria-expanded="false" aria-controls="d${i}">
     <span class="num">${r[0]}</span><span class="cov">${cover||'♪'}</span>${trend(r)}
     <span class="ti"><b>${esc(r[3])}</b><span>${esc(r[4])}</span><small>${esc(r[5])||'нет данных'}</small></span>
     <span class="nums"><span>Прошл.</span><b>${r[1]??'—'}</b><span>Пик</span><b>${r[2]??r[0]}</b></span>
     <span class="tog" aria-hidden="true">↓</span></button>
     <div class="det" id="d${i}" hidden>
-      <div class="box on"><h4>Пиковое место</h4><div class="v">${r[2]??r[0]}</div><small>с ${esc(fmtDate(DATA.stats_from||''))}</small></div>
-      ${days}
-      <div class="box locked" tabindex="0"><h4>Дебют в чарте</h4>${LOCK}</div>
-      <div class="box locked" tabindex="0"><h4>Дней на №1</h4>${LOCK}</div>
+      ${box('Лучшая позиция',r[2]??r[0],since(DATA.stats_from))}
+      ${box('Дебют в чарте',r[10]?fmtDate(r[10]):null,r[11]!=null?'на '+esc(r[11])+' месте':'')}
+      ${box('Дней в чарте',r[12],since(DATA.stats_from))}
+      ${box('Дней в ТОП-3',r[7]||null,since(DATA.top_days_from))}
+      ${box('Дней на №1',r[13]||null,since(DATA.stats_from))}
     </div></li>`;
 }
 let CUR=[];
