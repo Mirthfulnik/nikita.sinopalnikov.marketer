@@ -10,8 +10,9 @@ const fs = require('fs');
 
 const PLAT = { vk_music: 'VK Музыка', yandex_music: 'Яндекс Музыка', zvuk: 'Звук', kion_music: 'КИОН Музыка', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam' };
 const ORDER = Object.keys(PLAT);
-const COUNTRY = 'ru';          // сводный топ считаем по России
-const MIN_CHARTS = 3;          // меньше чартов — не обновляем, оставляем вчерашний блок
+// Сводный топ считаем по СНГ: Россия, общий чарт СНГ и чарты стран Содружества.
+const COUNTRIES = ['ru', 'cis', 'kz', 'by', 'uz', 'kg', 'tj', 'tm', 'am', 'az', 'md'];
+const MIN_PLATFORMS = 3;       // меньше сервисов — не обновляем, оставляем прежний блок
 const FIELDS = ['position', 'prev_position', 'peak_position', 'track', 'artist', 'label', 'streams', 'top_days', 'cover', 'status'];
 // Чьё написание названия и артиста показывать, если площадки пишут по-разному.
 const NAME_PREF = ["apple_music", "yandex_music", "zvuk", "vk_music", "kion_music", "shazam", "spotify"];
@@ -36,16 +37,21 @@ function norm(rows, fields) {
   return rows.map(r => ix.map(i => (i < 0 ? null : r[i])));
 }
 
-// Очки как в сводных хит-парадах: 1-е место — 100, 100-е — 1, сумма по всем чартам.
+// Очки как в сводных хит-парадах: 1-е место — 100, 100-е — 1.
+// У одного сервиса может быть много чартов по странам — берём среднее по ним,
+// чтобы каждый сервис весил одинаково, а потом складываем сервисы.
 function build(charts) {
-  const map = new Map();
+  const map = new Map(), per = {};
+  for (const c of charts) per[c.platform] = (per[c.platform] || 0) + 1;
   for (const c of charts) for (const r of c.rows) {
     const pos = Number(r[0]); if (!(pos >= 1 && pos <= 100) || !r[3]) continue;
     const k = keyOf(r[3], r[4]);
     let t = map.get(k);
-    if (!t) map.set(k, t = { track: r[3], artist: r[4], cover: '', score: 0, best: 999, on: [], np: 99 });
-    if (t.on.some(o => o.p === c.platform)) continue;
-    t.score += 101 - pos; t.on.push({ p: c.platform, pos });
+    if (!t) map.set(k, t = { track: r[3], artist: r[4], cover: '', score: 0, best: 999, on: [], np: 99, seen: new Set() });
+    const ck = c.platform + '|' + c.country; if (t.seen.has(ck)) continue; t.seen.add(ck);
+    t.score += (101 - pos) / per[c.platform];
+    const o = t.on.find(o => o.p === c.platform);
+    if (!o) t.on.push({ p: c.platform, pos }); else if (pos < o.pos) o.pos = pos;
     if (pos < t.best) t.best = pos;
     const np = NAME_PREF.indexOf(c.platform); if (np >= 0 && np < t.np) { t.np = np; t.track = r[3]; t.artist = r[4]; }
     if (!t.cover && /^https:\/\//.test(r[8] || '')) t.cover = r[8];
@@ -57,21 +63,21 @@ function build(charts) {
 }
 
 function render(top, charts, date) {
-  const names = charts.map(c => PLAT[c.platform]).join(', ');
+  const plats = [...new Set(charts.map(c => c.platform))];
+  const names = plats.map(p => PLAT[p]).join(', ');
   const items = top.map((t, i) => {
     const img = t.cover ? `<img src="${esc(t.cover)}" alt="Обложка: ${esc(t.track)} — ${esc(t.artist)}" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
-    const where = t.on.slice(0, 3).map(o => `${esc(PLAT[o.p])} №${o.pos}`).join(' · ');
-    return `<li class="t5"><span class="t5n">${i + 1}</span><span class="t5c">${img}</span><span class="t5t"><b title="${esc(t.track)}">${esc(t.track)}</b><span title="${esc(t.artist)}">${esc(t.artist)}</span><small>${t.on.length} из ${charts.length} чартов · ${where}</small></span></li>`;
+    return `<li class="t5"><span class="t5n">${i + 1}</span><span class="t5c">${img}</span><span class="t5t"><b title="${esc(t.track)}">${esc(t.track)}</b><span title="${esc(t.artist)}">${esc(t.artist)}</span></span></li>`;
   }).join('\n    ');
   const ld = {
     '@context': 'https://schema.org', '@type': 'ItemList', '@id': SITE + '#top5',
-    name: `ТОП-5 треков по всем площадкам, Россия, ${fmtDate(date)}`,
-    description: `Сводный рейтинг по чартам: ${names}.`, numberOfItems: top.length,
+    name: `ТОП-5 треков по всем площадкам, СНГ, ${fmtDate(date)}`,
+    description: `Сводный рейтинг по чартам России и стран СНГ: ${names}.`, numberOfItems: top.length,
     itemListElement: top.map((t, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'MusicRecording', name: t.track, byArtist: { '@type': 'MusicGroup', name: t.artist }, ...(t.cover ? { image: t.cover } : {}) } }))
   };
   return `<!--TOP5-->
 <section class="t5s" aria-labelledby="t5h"><div class="wrap">
-  <div class="t5head"><h2 id="t5h">ТОП-5 треков по всем площадкам</h2><span>Россия · <time datetime="${esc(date)}">${fmtDate(date)}</time></span></div>
+  <div class="t5head"><h2 id="t5h">ТОП-5 треков по всем площадкам</h2><span>СНГ · <time datetime="${esc(date)}">${fmtDate(date)}</time></span></div>
   <ol class="t5l">
     ${items}
   </ol>
@@ -90,12 +96,12 @@ async function fromApps() {
     const d = await r.json(); if (d.error) throw new Error(d.error); return d;
   };
   const index = await get({});
-  const srcs = (index.sources || []).filter(s => s.country === COUNTRY && PLAT[s.platform]);
+  const srcs = (index.sources || []).filter(s => COUNTRIES.includes(s.country) && PLAT[s.platform]);
   const charts = [];
   for (const s of srcs) {
     try {
       const d = await get({ platform: s.platform, country: s.country });
-      charts.push({ platform: s.platform, chart_date: s.chart_date, rows: norm((d.source && d.source.rows) || [], d.fields) });
+      charts.push({ platform: s.platform, country: s.country, chart_date: s.chart_date, rows: norm((d.source && d.source.rows) || [], d.fields) });
     } catch (e) { console.warn(`${s.platform}: ${e.message}`); }
   }
   return charts;
@@ -106,7 +112,8 @@ async function fromApps() {
   if (!file) throw new Error('укажите путь к charts/index.html');
   const charts = (flag === '--input' ? JSON.parse(fs.readFileSync(input, 'utf8')) : await fromApps())
     .filter(c => c.rows && c.rows.length).sort((a, b) => ORDER.indexOf(a.platform) - ORDER.indexOf(b.platform));
-  if (charts.length < MIN_CHARTS) { console.log(`чартов только ${charts.length}, блок не меняю`); return; }
+  const np = new Set(charts.map(c => c.platform)).size;
+  if (np < MIN_PLATFORMS) { console.log(`сервисов только ${np}, блок не меняю`); return; }
   const date = charts.map(c => c.chart_date || '').sort().pop() || new Date().toISOString().slice(0, 10);
   const top = build(charts);
   const html = fs.readFileSync(file, 'utf8');
