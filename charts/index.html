@@ -208,6 +208,12 @@ footer .wrap{align-items:center}
 .ti b{display:block;font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ti span{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ti small{display:block;font-size:13px;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Длинные названия при наведении прокручиваются, чтобы прочитать до конца */
+.ti .mq{text-overflow:clip}
+.mq-in{display:inline-block;font-style:normal}
+.mq .mq-in{animation:mq var(--t,4s) linear infinite alternate}
+@keyframes mq{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--d,0))}}
+@media(prefers-reduced-motion:reduce){.mq .mq-in{animation:none}.ti .mq{text-overflow:ellipsis}}
 .nums{display:grid;grid-template-columns:auto auto;gap:2px 12px;align-items:baseline;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
 .nums b{font-size:15px;color:var(--black);letter-spacing:0;font-variant-numeric:tabular-nums;text-align:right;min-width:2ch}
 .tog{width:36px;height:36px;border-radius:50%;background:var(--orange);color:var(--black);display:grid;place-items:center;font-size:16px;transition:transform .25s}
@@ -467,6 +473,20 @@ function draw(s,all){
   $('chart').innerHTML=CUR.length?CUR.slice(0,shown).map(rowHtml).join(''):'<li class="empty">Нет данных по этому чарту</li>';
   $('more').hidden=CUR.length<=shown;$('more').textContent=`Показать ещё (${Math.max(0,CUR.length-shown)})`;
 }
+// Бегущая строка для обрезанных названий, артистов и лейблов.
+function mqOn(row){
+  for(const el of row.querySelectorAll('.ti > *')){
+    let inner=el.querySelector('.mq-in');
+    if(!inner){if(el.scrollWidth<=el.clientWidth+1)continue;inner=document.createElement('i');inner.className='mq-in';inner.append(...el.childNodes);el.append(inner)}
+    const d=inner.offsetWidth-el.clientWidth;if(d<=1)continue;
+    el.style.setProperty('--d',-d+'px');el.style.setProperty('--t',Math.max(2.5,d/35+1.2).toFixed(2)+'s');el.classList.add('mq');
+  }
+}
+function mqOff(row){for(const el of row.querySelectorAll('.ti > *')){el.classList.remove('mq');const i=el.querySelector('.mq-in');if(i)i.replaceWith(...i.childNodes)}}
+$('chart').addEventListener('mouseover',e=>{const b=e.target.closest('.rbtn');if(b&&!b.contains(e.relatedTarget))mqOn(b)});
+$('chart').addEventListener('mouseout',e=>{const b=e.target.closest('.rbtn');if(b&&!b.contains(e.relatedTarget))mqOff(b)});
+$('chart').addEventListener('focusin',e=>{const b=e.target.closest('.rbtn');if(b)mqOn(b)});
+$('chart').addEventListener('focusout',e=>{const b=e.target.closest('.rbtn');if(b)mqOff(b)});
 $('chart').addEventListener('click',e=>{
   const b=e.target.closest('.rbtn');if(!b)return;const li=b.parentElement,open=!li.classList.contains('open');
   li.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));li.querySelector('.det').hidden=!open;
