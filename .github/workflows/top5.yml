@@ -27,8 +27,8 @@ jobs:
           node-version: 22
       - name: Собрать ТОП-5
         env:
-          APPS_URL: ${{ secrets.APPS_URL }}
-          APPS_KEY: ${{ secrets.APPS_KEY }}
+          APPS_URL: ${{ secrets.APPS_URL || vars.APPS_URL }}
+          APPS_KEY: ${{ secrets.APPS_KEY || vars.APPS_KEY }}
         run: node .github/scripts/top5.js charts/index.html
       - name: Опубликовать, если изменился
         run: |

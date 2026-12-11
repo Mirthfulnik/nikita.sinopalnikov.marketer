@@ -103,8 +103,10 @@ ${panels}
 }
 
 async function fromApps() {
-  const { APPS_URL, APPS_KEY } = process.env;
-  if (!APPS_URL || !APPS_KEY) throw new Error('нужны APPS_URL и APPS_KEY');
+  const APPS_URL = (process.env.APPS_URL || '').trim(), APPS_KEY = (process.env.APPS_KEY || '').trim();
+  const miss = [['APPS_URL', APPS_URL], ['APPS_KEY', APPS_KEY]].filter(([, v]) => !v).map(([n]) => n);
+  if (miss.length) throw new Error('не задано: ' + miss.join(', ') + '. Добавьте в Settings → Secrets and variables → Actions → вкладка Secrets → New repository secret');
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(APPS_URL.trim())) throw new Error('APPS_URL должен начинаться с https://script.google.com/');
   const get = async params => {
     const q = new URLSearchParams({ key: APPS_KEY, ...params });
     const r = await fetch(APPS_URL + (APPS_URL.includes('?') ? '&' : '?') + q, { redirect: 'follow', signal: AbortSignal.timeout(60000) });
