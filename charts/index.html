@@ -109,6 +109,22 @@ td.pos{font-family:var(--f-disp);font-weight:600;font-size:18px;width:64px}
 .mv.e{background:var(--orange);color:var(--black);padding:3px 8px;border-radius:20px;font-size:12px}
 .src{font-size:13px;color:var(--grey);white-space:nowrap}
 .empty{padding:48px 10px;text-align:center;color:var(--grey)}
+/* Загрузка: кубики с нотами перепрыгивают друг через друга */
+.ldr{padding:56px 10px 48px;display:flex;flex-direction:column;align-items:center;gap:22px;color:var(--grey)}
+.ldr-c{position:relative;width:88px;height:24px;margin-top:30px}
+.ldr-c i{position:absolute;left:0;bottom:0;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:14px;line-height:1;color:#fff;animation:ldr 1.8s cubic-bezier(.45,0,.3,1) infinite}
+.ldr-c i:nth-child(1){background:var(--orange)}
+.ldr-c i:nth-child(2){background:var(--black);animation-delay:-1.2s}
+.ldr-c i:nth-child(3){background:#B5B5BA;animation-delay:-.6s}
+@keyframes ldr{
+  0%{transform:translate(0,0) rotate(0)}
+  10%{transform:translate(32px,-30px) rotate(180deg)}
+  20%,33.34%{transform:translate(64px,0) rotate(360deg)}
+  53%,66.67%{transform:translate(32px,0) rotate(360deg)}
+  86%,100%{transform:translate(0,0) rotate(360deg)}}
+.ldr-t{min-height:1.4em;transition:opacity .25s}
+.ldr-t.out{opacity:0}
+@media(prefers-reduced-motion:reduce){.ldr-c i{animation:none}.ldr-c i:nth-child(2){transform:translateX(32px)}.ldr-c i:nth-child(3){transform:translateX(64px)}}
 .more{display:flex;justify-content:center;margin-top:20px}
 table.one tr>:nth-child(6),table.nost tr>:nth-child(8){display:none}
 /* бот */
@@ -248,7 +264,7 @@ footer .wrap{align-items:center}
 <section style="padding-bottom:64px"><div class="wrap">
   <div class="chead"><span id="capDate"></span><span class="hint">Нажмите на строку, чтобы открыть подробности</span></div>
   <div class="lhead" aria-hidden="true"><span></span><span></span><span></span><span class="ti"><span>Трек</span><span>Артист</span><span>Лейбл</span></span><span class="nums"><span>Прошл.</span><b>00</b><span>Пик</span><b>00</b></span><span></span></div>
-  <ol class="chart" id="chart"></ol>
+  <ol class="chart" id="chart"><li class="ldr" role="status"><span class="ldr-c" aria-hidden="true"><i>♪</i><i>♫</i><i>♬</i></span><span class="ldr-t">Загружаем чарт…</span></li></ol>
   <div class="more"><button id="more" type="button" hidden>Показать ещё</button></div>
 </div></section>
 
@@ -373,6 +389,20 @@ function mv(r,s){
   const d=r[1]-r[0];return d>0?`<span class="mv u">↑${d}</span>`:d<0?`<span class="mv d">↓${-d}</span>`:'<span class="mv s">=</span>';
 }
 
+// Пока чарт грузится, подписи под кубиками сменяют друг друга.
+const LDR_TEXT=['Загружаем чарт…','Расставляем треки…','Рисуем обложки…','Гримируем артистов…','Считаем статистику…'];
+const LDR_HTML='<li class="ldr" role="status"><span class="ldr-c" aria-hidden="true"><i>♪</i><i>♫</i><i>♬</i></span><span class="ldr-t">'+LDR_TEXT[0]+'</span></li>';
+let ldrTimer=0;
+function ldrSpin(){
+  clearInterval(ldrTimer);let n=0;
+  ldrTimer=setInterval(()=>{
+    const t=document.querySelector('#chart .ldr-t');if(!t){clearInterval(ldrTimer);return}
+    t.classList.add('out');
+    setTimeout(()=>{n=(n+1)%LDR_TEXT.length;t.textContent=LDR_TEXT[n];t.classList.remove('out')},250);
+  },1600);
+}
+function loading(){$('chart').innerHTML=LDR_HTML;ldrSpin()}
+ldrSpin();
 let req=0;
 function render(){
   for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',String(b.dataset.v===plat));
@@ -384,7 +414,7 @@ function render(){
   $('capDate').textContent=s?`${PLAT[plat]||plat} · ${CTRY[ctry]||ctry} · ${fmtDate(s.chart_date)}`:'';
   if(!s){draw(null,[]);return}
   const my=++req;
-  if(!ROWS[plat+'|'+ctry])$('chart').innerHTML='<li class="empty">Загружаем чарт…</li>';
+  if(!ROWS[plat+'|'+ctry])loading();
   rowsFor(plat,ctry).then(rows=>{if(my===req)draw(s,rows)}).catch(()=>{if(my===req){draw(s,[]);$('chart').innerHTML='<li class="empty">Не удалось загрузить чарт</li>'}});
 }
 
