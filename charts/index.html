@@ -211,11 +211,11 @@ footer .wrap{align-items:center}
 .ti span{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ti small{display:block;font-size:13px;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Длинные названия при наведении прокручиваются, чтобы прочитать до конца */
-.ti .mq{text-overflow:clip}
+.ti .mq,.t5t .mq{text-overflow:clip}
 .mq-in{display:inline-block;font-style:normal}
 .mq .mq-in{animation:mq var(--t,4s) linear infinite alternate}
 @keyframes mq{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--d,0))}}
-@media(prefers-reduced-motion:reduce){.mq .mq-in{animation:none}.ti .mq{text-overflow:ellipsis}}
+@media(prefers-reduced-motion:reduce){.mq .mq-in{animation:none}.ti .mq,.t5t .mq{text-overflow:ellipsis}}
 /* Телефоны и узкие экраны: трек, артист и лейбл друг под другом */
 @media(max-width:900px){.ti{display:flex;flex-direction:column;gap:2px;align-items:stretch}}
 .nums{display:grid;grid-template-columns:auto auto;gap:2px 12px;align-items:baseline;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
@@ -696,14 +696,16 @@ function draw(s,all){
 }
 // Бегущая строка для обрезанных названий, артистов и лейблов.
 function mqOn(row){
-  for(const el of row.querySelectorAll('.ti > *')){
+  for(const el of row.querySelectorAll('.ti > *, .t5t > *')){
     let inner=el.querySelector('.mq-in');
     if(!inner){if(el.scrollWidth<=el.clientWidth+1)continue;inner=document.createElement('i');inner.className='mq-in';inner.append(...el.childNodes);el.append(inner)}
     const d=inner.offsetWidth-el.clientWidth;if(d<=1)continue;
     el.style.setProperty('--d',-d+'px');el.style.setProperty('--t',Math.max(2.5,d/35+1.2).toFixed(2)+'s');el.classList.add('mq');
   }
 }
-function mqOff(row){for(const el of row.querySelectorAll('.ti > *')){el.classList.remove('mq');const i=el.querySelector('.mq-in');if(i)i.replaceWith(...i.childNodes)}}
+function mqOff(row){for(const el of row.querySelectorAll('.ti > *, .t5t > *')){el.classList.remove('mq');const i=el.querySelector('.mq-in');if(i)i.replaceWith(...i.childNodes)}}
+// То же в карточках ТОП-5 (на телефоне — по касанию).
+for(const c of document.querySelectorAll('.t5')){c.addEventListener('mouseenter',()=>mqOn(c));c.addEventListener('mouseleave',()=>mqOff(c));c.addEventListener('touchstart',()=>{for(const o of document.querySelectorAll('.t5'))if(o!==c)mqOff(o);mqOn(c)},{passive:true})}
 $('chart').addEventListener('mouseover',e=>{const b=e.target.closest('.rbtn');if(b&&!b.contains(e.relatedTarget))mqOn(b)});
 $('chart').addEventListener('mouseout',e=>{const b=e.target.closest('.rbtn');if(b&&!b.contains(e.relatedTarget))mqOff(b)});
 $('chart').addEventListener('focusin',e=>{const b=e.target.closest('.rbtn');if(b)mqOn(b)});
