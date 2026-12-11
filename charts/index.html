@@ -248,6 +248,9 @@ footer .wrap{align-items:center}
 .t5s h2{font-size:clamp(17px,1.8vw,21px);margin:0 0 12px;letter-spacing:-.01em}
 /* Регион ТОП-5 — оранжевое слово, по нему же можно переключиться */
 .t5w{position:relative;display:inline-flex;align-items:center;gap:4px;color:var(--acc);text-transform:uppercase;white-space:nowrap}
+/* Звёздочка-сноска над «всем» ведёт к разделу «О данных» */
+.t5x{color:var(--acc);text-decoration:none;font-size:.85em;vertical-align:super;line-height:0;margin-left:1px;padding:0 2px;border-radius:4px;transition:color .2s}
+.t5x:hover{color:var(--orange)}
 .t5w.on::after{content:"▾";font-size:.7em}
 .t5w select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px;min-height:0;border:0}
 .t5w:has(select:focus-visible){outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
@@ -277,7 +280,7 @@ footer .wrap{align-items:center}
 <main>
 <!--TOP5-->
 <section class="t5s" aria-labelledby="t5h"><div class="wrap">
-  <h2 id="t5h">ТОП-5 треков по всем площадкам <span class="t5w"><span id="t5word">Россия</span></span></h2>
+  <h2 id="t5h">ТОП-5 треков по всем<a class="t5x" href="#about" title="О данных" aria-label="О данных">*</a> площадкам <span class="t5w"><span id="t5word">Россия</span></span></h2>
   <ol class="t5l" data-r="global" data-n="Мир" aria-label="ТОП-5: Мир" hidden>
     <li class="t5"><span class="t5n">1</span><span class="t5c"><img src="https://cdn-images.dzcdn.net/images/cover/556af4b24a45d8fd6912014d706ff7d4/250x250-000000-80-0-0.jpg" alt="Обложка: Stop The Wedding — Ashe" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t5t"><b title="Stop The Wedding">Stop The Wedding</b><span title="Ashe">Ashe</span></span></li>
     <li class="t5"><span class="t5n">2</span><span class="t5c"><img src="https://cdn-images.dzcdn.net/images/cover/41213c7f0cc443663830556afdfda846/250x250-000000-80-0-0.jpg" alt="Обложка: Snowman — Sia" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t5t"><b title="Snowman">Snowman</b><span title="Sia">Sia</span></span></li>
