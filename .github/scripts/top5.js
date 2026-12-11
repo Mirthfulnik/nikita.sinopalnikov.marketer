@@ -50,24 +50,63 @@ function norm(rows, fields) {
 // У одного сервиса может быть несколько чартов в регионе (например, в СНГ) — берём среднее по ним,
 // чтобы каждый сервис весил одинаково, а потом складываем сервисы.
 function build(charts) {
+  return rank(charts).slice(0, 5).map(t => ({ track: t.track, artist: t.artist, cover: t.cover }));
+}
+function rank(charts) {
   const map = new Map(), per = {};
   for (const c of charts) per[c.platform] = (per[c.platform] || 0) + 1;
   for (const c of charts) for (const r of c.rows) {
     const pos = Number(r[0]); if (!(pos >= 1 && pos <= 100) || !r[3]) continue;
     const k = keyOf(r[3], r[4]);
     let t = map.get(k);
-    if (!t) map.set(k, t = { track: r[3], artist: r[4], cover: '', score: 0, best: 999, plats: new Set(), np: 99, seen: new Set() });
+    if (!t) map.set(k, t = { key: k, track: r[3], artist: r[4], cover: '', label: '', score: 0, best: 999, plats: new Map(), np: 99, seen: new Set() });
     const ck = c.platform + '|' + c.country; if (t.seen.has(ck)) continue; t.seen.add(ck);
     t.score += (101 - pos) / per[c.platform];
-    t.plats.add(c.platform);
+    if (!t.plats.has(c.platform) || pos < t.plats.get(c.platform)) t.plats.set(c.platform, pos);
     if (pos < t.best) t.best = pos;
     const np = NAME_PREF.indexOf(c.platform); if (np >= 0 && np < t.np) { t.np = np; t.track = r[3]; t.artist = r[4]; }
     if (!t.cover && /^https:\/\//.test(r[8] || '')) t.cover = r[8];
+    if (!t.label && r[5]) t.label = String(r[5]);
   }
   return [...map.values()]
-    .sort((a, b) => b.score - a.score || b.plats.size - a.plats.size || a.best - b.best)
-    .slice(0, 5)
-    .map(t => ({ track: t.track, artist: t.artist, cover: t.cover }));
+    .sort((a, b) => b.score - a.score || b.plats.size - a.plats.size || a.best - b.best);
+}
+
+// МЕГА ЧАРТ: те же очки, что у ТОП-5, но 100 позиций для каждого региона, где есть хотя бы 2 сервиса.
+// История (прошлое место, пик, дебют, дни в чарте и на №1) хранится в самом charts/mega.json.
+const MEGA_SIZE = 100, MEGA_MIN_PLATFORMS = 2, MEGA_KEEP_DAYS = 60;
+const mskDate = d => new Date(d.getTime() + 3 * 3600e3).toISOString().slice(0, 10);
+const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+function computeMega(charts, old, now) {
+  now = now || new Date();
+  const D = mskDate(now);
+  old = old && old.date ? old : null;
+  // предыдущий день, по которому считается «прошлое место»
+  const prevDay = !old ? null : old.date < D ? old.date : (old.prev_date || null);
+  const out = { updated: now.toISOString(), date: D, prev_date: prevDay, from: (old && old.from) || D, regions: {}, hist: {} };
+  for (const r of REGIONS) {
+    const cs = charts.filter(c => (r === 'cis' ? CIS.includes(c.country) : c.country === r));
+    if (new Set(cs.map(c => c.platform)).size < MEGA_MIN_PLATFORMS) continue;
+    const list = rank(cs).slice(0, MEGA_SIZE);
+    const H = (old && old.hist && old.hist[r]) || {}, NH = {};
+    const hadRegion = !!(old && old.regions && old.regions[r]);
+    out.regions[r] = list.map((t, i) => {
+      const pos = i + 1, h = H[t.key];
+      let e;
+      if (!h) e = { peak: pos, deb: D, dpos: pos, days: 1, last: D, pos, prev: null, st: hadRegion ? 'new' : null, n1: pos === 1 ? 1 : 0, n1d: pos === 1 ? D : '' };
+      else if (h.last === D) e = { ...h, pos, peak: Math.min(h.peak, pos) };   // повторный расчёт в тот же день
+      else e = { ...h, days: h.days + 1, last: D, pos, peak: Math.min(h.peak, pos), prev: h.last === prevDay ? h.pos : null, st: h.last === prevDay ? null : 're' };
+      if (pos === 1 && e.n1d !== D) { e.n1 = (e.n1 || 0) + 1; e.n1d = D; }
+      NH[t.key] = e;
+      const plats = [...t.plats].sort((a, b) => a[1] - b[1] || ORDER.indexOf(a[0]) - ORDER.indexOf(b[0])).map(([p, n]) => p + ':' + n).join('|');
+      // поля как у обычных чартов на странице + список площадок с местами
+      return [pos, e.prev, e.peak, t.track, t.artist, t.label || '', null, null, t.cover || '', e.st, e.deb, e.dpos, e.days, e.n1 || null, plats];
+    });
+    // треки, выпавшие из чарта, помним ещё MEGA_KEEP_DAYS дней — для пометки «Возврат» и пика
+    for (const [k, h] of Object.entries(H)) if (!NH[k] && daysBetween(h.last, D) <= MEGA_KEEP_DAYS) NH[k] = h;
+    out.hist[r] = NH;
+  }
+  return out;
 }
 
 // ТОП-5 для каждого региона, где есть хотя бы один чарт.
@@ -164,6 +203,14 @@ async function main() {
     if (np < MIN_PLATFORMS) { note(`Пришли данные только по ${np} сервисам (${charts.length} чартов) — ТОП-5 не меняю`, "warning"); return; }
     res = compute(charts);
     got = `${charts.length} чартов, ${np} сервисов`;
+    // МЕГА ЧАРТ — рядом со страницей чартов, история берётся из прошлой версии файла
+    const mf = path.join(path.dirname(file), "mega.json");
+    const hf = path.join(path.dirname(file), "mega-hist.json");   // история отдельно, чтобы страница её не скачивала
+    let old = null; try { old = JSON.parse(fs.readFileSync(mf, "utf8")); old.hist = JSON.parse(fs.readFileSync(hf, "utf8")); } catch (e) {}
+    const { hist, ...mega } = computeMega(charts, old);
+    fs.writeFileSync(mf, JSON.stringify(mega) + "\n");
+    fs.writeFileSync(hf, JSON.stringify(hist) + "\n");
+    got += `, МЕГА ЧАРТ: ${Object.keys(mega.regions).length} регионов`;
   }
   let changed = false;
   const put = (f, re, fn, label) => {
@@ -181,4 +228,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
-module.exports = { compute, render, renderHome, keyOf };
+module.exports = { compute, computeMega, render, renderHome, keyOf };

@@ -75,6 +75,16 @@ h2{font-family:var(--f-disp);font-weight:600;font-size:clamp(26px,3.4vw,44px);li
 .chip{flex:0 0 auto;font:600 14px/1 var(--f-body);padding:10px 14px;border-radius:20px;border:1px solid var(--line);background:var(--white);color:var(--black);cursor:pointer;min-height:44px;transition:background .2s,color .2s,border-color .2s}
 .chip:hover{border-color:var(--black)}
 .chip[aria-pressed="true"]{background:var(--black);color:var(--white);border-color:var(--black)}
+.chip.mega{font-family:var(--f-disp);font-weight:700;letter-spacing:.02em;border-color:var(--orange);color:var(--orange)}
+.chip.mega[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:var(--black)}
+.box .v.dt{font-size:clamp(22px,3vw,40px)}
+@media(max-width:600px){.box .v.dt{font-size:22px}}
+.box.pl{grid-column:1/-1;min-height:0}
+.pls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 0;padding:0;list-style:none}
+.pls li{border:1px solid #2A2A2D;border-radius:20px;padding:7px 12px;font-size:14px;color:#fff}
+.pls b{color:var(--orange);margin-left:6px}
+.mintro{margin:0 0 14px;color:var(--muted,#6B6B70);font-size:15px;max-width:720px}
+.mintro b{color:var(--black)}
 .chip sup{font-size:11px;margin-left:3px;opacity:.6}
 .filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .filters label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:600}
@@ -396,6 +406,7 @@ footer .wrap{align-items:center}
 </div></section>
 
 <section style="padding-bottom:64px"><div class="wrap">
+  <p class="mintro" id="mintro" hidden><b>МЕГА ЧАРТ</b> — сводный рейтинг по всем сервисам сразу: VK Музыка, Яндекс Музыка, Звук, КИОН Музыка, Apple Music, Spotify и Shazam. Чем выше трек на большем числе площадок, тем выше он здесь. <a href="#mega-how">Как считается</a></p>
   <div class="chead"><span id="capDate"></span></div>
   <ol class="chart" id="chart"><li class="ldr" role="status"><span class="ldr-c" aria-hidden="true"><i>♪</i><i>♫</i><i>♬</i></span><span class="ldr-t">Загружаем чарт…</span></li></ol>
   <div class="more"><button id="more" type="button" hidden>Показать ещё</button></div>
@@ -412,6 +423,10 @@ footer .wrap{align-items:center}
     <details><summary>Охват<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
       <div class="kv"><span><b id="cnt">…</b><i>чартов на сайте</i></span><span><b id="regs">…</b><i>регионов</i></span><span><b id="svc">…</b><i>сервисов</i></span></div>
       <p id="svcList">VK Музыка: СНГ, Азербайджан, Армения, Беларусь, Казахстан, Россия, Узбекистан. Яндекс Музыка: Россия. Звук: Россия. КИОН Музыка: Россия. Apple Music: Мир, Азербайджан, Армения, Беларусь, Грузия, Казахстан, Киргизия, Молдова, Россия, Таджикистан, Туркменистан, Узбекистан, Украина. Spotify: Мир, Беларусь, Казахстан, Украина. Shazam: Мир, Беларусь, Казахстан, Россия, Узбекистан, Украина.</p>
+    </div></details>
+    <details id="mega-how"><summary>Как считается МЕГА ЧАРТ<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
+      <p>За каждое место в чарте сервиса трек получает очки: 1-е место — 100 очков, 100-е — 1. Очки по всем сервисам региона складываются. Если у сервиса в регионе несколько чартов (например, в СНГ), берётся их среднее, чтобы каждый сервис весил одинаково. При равенстве очков выше тот, кто есть на большем числе площадок.</p>
+      <p>МЕГА ЧАРТ собирается для регионов, где есть данные хотя бы двух сервисов, и пересчитывается каждые 6 часов. Первые пять мест — это ТОП-5 треков по всем площадкам. История мест (прошлое место, пик, дни в чарте) ведётся с 12.12.2026.</p>
     </div></details>
     <details><summary>Источники<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
       <p>Все позиции взяты из открытых источников: публичных чартов и плейлистов Apple Music, Spotify, Shazam, Яндекс Музыки, VK Музыки, Звука и КИОН Музыки. Лейблы и обложки определяются по открытым данным Deezer, Apple Music, Яндекс Музыки и VK Музыки.</p>
@@ -436,7 +451,9 @@ footer .wrap{align-items:center}
 /* ===== Настройки ===== */
 // Адрес веб-приложения Apps Script (…/exec). Пусто — показываются демо-данные.
 const API_URL = '';
-const DEFAULT = ['vk_music','ru'];   // что открыто при первом заходе
+const DEFAULT = ['mega','ru'];   // что открыто при первом заходе
+// МЕГА ЧАРТ: сводный рейтинг по всем сервисам, считается GitHub Actions вместе с ТОП-5 (без капчи, статичный файл).
+const MEGA_URL = '/charts/mega.json';
 // Защищённый доступ: адрес функции в Яндекс Облаке. Когда он задан, страница берёт данные
 // только через неё, а адрес Apps Script выше больше не используется (его можно стереть).
 const PROXY_URL = 'https://functions.yandexcloud.net/d4et05n4ue1fpsiebiu3';
@@ -444,11 +461,11 @@ const PROXY_URL = 'https://functions.yandexcloud.net/d4et05n4ue1fpsiebiu3';
 const CAPTCHA_KEY = 'ysc1_artfO3DfUFATcpCgWdKUeL6uVXTtyhxi92a2YrZMcef2c3c5';
 /* ===================== */
 
-const PLAT={vk_music:'VK Музыка',yandex_music:'Яндекс Музыка',zvuk:'Звук',kion_music:'КИОН Музыка',apple_music:'Apple Music',spotify:'Spotify',shazam:'Shazam'};
+const PLAT={mega:'МЕГА ЧАРТ',vk_music:'VK Музыка',yandex_music:'Яндекс Музыка',zvuk:'Звук',kion_music:'КИОН Музыка',apple_music:'Apple Music',spotify:'Spotify',shazam:'Shazam'};
 // Сервисы, которые подключены позже общего старта: свой день начала статистики.
 const PLAT_FROM={zvuk:'2026-12-11',kion_music:'2026-12-11'};
-const statsFrom=()=>{const a=DATA.stats_from||'',b=PLAT_FROM[plat]||'';return a>b?a:b};
-const PLAT_ORDER=['vk_music','yandex_music','zvuk','kion_music','apple_music','spotify','shazam'];
+const statsFrom=()=>{if(plat==='mega')return MEGA&&MEGA.from||'';const a=DATA.stats_from||'',b=PLAT_FROM[plat]||'';return a>b?a:b};
+const PLAT_ORDER=['mega','vk_music','yandex_music','zvuk','kion_music','apple_music','spotify','shazam'];
 const CTRY={ru:'Россия',cis:'СНГ',kz:'Казахстан',by:'Беларусь',ua:'Украина',uz:'Узбекистан',kg:'Киргизия',tj:'Таджикистан',tm:'Туркменистан',md:'Молдова',am:'Армения',az:'Азербайджан',ge:'Грузия',global:'Мир'};
 // Сначала крупные регионы (Мир, СНГ), потом страны по алфавиту.
 const CTRY_ORDER=['global','cis',...Object.keys(CTRY).filter(c=>c!=='global'&&c!=='cis').sort((a,b)=>CTRY[a].localeCompare(CTRY[b],'ru'))];
@@ -532,10 +549,17 @@ function api(params){
   }));
 }
 
-let DEMO=null;
+let DEMO=null,MEGA=null;
+// Ссылка «Как считается» раскрывает пояснение в блоке «О данных».
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#mega-how"]');if(a){const d=$('mega-how');if(d)d.open=true}});
 function load(){
   if(!API_URL&&!PROXY_URL){DEMO=demo();start({...DEMO,sources:DEMO.sources.map(({rows,...m})=>m)},true);return}
-  api({}).then(d=>start(d,false)).catch(()=>{start({sources:[]},false);$('chart').innerHTML='<li class="empty">Не удалось загрузить данные</li>'});
+  const mega=fetch(MEGA_URL,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  Promise.all([api({}).catch(()=>null),mega]).then(([d,m])=>{
+    if(m&&m.regions)MEGA=m;
+    if(!d&&!MEGA){start({sources:[]},false);$('chart').innerHTML='<li class="empty">Не удалось загрузить данные</li>';return}
+    start(d||{sources:[]},false);
+  });
 }
 
 // Строки чарта подгружаются только для выбранного сервиса и региона.
@@ -551,6 +575,7 @@ function norm(rows,fields){
 function rowsFor(p,c){
   const k=p+'|'+c;
   if(ROWS[k])return Promise.resolve(ROWS[k]);
+  if(p==='mega')return Promise.resolve(ROWS[k]=(MEGA&&MEGA.regions[c])||[]);
   const got=DEMO?Promise.resolve({source:DEMO.sources.find(s=>s.platform===p&&s.country===c)}):api({platform:p,country:c});
   return got.then(d=>(ROWS[k]=norm((d.source&&d.source.rows)||[],d.fields)));
 }
@@ -560,20 +585,22 @@ const ctrs=p=>DATA.sources.filter(s=>s.platform===p).map(s=>s.country).sort(byOr
 
 function start(d,isDemo){
   DATA=d&&d.sources?d:{sources:[]};$('demo').style.display=isDemo?'block':'none';
+  const real=DATA.sources.filter(s=>s.platform!=='mega');
+  if(MEGA)DATA={...DATA,updated:DATA.updated||MEGA.updated,sources:[...Object.keys(MEGA.regions).map(c=>({platform:'mega',country:c,chart_date:MEGA.date})),...real]};
   const S=DATA.sources;
   $('upd').textContent=d.updated?fmtDate(d.updated):'—';
   $('fupd').textContent=d.updated?'Обновлено '+fmtDate(d.updated):'';
-  $('cnt').textContent=S.length;
-  $('regs').textContent=new Set(S.map(s=>s.country).filter(c=>c!=='global'&&c!=='cis')).size;
-  $('svc').textContent=plats().length;
-  $('svcList').textContent=plats().map(p=>`${PLAT[p]||p}: ${ctrs(p).map(c=>CTRY[c]||c.toUpperCase()).join(', ')}`).join('. ')+'.';
+  $('cnt').textContent=real.length;
+  $('regs').textContent=new Set(real.map(s=>s.country).filter(c=>c!=='global'&&c!=='cis')).size;
+  $('svc').textContent=plats().filter(p=>p!=='mega').length;
+  $('svcList').textContent=plats().filter(p=>p!=='mega').map(p=>`${PLAT[p]||p}: ${ctrs(p).map(c=>CTRY[c]||c.toUpperCase()).join(', ')}`).join('. ')+'.';
   let saved=null;try{saved=JSON.parse(localStorage.getItem('charts-sel'))}catch(e){}
   let want=saved&&S.some(s=>s.platform===saved[0]&&s.country===saved[1])?saved:DEFAULT;
   const ureg=new URLSearchParams(location.search).get("region");
-  if(ureg&&S.some(s=>s.country===ureg))want=[S.some(s=>s.platform===want[0]&&s.country===ureg)?want[0]:S.find(s=>s.country===ureg).platform,ureg];
+  if(ureg&&S.some(s=>s.country===ureg))want=[S.some(s=>s.platform==='mega'&&s.country===ureg)?'mega':S.some(s=>s.platform===want[0]&&s.country===ureg)?want[0]:S.find(s=>s.country===ureg).platform,ureg];
   plat=plats().includes(want[0])?want[0]:(plats()[0]||'');
   ctry=ctrs(plat).includes(want[1])?want[1]:(ctrs(plat)[0]||'');
-  $('chips').innerHTML=plats().map(p=>`<button type="button" class="chip" data-v="${esc(p)}">${esc(PLAT[p]||p)}</button>`).join('');
+  $('chips').innerHTML=plats().map(p=>`<button type="button" class="chip${p==='mega'?' mega':''}" data-v="${esc(p)}">${esc(PLAT[p]||p)}</button>`).join('');
   render();
 }
 
@@ -655,6 +682,7 @@ function render(){
   try{localStorage.setItem('charts-sel',JSON.stringify([plat,ctry]))}catch(e){}
   const s=DATA.sources.find(x=>x.platform===plat&&x.country===ctry);
   $('capDate').textContent=s?`${PLAT[plat]||plat} · ${CTRY[ctry]||ctry} · ${fmtDate(s.chart_date)}`:'';
+  $('mintro').hidden=plat!=='mega';
   if(!s){draw(null,[]);return}
   const my=++req;
   if(!ROWS[plat+'|'+ctry])loading();
@@ -676,7 +704,7 @@ function rowHtml(r,i){
   const from=b=>deb&&(!b||deb>b)?deb:b;
   const cover=/^https:\/\//.test(r[8]||'')?`<img src="${esc(r[8])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
   // Показываем только те показатели, по которым есть данные.
-  const box=(h,v,note)=>v==null||v===''?'':`<div class="box on"><h4>${h}</h4><div class="v">${esc(v)}</div><small>${note||''}</small></div>`;
+  const box=(h,v,note,cls)=>v==null||v===''?'':`<div class="box on"><h4>${h}</h4><div class="v${cls?' '+cls:''}">${esc(v)}</div><small>${note||''}</small></div>`;
   const since=d=>d?'с '+esc(fmtDate(d)):'';
   return `<li class="row${r[0]===1?' first':''}" data-i="${i}"><button class="rbtn" type="button" aria-expanded="false" aria-controls="d${i}">
     <span class="num">${r[0]}</span><span class="cov">${cover||'♪'}</span>${trend(r)}
@@ -685,10 +713,11 @@ function rowHtml(r,i){
     <span class="tog" aria-hidden="true">↓</span></button>
     <div class="det" id="d${i}" hidden>
       ${box('Лучшая позиция',r[2]??r[0],since(from(statsFrom())))}
-      ${box('Дебют в чарте',deb?fmtDate(deb):null,(r[11]??(r[10]?null:r[0]))!=null?'на '+esc(r[11]??r[0])+' месте':'')}
+      ${box('Дебют в чарте',deb?fmtDate(deb):null,(r[11]??(r[10]?null:r[0]))!=null?'на '+esc(r[11]??r[0])+' месте':'','dt')}
       ${box('Дней в чарте',r[12],since(from(statsFrom())))}
       ${box('Дней в ТОП-3',r[7]||null,since(from(DATA.top_days_from)))}
       ${box('Дней на №1',r[13]||null,since(from(statsFrom())))}
+      ${r[14]?`<div class="box on pl"><h4>Места на площадках</h4><ul class="pls">${String(r[14]).split('|').map(x=>{const[p,n]=x.split(':');return `<li>${esc(PLAT[p]||p)}<b>№${esc(n)}</b></li>`}).join('')}</ul></div>`:''}
     </div></li>`;
 }
 let CUR=[];
