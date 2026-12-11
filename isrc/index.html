@@ -138,11 +138,14 @@ a.by{font-weight:600;color:var(--black);text-decoration:none;border-bottom:2px s
 .t5go:hover{background:var(--orange)}
 @media(max-width:1100px){.t5l{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}.t5{flex:0 0 230px;scroll-snap-align:start}}
 @media(max-width:600px){.t5h .wrap{padding-block:44px 52px}.t5{flex-basis:78%}.t5go{width:100%;justify-content:center}}
+.top-by{margin-left:auto;font-size:14px;padding-block:6px 2px;white-space:nowrap}
+@media(max-width:640px){.top-by{font-size:11px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <h1><a class="logo" href="/isrc/"><i>№1</i><span>Поиск ISRC</span></a></h1>
+  <a class="by top-by" href="https://nikita-sinopalnikov-marketer.ru/">by Nikita Sinopalnikov</a>
 </div></header>
 
 <main>
@@ -182,8 +185,7 @@ a.by{font-weight:600;color:var(--black);text-decoration:none;border-bottom:2px s
 <!--/T5HOME-->
 
 <section class="band dark" id="faq"><div class="wrap">
-  <h2>Вопросы про ISRC</h2>
-  <p class="sub" style="margin:0 0 20px">Коротко о кодах, которые нужны артистам, лейблам и дистрибьюторам.</p>
+  <h2 style="margin-bottom:20px">Вопросы про ISRC</h2>
   <details><summary>Что такое ISRC<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
     <p>ISRC (International Standard Recording Code) — международный код звукозаписи из 12 знаков, например RU-A1D-23-00123. Первые две буквы — страна, затем код владельца, год и номер записи.</p>
     <p>По ISRC стриминги, дистрибьюторы и авторские общества считают прослушивания и распределяют выплаты. Одна и та же песня может иметь несколько ISRC: ремастер, сингл и версия в альбоме считаются разными записями.</p>
