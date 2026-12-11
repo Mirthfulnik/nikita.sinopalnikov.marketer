@@ -24,6 +24,8 @@ const FIELDS = ['position', 'prev_position', 'peak_position', 'track', 'artist',
 const NAME_PREF = ['apple_music', 'yandex_music', 'zvuk', 'vk_music', 'kion_music', 'shazam', 'spotify'];
 const SITE = 'https://nikita-sinopalnikov-marketer.ru/charts/';
 
+// В GitHub Actions итог виден как заметка у запуска, без входа в аккаунт.
+const note = (msg, level) => { console.log(msg); if (process.env.GITHUB_ACTIONS) console.log(`::${level || 'notice'} title=ТОП-5::${String(msg).replace(/\r?\n/g, '%0A')}`); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtDate = s => { const m = String(s || '').match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
 
@@ -128,21 +130,23 @@ async function fromApps() {
 async function main() {
   const [file, flag, input] = process.argv.slice(2);
   if (!file) throw new Error('укажите путь к charts/index.html');
-  let res;
+  let res, got = '';
   if (flag === '--result') res = JSON.parse(fs.readFileSync(input, 'utf8'));
   else {
     const charts = (flag === '--input' ? JSON.parse(fs.readFileSync(input, 'utf8')) : await fromApps()).filter(c => c.rows && c.rows.length);
     const np = new Set(charts.map(c => c.platform)).size;
-    if (np < MIN_PLATFORMS) { console.log(`сервисов только ${np}, блок не меняю`); return; }
+    if (np < MIN_PLATFORMS) { note(`Пришли данные только по ${np} сервисам (${charts.length} чартов) — ТОП-5 не меняю`, 'warning'); return; }
     res = compute(charts);
+    got = `${charts.length} чартов, ${np} сервисов`;
   }
   const html = fs.readFileSync(file, 'utf8');
   const re = /<!--TOP5-->[\s\S]*?<!--\/TOP5-->/;
   if (!re.test(html)) throw new Error('в странице нет меток <!--TOP5--> … <!--/TOP5-->');
   const next = html.replace(re, () => render(res));
-  if (next === html) { console.log('без изменений'); return; }
+  const summary = REGIONS.filter(r => res[r]).map(r => `${CTRY[r]}: ${res[r].map(t => t.track).join(' · ')}`).join('\n');
+  if (next === html) { note(`ТОП-5 не изменился${got ? ' (' + got + ')' : ''}\n` + summary); return; }
   fs.writeFileSync(file, next);
-  console.log(REGIONS.filter(r => res[r]).map(r => `${CTRY[r]}: ${res[r].map(t => t.track).join(' · ')}`).join('\n'));
+  note(`ТОП-5 обновлён${got ? ' (' + got + ')' : ''}\n` + summary);
 }
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
