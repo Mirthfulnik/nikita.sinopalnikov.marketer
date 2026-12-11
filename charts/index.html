@@ -309,7 +309,7 @@ footer .wrap{align-items:center}
     </div></details>
     <details><summary>Охват<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
       <div class="kv"><span><b id="cnt">…</b><i>чартов на сайте</i></span><span><b id="regs">…</b><i>регионов</i></span><span><b id="svc">…</b><i>сервисов</i></span></div>
-      <p id="svcList">VK Музыка: Россия, СНГ, Казахстан, Беларусь, Узбекистан, Армения, Азербайджан. Яндекс Музыка: Россия. Звук: Россия. КИОН Музыка: Россия. Apple Music: Россия, Казахстан, Беларусь, Украина, Узбекистан, Киргизия, Таджикистан, Туркменистан, Молдова, Армения, Азербайджан, Грузия, Мир. Spotify: Казахстан, Беларусь, Украина, Мир. Shazam: Россия, Казахстан, Беларусь, Украина, Узбекистан, Мир.</p>
+      <p id="svcList">VK Музыка: СНГ, Азербайджан, Армения, Беларусь, Казахстан, Россия, Узбекистан. Яндекс Музыка: Россия. Звук: Россия. КИОН Музыка: Россия. Apple Music: Мир, Азербайджан, Армения, Беларусь, Грузия, Казахстан, Киргизия, Молдова, Россия, Таджикистан, Туркменистан, Узбекистан, Украина. Spotify: Мир, Беларусь, Казахстан, Украина. Shazam: Мир, Беларусь, Казахстан, Россия, Узбекистан, Украина.</p>
     </div></details>
     <details><summary>Источники<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
       <p>Все позиции взяты из открытых источников: публичных чартов и плейлистов Apple Music, Spotify, Shazam, Яндекс Музыки, VK Музыки, Звука и КИОН Музыки. Лейблы и обложки определяются по открытым данным Deezer, Apple Music, Яндекс Музыки и VK Музыки.</p>
@@ -348,7 +348,8 @@ const PLAT_FROM={zvuk:'2026-12-11',kion_music:'2026-12-11'};
 const statsFrom=()=>{const a=DATA.stats_from||'',b=PLAT_FROM[plat]||'';return a>b?a:b};
 const PLAT_ORDER=['vk_music','yandex_music','zvuk','kion_music','apple_music','spotify','shazam'];
 const CTRY={ru:'Россия',cis:'СНГ',kz:'Казахстан',by:'Беларусь',ua:'Украина',uz:'Узбекистан',kg:'Киргизия',tj:'Таджикистан',tm:'Туркменистан',md:'Молдова',am:'Армения',az:'Азербайджан',ge:'Грузия',global:'Мир'};
-const CTRY_ORDER=Object.keys(CTRY);
+// Сначала крупные регионы (Мир, СНГ), потом страны по алфавиту.
+const CTRY_ORDER=['global','cis',...Object.keys(CTRY).filter(c=>c!=='global'&&c!=='cis').sort((a,b)=>CTRY[a].localeCompare(CTRY[b],'ru'))];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=s=>{const m=String(s||'').match(/^(\d{4})-(\d\d)-(\d\d)(?:[ T](\d\d:\d\d))?/);return m?`${m[3]}.${m[2]}.${m[1]}${m[4]?' '+m[4]:''}`:String(s||'')};
