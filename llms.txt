@@ -5,6 +5,7 @@
 ## Страницы
 
 - [Главная и кейсы](https://nikita-sinopalnikov-marketer.ru/): обо мне, кейсы для бизнеса (#business) и для артистов (#artists)
+- [English version](https://nikita-sinopalnikov-marketer.ru/en/) и [ქართული ვერსია](https://nikita-sinopalnikov-marketer.ru/ka/): та же страница на английском и грузинском
 - [Музыкальные чарты](https://nikita-sinopalnikov-marketer.ru/charts/): ежедневные чарты VK Музыки, Яндекс Музыки, Звука, КИОН Музыки, Apple Music, Spotify и Shazam по России, СНГ и миру; позиции, изменение места, лучшая позиция, лейблы
 - [Политика конфиденциальности](https://nikita-sinopalnikov-marketer.ru/legal/privacy/)
 
@@ -32,4 +33,4 @@
 
 ## English summary
 
-Nikita Sinopalnikov is a performance marketer and media buyer working with businesses (marketing strategy, analytics, digital promotion, branding) and music artists (VK Ads promotion, production). 13 promoted tracks reached the VK Music top 100. The site also hosts daily music charts for VK Music, Yandex Music, Zvuk, KION Music, Apple Music, Spotify and Shazam: https://nikita-sinopalnikov-marketer.ru/charts/
+Nikita Sinopalnikov is a performance marketer and media buyer working with businesses (marketing strategy, analytics, digital promotion, branding) and music artists (VK Ads promotion, production). 13 promoted tracks reached the VK Music top 100. The site also hosts daily music charts for VK Music, Yandex Music, Zvuk, KION Music, Apple Music, Spotify and Shazam: https://nikita-sinopalnikov-marketer.ru/charts/ English version of the portfolio: https://nikita-sinopalnikov-marketer.ru/en/
