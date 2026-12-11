@@ -214,6 +214,8 @@ footer .wrap{align-items:center}
 .mq .mq-in{animation:mq var(--t,4s) linear infinite alternate}
 @keyframes mq{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--d,0))}}
 @media(prefers-reduced-motion:reduce){.mq .mq-in{animation:none}.ti .mq{text-overflow:ellipsis}}
+/* Телефоны и узкие экраны: трек, артист и лейбл друг под другом */
+@media(max-width:900px){.ti{display:flex;flex-direction:column;gap:2px;align-items:stretch}}
 .nums{display:grid;grid-template-columns:auto auto;gap:2px 12px;align-items:baseline;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
 .nums b{font-size:15px;color:var(--black);letter-spacing:0;font-variant-numeric:tabular-nums;text-align:right;min-width:2ch}
 .tog{width:36px;height:36px;border-radius:50%;background:var(--orange);color:var(--black);display:grid;place-items:center;font-size:16px;transition:transform .25s}
@@ -323,10 +325,14 @@ function demo(){
 // Запрос к API: JSON, а если браузер не пустил — JSONP.
 function api(params){
   const url=API_URL+(API_URL.includes('?')?'&':'?')+new URLSearchParams(params).toString();
-  return fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>new Promise((ok,fail)=>{
+  // Если ответ не пришёл за 15 секунд, пробуем ещё раз через JSONP, а потом показываем ошибку.
+  const ac=window.AbortController?new AbortController():null;const tm=ac&&setTimeout(()=>ac.abort(),15000);
+  return fetch(url,ac?{signal:ac.signal}:{}).then(r=>{clearTimeout(tm);if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>new Promise((ok,fail)=>{
     const cb='__charts'+Date.now()+Math.floor(Math.random()*1e6);const s=document.createElement('script');
-    window[cb]=d=>{delete window[cb];s.remove();ok(d)};
-    s.onerror=()=>{delete window[cb];s.remove();fail(new Error('load'))};
+    const end=()=>{clearTimeout(t2);window[cb]=()=>{};s.remove()};
+    const t2=setTimeout(()=>{end();fail(new Error('timeout'))},20000);
+    window[cb]=d=>{end();delete window[cb];ok(d)};
+    s.onerror=()=>{end();fail(new Error('load'))};
     s.src=url+'&callback='+cb;document.body.appendChild(s);
   }));
 }
