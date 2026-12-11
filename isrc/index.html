@@ -118,6 +118,26 @@ a.by{font-weight:600;color:var(--black);text-decoration:none;border-bottom:2px s
 @media(max-width:640px){.wrap{padding-inline:16px}form{flex-direction:column}.go{width:100%}
   .card{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px}.cov{width:72px;height:72px}
   .tt{font-size:17px}.isrc,.kv,.lnk,.tbl{grid-column:1/-1}}
+
+/* ТОП-5 СНГ: блок со ссылкой на чарты (как на странице «Артистам») */
+.t5h{border-top:1px solid var(--line)}
+.t5h .wrap{display:block;padding-block:56px}
+.t5hd{font-family:var(--f-disp);font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 20px;color:var(--black)}
+.t5hd .t5r{color:var(--orange)}
+.t5l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.t5{display:grid;grid-template-columns:auto 56px minmax(0,1fr);gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.t5:first-child{border-color:var(--orange)}
+.t5n{font-family:var(--f-disp);font-weight:600;font-size:18px;min-width:1.1em;text-align:center}
+.t5:first-child .t5n{color:var(--orange)}
+.t5c{width:56px;height:56px;border-radius:8px;background:var(--soft);overflow:hidden;display:block}
+.t5c img{width:100%;height:100%;object-fit:cover;display:block}
+.t5t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.t5t b{font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t5t span{font-size:13px;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t5go{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:15px 26px;border-radius:999px;background:var(--black);color:var(--white);font:600 15px/1 var(--f-disp);text-decoration:none;transition:background .2s}
+.t5go:hover{background:var(--orange)}
+@media(max-width:1100px){.t5l{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}.t5{flex:0 0 230px;scroll-snap-align:start}}
+@media(max-width:600px){.t5h .wrap{padding-block:44px 52px}.t5{flex-basis:78%}.t5go{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -146,6 +166,20 @@ a.by{font-weight:600;color:var(--black);text-decoration:none;border-bottom:2px s
 </div></section>
 
 <section aria-label="Результаты поиска"><div class="wrap"><div id="out" aria-live="polite"></div></div></section>
+
+<!--T5HOME-->
+<section class="t5h" id="top5" aria-labelledby="h-t5"><div class="wrap">
+ <h2 class="t5hd" id="h-t5">ТОП-5 треков <span class="t5r">СНГ</span></h2>
+ <ol class="t5l">
+  <li class="t5"><span class="t5n">1</span><span class="t5c"><img src="https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg" alt="Обложка: Не виновен — Icegergert &amp; A-THIS 52" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t5t"><b title="Не виновен">Не виновен</b><span title="Icegergert &amp; A-THIS 52">Icegergert &amp; A-THIS 52</span></span></li>
+  <li class="t5"><span class="t5n">2</span><span class="t5c"><img src="https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg" alt="Обложка: Земляк — Koss &amp; ПЛУТТО" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t5t"><b title="Земляк">Земляк</b><span title="Koss &amp; ПЛУТТО">Koss &amp; ПЛУТТО</span></span></li>
+  <li class="t5"><span class="t5n">3</span><span class="t5c"><img src="https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg" alt="Обложка: ДИНАСТИЯ — VILLIAN &amp; madk1d" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t5t"><b title="ДИНАСТИЯ">ДИНАСТИЯ</b><span title="VILLIAN &amp; madk1d">VILLIAN &amp; madk1d</span></span></li>
+  <li class="t5"><span class="t5n">4</span><span class="t5c"><img src="https://cdn-images.dzcdn.net/images/cover/5c31bca0ae6e38343a9cbc8e8d988b94/250x250-000000-80-0-0.jpg" alt="Обложка: КИС Ю — NEXTIME &amp; Даник" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t5t"><b title="КИС Ю">КИС Ю</b><span title="NEXTIME &amp; Даник">NEXTIME &amp; Даник</span></span></li>
+  <li class="t5"><span class="t5n">5</span><span class="t5c"><img src="https://cdn-images.dzcdn.net/images/cover/0281439452f99ed1988d4660c92cf8c0/250x250-000000-80-0-0.jpg" alt="Обложка: Шадэ — By Индия, Xcho &amp; МОТ" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t5t"><b title="Шадэ">Шадэ</b><span title="By Индия, Xcho &amp; МОТ">By Индия, Xcho &amp; МОТ</span></span></li>
+ </ol>
+ <a class="t5go" href="/charts/?region=cis">Смотреть чарты <span aria-hidden="true">→</span></a>
+</div></section>
+<!--/T5HOME-->
 
 <section class="band dark" id="faq"><div class="wrap">
   <h2>Вопросы про ISRC</h2>

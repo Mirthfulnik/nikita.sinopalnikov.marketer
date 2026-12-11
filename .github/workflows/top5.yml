@@ -29,7 +29,7 @@ jobs:
         env:
           APPS_URL: ${{ secrets.APPS_URL || vars.APPS_URL }}
           APPS_KEY: ${{ secrets.APPS_KEY || vars.APPS_KEY }}
-        run: node .github/scripts/top5.js charts/index.html index.html en/index.html ka/index.html
+        run: node .github/scripts/top5.js charts/index.html index.html en/index.html ka/index.html isrc/index.html
       - name: Опубликовать, если изменился
         run: |
           [ -z "$(git status --porcelain)" ] && exit 0
