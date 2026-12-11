@@ -264,7 +264,7 @@ footer .wrap{align-items:center}
       <p id="svcList"></p>
     </div></details>
     <details><summary>Источники<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
-      <p>Все позиции взяты из открытых источников: публичных чартов и плейлистов Apple Music, Spotify, Shazam, Яндекс Музыки и VK Музыки. Лейблы определяются по открытым данным Deezer и Apple Music.</p>
+      <p>Все позиции взяты из открытых источников: публичных чартов и плейлистов Apple Music, Spotify, Shazam, Яндекс Музыки и VK Музыки. Лейблы и обложки определяются по открытым данным Deezer, Apple Music, Яндекс Музыки и VK Музыки.</p>
     </div></details>
     <details><summary>Правообладатели<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
       <p>Сайт не связан с Apple, Spotify, Shazam, Яндексом, VK и Deezer. Названия сервисов и треков принадлежат их владельцам.</p>
@@ -296,6 +296,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=s=>{const m=String(s||'').match(/^(\d{4})-(\d\d)-(\d\d)(?:[ T](\d\d:\d\d))?/);return m?`${m[3]}.${m[2]}.${m[1]}${m[4]?' '+m[4]:''}`:String(s||'')};
 const plural=(n,a,b,c)=>{const k=n%10,h=n%100;return k===1&&h!==11?a:k>=2&&k<=4&&(h<12||h>14)?b:c};
+const fmtNum=n=>Number(n).toLocaleString('ru-RU');
 const byOrder=(ord)=>(a,b)=>(ord.indexOf(a)+1||99)-(ord.indexOf(b)+1||99);
 
 let DATA={sources:[]},plat='',ctry='',shown=100;
@@ -328,11 +329,18 @@ function load(){
 
 // Строки чарта подгружаются только для выбранного сервиса и региона.
 const ROWS={};
+// Порядок колонок берём из поля fields ответа API, чтобы не зависеть от их расположения.
+const FIELDS=['position','prev_position','peak_position','track','artist','label','streams','top_days','cover','status'];
+function norm(rows,fields){
+  if(!Array.isArray(fields)||FIELDS.every((n,i)=>fields[i]===n))return rows;
+  const ix=FIELDS.map(n=>fields.indexOf(n));
+  return rows.map(r=>ix.map(i=>i<0?null:r[i]));
+}
 function rowsFor(p,c){
   const k=p+'|'+c;
   if(ROWS[k])return Promise.resolve(ROWS[k]);
   const got=DEMO?Promise.resolve({source:DEMO.sources.find(s=>s.platform===p&&s.country===c)}):api({platform:p,country:c});
-  return got.then(d=>(ROWS[k]=(d.source&&d.source.rows)||[]));
+  return got.then(d=>(ROWS[k]=norm((d.source&&d.source.rows)||[],d.fields)));
 }
 
 const plats=()=>[...new Set(DATA.sources.map(s=>s.platform))].sort(byOrder(PLAT_ORDER));
@@ -381,7 +389,9 @@ function render(){
   rowsFor(plat,ctry).then(rows=>{if(my===req)draw(s,rows)}).catch(()=>{if(my===req){draw(s,[]);$('chart').innerHTML='<li class="empty">Не удалось загрузить чарт</li>'}});
 }
 
+let FIRST=false;
 function trend(r){
+  if(FIRST&&r[9]==='new')return '<span class="trend s"><span class="a">–</span></span>';
   if(r[9]==='new')return '<span class="trend"><span class="badge">Новинка</span></span>';
   if(r[9]==='re')return '<span class="trend"><span class="badge re">Возврат</span></span>';
   if(r[1]==null)return '<span class="trend s"><span class="a">–</span></span>';
@@ -392,11 +402,11 @@ const TIP='<span class="tipx" role="tooltip">Полная история тре�
 const LOCK=TIP+'<svg class="lock" width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><rect x="2" y="14" width="26" height="18" rx="4" fill="#FF5B1F"/><path d="M8 14V10a7 7 0 0 1 14 0v4" fill="none" stroke="#FF5B1F" stroke-width="3"/><circle cx="15" cy="23" r="2.5" fill="#0B0B0C"/></svg><small>Скоро</small>';
 function rowHtml(r,i){
   const cover=/^https:\/\//.test(r[8]||'')?`<img src="${esc(r[8])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
-  const days=r[7]?`<div class="box on"><h4>Дней в чарте</h4><div class="v">${r[7]}</div><small>новый трек в ТОП-3</small></div>`:`<div class="box locked" tabindex="0"><h4>Дней в чарте</h4>${LOCK}</div>`;
+  const days=r[7]?`<div class="box on"><h4>Дней в ТОП-3</h4><div class="v">${r[7]}</div><small>${DATA.top_days_from?'с '+esc(fmtDate(DATA.top_days_from)):''}</small></div>`:`<div class="box locked" tabindex="0"><h4>Дней в чарте</h4>${LOCK}</div>`;
   return `<li class="row${r[0]===1?' first':''}" data-i="${i}"><button class="rbtn" type="button" aria-expanded="false" aria-controls="d${i}">
     <span class="num">${r[0]}</span><span class="cov">${cover||'♪'}</span>${trend(r)}
     <span class="ti"><b>${esc(r[3])}</b><span>${esc(r[4])}</span><small>${esc(r[5])||'нет данных'}</small></span>
-    <span class="nums"><span>Прошл.</span><b>${r[1]??'—'}</b><span>Пик</span><b>${r[2]??r[0]}</b></span>
+    <span class="nums"><span>Прошл.</span><b>${r[1]??'—'}</b><span>Пик</span><b>${r[2]??r[0]}</b>${r[6]!=null?`<span>Прослуш.</span><b>${fmtNum(r[6])}</b>`:''}</span>
     <span class="tog" aria-hidden="true">↓</span></button>
     <div class="det" id="d${i}" hidden>
       <div class="box on"><h4>Пиковое место</h4><div class="v">${r[2]??r[0]}</div><small>с ${esc(fmtDate(DATA.stats_from||''))}</small></div>
@@ -408,6 +418,7 @@ function rowHtml(r,i){
 let CUR=[];
 function draw(s,all){
   CUR=all.slice().sort((a,b)=>a[0]-b[0]);
+  FIRST=CUR.length>1&&CUR.every(r=>r[1]==null);
   $('chart').innerHTML=CUR.length?CUR.slice(0,shown).map(rowHtml).join(''):'<li class="empty">Нет данных по этому чарту</li>';
   $('more').hidden=CUR.length<=shown;$('more').textContent=`Показать ещё (${Math.max(0,CUR.length-shown)})`;
 }
