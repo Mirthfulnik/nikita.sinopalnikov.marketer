@@ -270,6 +270,7 @@ footer .wrap{align-items:center}
   <div style="margin-top:20px">
     <details><summary>Старт сбора статистики<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
       <div class="kv"><span><b>10.12.2026</b><i>начало сбора</i></span><span><b id="upd">…</b><i>последнее обновление, МСК</i></span></div>
+      <p>Звук и КИОН Музыка добавлены позже: статистика по ним собирается с 11.12.2026.</p>
       <p>Чарты обновляются по мере выхода новых версий: VK Музыка примерно раз в 4 часа, остальные сервисы раз в сутки.</p>
     </div></details>
     <details><summary>Охват<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
@@ -302,6 +303,9 @@ const DEFAULT = ['vk_music','ru'];   // что открыто при перво�
 /* ===================== */
 
 const PLAT={vk_music:'VK Музыка',yandex_music:'Яндекс Музыка',zvuk:'Звук',kion_music:'КИОН Музыка',apple_music:'Apple Music',spotify:'Spotify',shazam:'Shazam'};
+// Сервисы, которые подключены позже общего старта: свой день начала статистики.
+const PLAT_FROM={zvuk:'2026-12-11',kion_music:'2026-12-11'};
+const statsFrom=()=>{const a=DATA.stats_from||'',b=PLAT_FROM[plat]||'';return a>b?a:b};
 const PLAT_ORDER=['vk_music','yandex_music','zvuk','kion_music','apple_music','spotify','shazam'];
 const CTRY={ru:'Россия',cis:'СНГ',kz:'Казахстан',by:'Беларусь',ua:'Украина',uz:'Узбекистан',kg:'Киргизия',tj:'Таджикистан',tm:'Туркменистан',md:'Молдова',am:'Армения',az:'Азербайджан',ge:'Грузия',global:'Мир'};
 const CTRY_ORDER=Object.keys(CTRY);
@@ -387,7 +391,7 @@ function setPlat(p){
 }
 
 function mv(r,s){
-  if(r[1]==null)return DATA.stats_from&&s.chart_date>DATA.stats_from?'<span class="mv e">вход</span>':'<span class="mv s">—</span>';
+  if(r[1]==null)return statsFrom()&&s.chart_date>statsFrom()?'<span class="mv e">вход</span>':'<span class="mv s">—</span>';
   const d=r[1]-r[0];return d>0?`<span class="mv u">↑${d}</span>`:d<0?`<span class="mv d">↓${-d}</span>`:'<span class="mv s">=</span>';
 }
 
@@ -467,11 +471,11 @@ function rowHtml(r,i){
     <span class="nums"><span>Прошл.</span><b>${r[1]??'—'}</b><span>Пик</span><b>${r[2]??r[0]}</b></span>
     <span class="tog" aria-hidden="true">↓</span></button>
     <div class="det" id="d${i}" hidden>
-      ${box('Лучшая позиция',r[2]??r[0],since(DATA.stats_from))}
+      ${box('Лучшая позиция',r[2]??r[0],since(statsFrom()))}
       ${box('Дебют в чарте',r[10]?fmtDate(r[10]):null,r[11]!=null?'на '+esc(r[11])+' месте':'')}
-      ${box('Дней в чарте',r[12],since(DATA.stats_from))}
+      ${box('Дней в чарте',r[12],since(statsFrom()))}
       ${box('Дней в ТОП-3',r[7]||null,since(DATA.top_days_from))}
-      ${box('Дней на №1',r[13]||null,since(DATA.stats_from))}
+      ${box('Дней на №1',r[13]||null,since(statsFrom()))}
     </div></li>`;
 }
 let CUR=[];
