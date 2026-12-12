@@ -141,6 +141,7 @@ a.by{font-weight:600;color:var(--black);text-decoration:none;border-bottom:2px s
 .top-by{margin-left:auto;font-size:14px;padding-block:6px 2px;white-space:nowrap}
 @media(max-width:640px){.top-by{font-size:11px}}
 .logo .lgo{color:var(--orange);font-weight:inherit}
+.legal button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -155,7 +156,7 @@ a.by{font-weight:600;color:var(--black);text-decoration:none;border-bottom:2px s
   <p class="lead lead2">Вставьте <b>ссылку на трек</b> или введите <b>артиста и название</b>.</p>
   <form id="f" role="search">
     <label for="q" class="vh">Ссылка на трек, артист и название, ISRC или UPC</label>
-    <input id="q" name="q" type="search" autocomplete="off" placeholder="Ссылка на трек или «Артист - Название»" required>
+    <input id="q" name="q" type="search" autocomplete="off" class="ym-disable-keys" placeholder="Ссылка на трек или «Артист - Название»" required>
     <button class="go" id="go" type="submit">Найти ISRC</button>
   </form>
   <div class="ex">Например:
@@ -211,9 +212,10 @@ a.by{font-weight:600;color:var(--black);text-decoration:none;border-bottom:2px s
 <footer><div class="wrap">
   <span><b>Поиск ISRC</b> · данные Deezer и Spotify</span>
   <a class="by" href="https://nikita-sinopalnikov-marketer.ru/">by Nikita Sinopalnikov</a>
-  <span class="legal"><a href="/charts/">Музыкальные чарты ТОП-100</a> · <a href="/legal/privacy/">Политика конфиденциальности</a></span>
+  <span class="legal"><a href="/charts/">Музыкальные чарты ТОП-100</a> · <a href="/legal/privacy/">Политика конфиденциальности</a> · <button type="button" data-cookie-settings>Настройки cookie</button></span>
 </div></footer>
 
+<script src="/ns.js"></script>
 <script>
 {
 /* ===== Настройки ===== */
@@ -222,6 +224,14 @@ const API_URL = 'https://script.google.com/macros/s/AKfycby4TbucLmNF1vDWFG5gygJ_
 /* ===================== */
 
 const $=id=>document.getElementById(id);
+const ev=(n,p)=>{if(window.nsTrack)nsTrack(n,p)}; // целевые действия, см. /ns.js
+// Для аналитики: что ввели (ссылка какого сервиса, код или название), без самого текста запроса.
+function qKind(q){
+  const u=q.match(/^https?:\/\/([^/?#]+)/i);
+  if(u)return {kind:'link',service:(u[1].match(/spotify|deezer|apple|yandex|youtube|vk|zvuk/i)||['other'])[0].toLowerCase()};
+  if(/^[a-z]{2}[a-z0-9]{3}\d{7}$/i.test(q.replace(/[\s-]/g,'')))return {kind:'isrc'};
+  return {kind:/^\d{12,14}$/.test(q)?'upc':'name'};
+}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=s=>{const m=String(s||'').match(/^(\d{4})-(\d\d)-(\d\d)/);return m?`${m[3]}.${m[2]}.${m[1]}`:(/^\d{4}$/.test(s)?s:'')};
 const fmtDur=n=>n?`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`:'';
@@ -284,25 +294,30 @@ function render(r){
 }
 
 let busy=false;
-function search(q,push){
+function search(q,push,how){
   q=q.trim();if(!q||busy)return;
   $('q').value=q;
   if(push)history.replaceState(null,'','?q='+encodeURIComponent(q));
   if(!API_URL){$('demo').hidden=false;render(DEMO);return}
+  const evp={...qKind(q),how};ev('isrc_search',evp);
   busy=true;$('go').disabled=true;$('go').textContent='Ищем…';
   $('out').innerHTML='<div class="load">Ищем в Deezer и Spotify…</div>';
-  api(q).then(render).catch(()=>render({ok:false,error:'Сервер поиска не ответил. Попробуйте ещё раз через минуту.'}))
+  api(q).then(r=>{
+    const n=((r&&r.items)||[]).length;
+    ev(!r||!r.ok?'isrc_error':n?'isrc_found':'isrc_not_found',{...evp,results:n||null});
+    render(r);
+  }).catch(()=>{ev('isrc_error',evp);render({ok:false,error:'Сервер поиска не ответил. Попробуйте ещё раз через минуту.'})})
     .finally(()=>{busy=false;$('go').disabled=false;$('go').textContent='Найти ISRC'});
 }
 
-$('f').addEventListener('submit',e=>{e.preventDefault();search($('q').value,true)});
-document.querySelectorAll('.ex button').forEach(b=>b.addEventListener('click',()=>search(b.dataset.q,true)));
+$('f').addEventListener('submit',e=>{e.preventDefault();search($('q').value,true,'form')});
+document.querySelectorAll('.ex button').forEach(b=>b.addEventListener('click',()=>search(b.dataset.q,true,'example')));
 document.addEventListener('click',e=>{
   const b=e.target.closest('.copy');if(!b)return;
   navigator.clipboard.writeText(b.dataset.copy).then(()=>{const t=b.textContent;b.textContent='Скопировано';setTimeout(()=>b.textContent=t,1500)});
 });
 const q0=new URLSearchParams(location.search).get('q');
-if(q0)search(q0,false);
+if(q0)search(q0,false,'url');
 }
 </script>
 </body>
