@@ -93,9 +93,9 @@ function computeMega(charts, old, now) {
     out.regions[r] = list.map((t, i) => {
       const pos = i + 1, h = H[t.key];
       let e;
-      if (!h) e = { peak: pos, deb: D, dpos: pos, days: 1, last: D, pos, prev: null, st: hadRegion ? 'new' : null, n1: pos === 1 ? 1 : 0, n1d: pos === 1 ? D : '' };
-      else if (h.last === D) e = { ...h, pos, peak: Math.min(h.peak, pos) };   // повторный расчёт в тот же день
-      else e = { ...h, days: h.days + 1, last: D, pos, peak: Math.min(h.peak, pos), prev: h.last === prevDay ? h.pos : null, st: h.last === prevDay ? null : 're' };
+      if (!h) e = { pk0: null, peak: pos, deb: D, dpos: pos, days: 1, last: D, pos, prev: null, st: hadRegion ? 'new' : null, n1: pos === 1 ? 1 : 0, n1d: pos === 1 ? D : '' };
+      else if (h.last === D) e = { ...h, pos, peak: h.pk0 == null ? pos : Math.min(h.pk0, pos), dpos: h.deb === D ? pos : h.dpos };   // повторный расчёт в тот же день: дневные значения заменяются
+      else e = { ...h, days: h.days + 1, last: D, pos, pk0: h.peak, peak: Math.min(h.peak, pos), prev: h.last === prevDay ? h.pos : null, st: h.last === prevDay ? null : 're' };
       if (pos === 1 && e.n1d !== D) { e.n1 = (e.n1 || 0) + 1; e.n1d = D; }
       NH[t.key] = e;
       const plats = [...t.plats].sort((a, b) => a[1] - b[1] || ORDER.indexOf(a[0]) - ORDER.indexOf(b[0])).map(([p, n]) => p + ':' + n).join('|');

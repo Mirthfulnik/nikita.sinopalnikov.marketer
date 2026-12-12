@@ -77,8 +77,12 @@ h2{font-family:var(--f-disp);font-weight:600;font-size:clamp(26px,3.4vw,44px);li
 .chip[aria-pressed="true"]{background:var(--black);color:var(--white);border-color:var(--black)}
 .chip.mega{font-family:var(--f-disp);font-weight:700;letter-spacing:.02em;border-color:var(--orange);color:var(--orange)}
 .chip.mega[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:var(--black)}
-.box .v.dt{font-size:clamp(22px,3vw,40px)}
-@media(max-width:600px){.box .v.dt{font-size:22px}}
+.box .v.dt{font-size:22px}
+@supports(width:1cqi){.box:has(.v.dt){container-type:inline-size}.box .v.dt{font-size:min(40px,11cqi)}}
+/* МЕГА ЧАРТ: показатели тянутся на всю ширину, места на площадках — отдельной строкой */
+.det.mg{display:flex;flex-wrap:wrap}
+.det.mg .box{flex:1 1 170px}
+.det.mg .box.pl{flex-basis:100%}
 .box.pl{grid-column:1/-1;min-height:0}
 .pls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 0;padding:0;list-style:none}
 .pls li{border:1px solid #2A2A2D;border-radius:20px;padding:7px 12px;font-size:14px;color:#fff}
@@ -711,7 +715,7 @@ function rowHtml(r,i){
     <span class="ti"><b>${esc(r[3])}</b><span>${esc(r[4])}</span><small>${esc(r[5])||'нет данных'}</small></span>
     <span class="nums"><span>Прошл.</span><b>${r[1]??'—'}</b><span>Пик</span><b>${r[2]??r[0]}</b></span>
     <span class="tog" aria-hidden="true">↓</span></button>
-    <div class="det" id="d${i}" hidden>
+    <div class="det${r[14]?' mg':''}" id="d${i}" hidden>
       ${box('Лучшая позиция',r[2]??r[0],since(from(statsFrom())))}
       ${box('Дебют в чарте',deb?fmtDate(deb):null,(r[11]??(r[10]?null:r[0]))!=null?'на '+esc(r[11]??r[0])+' месте':'','dt')}
       ${box('Дней в чарте',r[12],since(from(statsFrom())))}
