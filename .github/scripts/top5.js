@@ -152,6 +152,8 @@ const HOME = {
   ka: { h: "ტოპ-5 ტრეკი <span class=\"t5r\">დსთ</span>-ში", go: "ჩარტების ნახვა", cover: "ყდა" }
 };
 function renderHome(res, lang) {
+  // на английской и грузинской версиях блока нет: страницы чартов только на русском
+  if (lang && lang !== "ru") return "<!--T5HOME-->\n<!--/T5HOME-->";
   const L = HOME[lang] || HOME.ru, list = res.cis || res.ru || [];
   const card = (t, i) => {
     const img = t.cover ? `<img src="${esc(t.cover)}" alt="${L.cover}: ${esc(t.track)} — ${esc(t.artist)}" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
