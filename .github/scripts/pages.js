@@ -89,8 +89,7 @@ function buildPages(dir, template, data, mega) {
       : `Чарт ${PLAT_GEN[p]} ${CTRY_PREP[c]}: ТОП-${pg.count} песен. №1 — ${no1}. Места, движение, пик трека и дни в чарте. Чарт от ${ymd(pg.date)}.`;
     const lead = isMega
       ? `<p class="ilead"><b>МЕГА ЧАРТ</b> — сводный рейтинг по всем сервисам сразу: ${esc(mp.join(', '))}. Чем выше трек на большем числе площадок, тем выше он здесь. <a href="#mega-how">Как считается</a></p>`
-      : `<p class="ilead">${pg.count} самых популярных треков ${esc(PLAT_GEN[p])} ${esc(CTRY_PREP[c])}: место, изменение позиции, пик и дни в чарте. Чарт обновляется ${FREQ[p] || 'раз в сутки'}.${has('mega', c) ? ` Сводный рейтинг по всем сервисам — <a href="${url('mega', c)}">МЕГА ЧАРТ ${esc(CTRY_GEN[c])}</a>.` : ''}</p>`;
-    const now = top ? `<p class="ilead">Сейчас на №1 — <b>«${esc(top[3])}»</b> (${esc(top[4])}). ${isMega ? 'Обновлено' : 'Чарт от'} ${ymd(pg.date)}.</p>` : '';
+      : `<p class="ilead">${pg.count} самых популярных треков ${esc(PLAT_GEN[p])} ${esc(CTRY_PREP[c])}.</p>`;
 
     const head = `
 <title>${esc(title)}</title>
@@ -150,7 +149,7 @@ function buildPages(dir, template, data, mega) {
     let html = template;
     html = put(html, 'HEAD', head);
     html = put(html, 'LD', `<script type="application/ld+json">${json(ld)}</script>`);
-    html = put(html, 'INTRO', `\n  <h1>${h1}</h1>\n  ${lead}\n  ${now}\n`);
+    html = put(html, 'INTRO', `\n  <h1>${h1}</h1>\n  ${lead}\n`);
     html = put(html, 'NAV', '\n' + nav + '\n');
     html = put(html, 'CAP', esc(`${PLAT[p]} · ${CTRY[c]} · ${ymd(pg.date)}`));
     html = put(html, 'ROWS', rowsHtml);
