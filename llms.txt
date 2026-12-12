@@ -6,7 +6,8 @@
 
 - [Главная и кейсы](https://nikita-sinopalnikov-marketer.ru/): обо мне, кейсы для бизнеса (#business) и для артистов (#artists)
 - [English version](https://nikita-sinopalnikov-marketer.ru/en/) и [ქართული ვერსია](https://nikita-sinopalnikov-marketer.ru/ka/): та же страница на английском и грузинском
-- [Музыкальные чарты](https://nikita-sinopalnikov-marketer.ru/charts/): ежедневные чарты VK Музыки, Яндекс Музыки, Звука, КИОН Музыки, Apple Music, Spotify и Shazam по России, СНГ и миру; позиции, изменение места, лучшая позиция, лейблы
+- [МЕГА ЧАРТ](https://nikita-sinopalnikov-marketer.ru/charts/): сводный ТОП-100 песен по всем сервисам сразу; отдельные страницы по регионам — [мир](https://nikita-sinopalnikov-marketer.ru/charts/megachart-world/), [СНГ](https://nikita-sinopalnikov-marketer.ru/charts/megachart-cis/) и другие
+- [Музыкальные чарты](https://nikita-sinopalnikov-marketer.ru/charts/): ежедневные чарты VK Музыки, Яндекс Музыки, Звука, КИОН Музыки, Apple Music, Spotify и Shazam по России, СНГ и миру; позиции, изменение места, лучшая позиция, лейблы. У каждого чарта своя страница, например [VK Музыка, Россия](https://nikita-sinopalnikov-marketer.ru/charts/vk-music-russia/)
 - [Поиск ISRC](https://nikita-sinopalnikov-marketer.ru/isrc/): ISRC, лейбл, UPC и дата релиза трека по ссылке Spotify, Deezer, Apple Music, Яндекс Музыки или по артисту и названию; обратный поиск по ISRC и UPC
 - [Политика конфиденциальности](https://nikita-sinopalnikov-marketer.ru/legal/privacy/)
 

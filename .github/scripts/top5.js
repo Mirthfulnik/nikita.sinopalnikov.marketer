@@ -10,6 +10,7 @@
 
 const fs = require('fs');
 const path = require("path");
+const { buildPages, pagesData } = require("./pages.js");
 
 const PLAT = { vk_music: 'VK Музыка', yandex_music: 'Яндекс Музыка', zvuk: 'Звук', kion_music: 'КИОН Музыка', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam' };
 const ORDER = Object.keys(PLAT);
@@ -20,7 +21,7 @@ const REGIONS = ['global', 'cis', ...Object.keys(CTRY).filter(c => c !== 'global
 const CIS = ['cis', 'ru', 'kz', 'by', 'uz', 'kg', 'tj', 'tm', 'am', 'az', 'md'];
 const DEFAULT_REGION = 'ru';   // какая вкладка открыта без JS (и для поисковиков)
 const MIN_PLATFORMS = 3;       // меньше сервисов во всех чартах — не обновляем, оставляем прежний блок
-const FIELDS = ['position', 'prev_position', 'peak_position', 'track', 'artist', 'label', 'streams', 'top_days', 'cover', 'status'];
+const FIELDS = ['position', 'prev_position', 'peak_position', 'track', 'artist', 'label', 'streams', 'top_days', 'cover', 'status', 'debut_date', 'debut_position', 'chart_days', 'no1_days'];
 // Чьё написание названия и артиста показывать, если площадки пишут по-разному.
 const NAME_PREF = ['apple_music', 'yandex_music', 'zvuk', 'vk_music', 'kion_music', 'shazam', 'spotify'];
 const SITE = 'https://nikita-sinopalnikov-marketer.ru/charts/';
@@ -162,7 +163,7 @@ function renderHome(res, lang) {
  <ol class="t5l">
   ${list.map(card).join("\n  ")}
  </ol>
- <a class="t5go" href="/charts/?region=cis">${L.go} <span aria-hidden="true">→</span></a>
+ <a class="t5go" href="/charts/megachart-cis/">${L.go} <span aria-hidden="true">→</span></a>
 </div></section>
 <!--/T5HOME-->`;
 }
@@ -187,6 +188,7 @@ async function fromApps() {
       charts.push({ platform: s.platform, country: s.country, chart_date: s.chart_date, rows: norm((d.source && d.source.rows) || [], d.fields) });
     } catch (e) { console.warn(`${s.platform}/${s.country}: ${e.message}`); }
   }
+  charts.meta = { updated: index.updated, stats_from: index.stats_from, top_days_from: index.top_days_from };
   return charts;
 }
 
@@ -198,7 +200,10 @@ async function main() {
   let res, got = "";
   if (flag === "--result") res = JSON.parse(fs.readFileSync(input, "utf8"));
   else {
-    const charts = (flag === "--input" ? JSON.parse(fs.readFileSync(input, "utf8")) : await fromApps()).filter(c => c.rows && c.rows.length);
+    const got0 = flag === "--input" ? JSON.parse(fs.readFileSync(input, "utf8")) : await fromApps();
+    const meta = got0.meta || {};
+    const charts = (Array.isArray(got0) ? got0 : got0.charts || []).filter(c => c.rows && c.rows.length);
+    charts.meta = meta;
     const np = new Set(charts.map(c => c.platform)).size;
     if (np < MIN_PLATFORMS) { note(`Пришли данные только по ${np} сервисам (${charts.length} чартов) — ТОП-5 не меняю`, "warning"); return; }
     res = compute(charts);
@@ -210,6 +215,10 @@ async function main() {
     const { hist, ...mega } = computeMega(charts, old);
     fs.writeFileSync(mf, JSON.stringify(mega) + "\n");
     fs.writeFileSync(hf, JSON.stringify(hist) + "\n");
+    // данные для отдельных страниц чартов: первые 10 строк каждого чарта сервиса
+    const pf = path.join(path.dirname(file), "pages.json");
+    let oldPd = null; try { oldPd = JSON.parse(fs.readFileSync(pf, "utf8")); } catch (e) {}
+    fs.writeFileSync(pf, JSON.stringify(pagesData(charts, charts.meta, oldPd)) + "\n");
     got += `, МЕГА ЧАРТ: ${Object.keys(mega.regions).length} регионов`;
   }
   let changed = false;
@@ -219,7 +228,14 @@ async function main() {
     const next = html.replace(re, fn(html));
     if (next !== html) { fs.writeFileSync(f, next); changed = true; }
   };
-  put(file, /<!--TOP5-->[\s\S]*?<!--\/TOP5-->/, () => () => render(res), "<!--TOP5-->");
+  // отдельные страницы чартов из шаблона (его кладёт рядом deploy) — /charts/, /charts/megachart-world/, /charts/vk-music-russia/ …
+  const tpl = path.join(__dirname, "charts-template.html"), dir = path.dirname(file);
+  if (fs.existsSync(tpl) && fs.existsSync(path.join(dir, "pages.json")) && fs.existsSync(path.join(dir, "mega.json"))) {
+    const n = buildPages(dir, fs.readFileSync(tpl, "utf8"), JSON.parse(fs.readFileSync(path.join(dir, "pages.json"), "utf8")), JSON.parse(fs.readFileSync(path.join(dir, "mega.json"), "utf8"))).length;
+    got += (got ? ", " : "") + "страниц чартов: " + n;
+  }
+  // старый блок ТОП-5 на странице чартов — только если в ней ещё есть метки
+  if (/<!--TOP5-->/.test(fs.readFileSync(file, "utf8"))) put(file, /<!--TOP5-->[\s\S]*?<!--\/TOP5-->/, () => () => render(res), "<!--TOP5-->");
   for (const h of homes) put(h, /<!--T5HOME-->[\s\S]*?<!--\/T5HOME-->/, html => () => renderHome(res, ((html.match(/<html[^>]*data-pl="(\w+)"/) || [])[1]) || "ru"), "<!--T5HOME-->");
   const json = path.join(path.dirname(file), "top5.json"), js = JSON.stringify(res, null, 1) + "\n";
   if (!fs.existsSync(json) || fs.readFileSync(json, "utf8") !== js) { fs.writeFileSync(json, js); changed = true; }
