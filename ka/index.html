@@ -1235,6 +1235,13 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom,0px))}
   <a href="/en/" data-lang="en" lang="en" hreflang="en">EN</a>
   <a href="/ka/" data-lang="ka" lang="ka" hreflang="ka" aria-current="page">GE</a>
 </nav>
+<script>(function(){var n=document.querySelector('nav.lang');if(!n)return;var c=n.querySelector('a[aria-current="page"]');if(!c)return;
+n.classList.add('cl');c.setAttribute('aria-expanded','false');c.setAttribute('aria-haspopup','true');
+function set(o){n.classList.toggle('open',o);c.setAttribute('aria-expanded',String(o))}
+c.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(!n.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!n.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);c.focus()}});
+})();</script>
 <style>
 .lang{position:absolute;top:calc(env(safe-area-inset-top,0px) + 56px);right:max(16px,env(safe-area-inset-right,0px));z-index:45;display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .lang a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-width:40px;min-height:36px;height:36px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--grey);font:600 13px/1 var(--f-body);letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s}
@@ -1243,6 +1250,15 @@ footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom,0px))}
 .lang a[aria-current="page"]{background:var(--black);color:var(--white)}
 .lang a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 @media (max-width:760px){.lang{top:calc(env(safe-area-inset-top,0px) + 36px);right:18px}.lang a{min-width:36px;min-height:36px;padding:0 8px;font-size:12px}}
+
+.lang.cl{flex-direction:column;border-radius:20px;transition:border-radius .2s}
+.lang.cl a[aria-current="page"]{order:-1;gap:4px}
+.lang.cl a[aria-current="page"]::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;transition:transform .2s}
+.lang.cl.open a[aria-current="page"]::after{transform:rotate(180deg)}
+.lang.cl a:not([aria-current="page"]){display:none}
+.lang.cl.open a:not([aria-current="page"]){display:inline-flex;animation:langIn .18s ease-out both}
+@keyframes langIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lang.cl.open a{animation:none}}
 </style>
 <script>
 (function(){
