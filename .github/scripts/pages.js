@@ -15,7 +15,8 @@ const SITE = 'https://nikita-sinopalnikov-marketer.ru';
 const PLAT = { mega: 'МЕГА ЧАРТ', vk_music: 'VK Музыка', yandex_music: 'Яндекс Музыка', zvuk: 'Звук', kion_music: 'КИОН Музыка', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam' };
 const PLAT_GEN = { vk_music: 'VK Музыки', yandex_music: 'Яндекс Музыки', zvuk: 'Звука', kion_music: 'КИОН Музыки', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam' };
 const PLAT_SLUG = { mega: 'megachart', vk_music: 'vk-music', yandex_music: 'yandex-music', zvuk: 'zvuk', kion_music: 'kion-music', apple_music: 'apple-music', spotify: 'spotify', shazam: 'shazam' };
-const PLAT_ORDER = Object.keys(PLAT);
+// Порядок кнопок и перечислений: МЕГА ЧАРТ, затем сервисы с латинским названием по алфавиту, потом кириллические.
+const PLAT_ORDER = ['mega', 'apple_music', 'shazam', 'spotify', 'vk_music', 'zvuk', 'kion_music', 'yandex_music'];
 const FREQ = { vk_music: 'примерно раз в 4 часа' };
 // Сервисы, подключённые позже общего старта статистики.
 const PLAT_FROM = { zvuk: '2026-12-11', kion_music: '2026-12-11' };
@@ -88,7 +89,7 @@ function buildPages(dir, template, data, mega) {
       ? `МЕГА ЧАРТ ${CTRY_GEN[c]}: ТОП-${pg.count} песен по всем сервисам сразу — ${mp.join(', ')}. №1 — ${no1}. Обновлено ${ymd(pg.date)}.`
       : `Чарт ${PLAT_GEN[p]} ${CTRY_PREP[c]}: ТОП-${pg.count} песен. №1 — ${no1}. Места, движение, пик трека и дни в чарте. Чарт от ${ymd(pg.date)}.`;
     const lead = isMega
-      ? `<p class="ilead"><b>МЕГА ЧАРТ</b> — сводный рейтинг по всем сервисам сразу: ${esc(mp.join(', '))}. Чем выше трек на большем числе площадок, тем выше он здесь. <a href="#mega-how">Как считается</a></p>`
+      ? `<p class="ilead"><b>МЕГА ЧАРТ</b> — сводный рейтинг чартов музыкальных сервисов: ${esc(mp.join(', '))}. <a href="#mega-how">Как считается</a></p>`
       : `<p class="ilead">${pg.count} самых популярных треков ${esc(PLAT_GEN[p])} ${esc(CTRY_PREP[c])}.</p>`;
 
     const head = `
