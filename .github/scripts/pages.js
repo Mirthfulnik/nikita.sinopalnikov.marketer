@@ -138,7 +138,7 @@ function buildPages(dir, template, data, mega) {
     }).join('');
     const opts = regionsOf(p).map(x => `<option value="${url(p, x)}"${x === c ? ' selected' : ''}>${esc(CTRY[x])}</option>`).join('');
     const nav = `    <nav class="chips" id="chips" aria-label="Стриминговый сервис">${chips}</nav>
-    <label id="regWrap">Регион <select id="fCountry">${opts}</select></label>`;
+    <label id="regWrap">Регион <span class="rsel"><span class="rnow">${esc(CTRY[c])}</span><select id="fCountry" aria-label="Регион">${opts}</select></span></label>`;
 
     const ctx = { from: pg.from, topFrom: data.top_days_from || '', date: pg.date, first: pg.first };
     const rowsHtml = '\n' + shown.map((r, i) => makeRow(r, i, ctx, isMega && i >= SHOW)).join('') + '\n  ';

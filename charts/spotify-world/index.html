@@ -99,6 +99,13 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;white-space:n
 .chip[aria-current="page"]{background:var(--black);color:var(--white);border-color:var(--black)}
 .chip.mega[aria-current="page"]{background:var(--orange);border-color:var(--orange);color:var(--black)}
 #svcList a{color:inherit}
+/* Выбор региона — оранжевое слово со стрелкой, как раньше в ТОП-5; поверх лежит прозрачный список */
+.rsel{position:relative;display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-family:var(--f-disp);font-weight:600;font-size:clamp(18px,1.9vw,22px);line-height:1;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;cursor:pointer;min-height:44px;transition:color .2s}
+.rsel::after{content:"▾";font-size:.7em}
+.rsel:hover{color:var(--orange)}
+.ctl .rsel select{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;opacity:0;cursor:pointer;font-size:16px;border:0;padding:0}
+.rsel:has(select:focus-visible){outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+@media(max-width:640px){.ctl label#regWrap{width:auto;flex-direction:row;align-items:center}}
 .chip sup{font-size:11px;margin-left:3px;opacity:.6}
 .filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .filters label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:600}
@@ -317,7 +324,7 @@ footer .wrap{align-items:center}
   <div class="ctl">
 <!--NAV-->
     <nav class="chips" id="chips" aria-label="Стриминговый сервис"><a class="chip mega" href="/charts/megachart-world/">МЕГА ЧАРТ</a><a class="chip" href="/charts/vk-music-russia/">VK Музыка</a><a class="chip" href="/charts/yandex-music-russia/">Яндекс Музыка</a><a class="chip" href="/charts/zvuk-russia/">Звук</a><a class="chip" href="/charts/kion-music-russia/">КИОН Музыка</a><a class="chip" href="/charts/apple-music-world/">Apple Music</a><a class="chip" href="/charts/spotify-world/" aria-current="page">Spotify</a><a class="chip" href="/charts/shazam-world/">Shazam</a></nav>
-    <label id="regWrap">Регион <select id="fCountry"><option value="/charts/spotify-world/" selected>Мир</option><option value="/charts/spotify-belarus/">Беларусь</option><option value="/charts/spotify-kazakhstan/">Казахстан</option><option value="/charts/spotify-ukraine/">Украина</option></select></label>
+    <label id="regWrap">Регион <span class="rsel"><span class="rnow">Мир</span><select id="fCountry" aria-label="Регион"><option value="/charts/spotify-world/" selected>Мир</option><option value="/charts/spotify-belarus/">Беларусь</option><option value="/charts/spotify-kazakhstan/">Казахстан</option><option value="/charts/spotify-ukraine/">Украина</option></select></span></label>
 <!--/NAV-->
   </div>
 </div></section>
