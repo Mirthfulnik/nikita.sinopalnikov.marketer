@@ -6,7 +6,7 @@
 
 /* ===== Настройки ===== */
 var NS_YM_ID=115048871;   // номер счётчика Яндекс Метрики
-var NS_GA_ID='';   // идентификатор Google Analytics 4, например 'G-XXXXXXXXXX'
+var NS_GA_ID='G-VGMPL7TDBT';   // идентификатор Google Analytics 4
 /* ===================== */
 
 window.nsConsent=window.nsConsent||(function(){
