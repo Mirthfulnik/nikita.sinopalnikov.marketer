@@ -5,7 +5,7 @@
    Описание событий — в файле «События аналитики.md». */
 
 /* ===== Настройки ===== */
-var NS_YM_ID=0;    // номер счётчика Яндекс Метрики, например 12345678
+var NS_YM_ID=115048871;   // номер счётчика Яндекс Метрики
 var NS_GA_ID='';   // идентификатор Google Analytics 4, например 'G-XXXXXXXXXX'
 /* ===================== */
 
@@ -47,8 +47,8 @@ window.nsConsent=window.nsConsent||(function(){
   function loadYM(){
     if(ymOn||!NS_YM_ID) return; ymOn=true;
     window.ym=window.ym||function(){(ym.a=ym.a||[]).push(arguments)}; ym.l=1*new Date();
-    var s=document.createElement('script'); s.async=true; s.src='https://mc.yandex.ru/metrika/tag.js'; document.head.appendChild(s);
-    ym(NS_YM_ID,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true,trackHash:true});
+    var s=document.createElement('script'); s.async=true; s.src='https://mc.yandex.ru/metrika/tag.js?id='+NS_YM_ID; document.head.appendChild(s);
+    ym(NS_YM_ID,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true,trackHash:true,referrer:document.referrer,url:location.href});
   }
   function activate(){ if(!on||nsConsent.get()!=='yes') return; if(lang()==='ru') loadYM(); else loadGA(); }
 
