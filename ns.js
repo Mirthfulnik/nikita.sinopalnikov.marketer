@@ -84,7 +84,7 @@ window.nsConsent=window.nsConsent||(function(){
   if(!ckb&&PAGE!=='legal'){
     ckb=document.createElement('div'); ckb.className='ckb'; ckb.id='ckb'; ckb.hidden=true;
     ckb.setAttribute('role','region'); ckb.setAttribute('aria-label','Cookie');
-    ckb.innerHTML='<p>Сайт использует cookie и Яндекс Метрику, чтобы понимать, какие разделы интересны посетителям. Нажимая «Принять», вы даёте <a href="/legal/consent/" target="_blank" rel="noopener">согласие на обработку персональных данных</a> на условиях <a href="/legal/privacy/" target="_blank" rel="noopener">Политики конфиденциальности</a>.</p>'+
+    ckb.innerHTML='<p>Сайт использует cookie, чтобы понимать, какие разделы интересны посетителям. Нажимая «Принять», вы даёте <a href="/legal/consent/" target="_blank" rel="noopener">согласие на обработку персональных данных</a> на условиях <a href="/legal/privacy/" target="_blank" rel="noopener">Политики конфиденциальности</a>.</p>'+
       '<div class="ckb-b"><button type="button" class="ckb-y" data-ck="yes">Принять</button><button type="button" class="ckb-n" data-ck="no">Отказаться</button></div>';
     document.body.appendChild(ckb);
   }
