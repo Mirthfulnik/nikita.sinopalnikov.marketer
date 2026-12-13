@@ -118,13 +118,13 @@ function buildPages(dir, template, data, mega) {
   // ---------- общая страница /charts/ ----------
   {
     const pageUrl = SITE + '/charts/', updated = [data.updated, mega && mega.updated].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b)).pop();
-    const h1Text = 'Музыкальные чарты: ТОП-100 лучших песен';
+    const h1Text = 'Музыкальные чарты: ТОП лучших песен';
     const names = plats.filter(x => x !== 'mega').map(x => PLAT[x]);
-    const title = 'Музыкальные чарты: ТОП-100 лучших песен мира, СНГ и России';
-    const desc = `Все музыкальные чарты на одной странице: ${names.join(', ')} и сводный МЕГА ЧАРТ. Первые места по странам и ТОП-100 песен каждого чарта.`;
+    const title = 'Музыкальные чарты: ТОП лучших песен мира, СНГ и России';
+    const desc = `Все музыкальные чарты на одной странице: ${names.join(', ')} и сводный МЕГА ЧАРТ. Первые места по странам, ТОП-100 и ТОП-200 песен.`;
     const card = pg => {
       const top = pg.rows.slice().sort((a, b) => a[0] - b[0]).slice(0, 3);
-      return `<article class="hcard"><h3><a href="${url(pg.p, pg.c)}" aria-label="${esc(PLAT[pg.p])}: ${esc(CTRY[pg.c])}, весь чарт">${esc(CTRY[pg.c])}</a></h3><ol>${top.map(r => {
+      return `<article class="hcard"><h3><a href="${url(pg.p, pg.c)}" aria-label="${esc(PLAT[pg.p])}: ${esc(CTRY[pg.c])}, ТОП-${pg.count}, весь чарт"><span>${esc(CTRY[pg.c])}<small>ТОП-${pg.count}</small></span></a></h3><ol>${top.map(r => {
         const img = /^https:\/\//.test(r[8] || '') ? `<img src="${esc(r[8])}" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
         return `<li><span class="n">${r[0]}</span><span class="cov">${img || '♪'}</span><span class="t"><b>${esc(r[3])}</b><span>${esc(r[4])}</span></span></li>`;
       }).join('')}</ol></article>`;
@@ -132,7 +132,7 @@ function buildPages(dir, template, data, mega) {
     const sections = plats.map(p => {
       const cs = regionsOf(p), isMega = p === 'mega';
       return `<section class="hs${isMega ? ' inv' : ''}" id="${PLAT_SLUG[p]}"><div class="wrap">
-  <div class="hhead"><h2><a href="${url(p, cs[0])}">${esc(PLAT[p])}</a></h2>${cs.length > 1 ? `<div class="hnav" hidden><button type="button" data-dir="-1" aria-label="${esc(PLAT[p])}: предыдущие регионы" disabled>←</button><button type="button" data-dir="1" aria-label="${esc(PLAT[p])}: следующие регионы">→</button></div>` : ''}</div>
+  <div class="hhead"><h2><a href="${url(p, cs[0])}">${esc(PLAT[p])}: <span>ТОП-${Math.max(...cs.map(c => pages.find(x => x.p === p && x.c === c).count))} лучших песен</span></a></h2>${cs.length > 1 ? `<div class="hnav" hidden><button type="button" data-dir="-1" aria-label="${esc(PLAT[p])}: предыдущие регионы" disabled>←</button><button type="button" data-dir="1" aria-label="${esc(PLAT[p])}: следующие регионы">→</button></div>` : ''}</div>
   ${isMega ? `<p class="ilead"><b>Сводный рейтинг</b> чартов всех музыкальных сервисов. <a href="#mega-how">Как считается</a></p>\n  ` : ''}<div class="hgrid${cs.length === 1 ? ' one' : ''}">
 ${cs.map(c => '    ' + card(pages.find(x => x.p === p && x.c === c))).join('\n')}
   </div>
@@ -175,7 +175,7 @@ for(const s of document.querySelectorAll('.hs')){
 </script>`);
     html = put(html, 'HEAD', headHtml(title, desc, h1Text, pageUrl));
     html = put(html, 'LD', `<script type="application/ld+json">${json(ld)}</script>`);
-    html = put(html, 'INTRO', `\n  <h1>Музыкальные чарты: <span>ТОП-100</span> лучших песен</h1>\n  <p class="ilead">Актуальные чарты музыкальных сервисов в одном месте.<br>Обновлено: <time datetime="${esc(updated)}">${esc(msk(updated))}</time> МСК</p>\n`);
+    html = put(html, 'INTRO', `\n  <h1>Музыкальные чарты: <span>ТОП</span> лучших песен</h1>\n  <p class="ilead">Актуальные чарты музыкальных сервисов в одном месте.<br>Обновлено: <time datetime="${esc(updated)}">${esc(msk(updated))}</time> МСК</p>\n`);
     html = put(html, 'NAV', `\n    <nav class="chips" id="chips" aria-label="Чарты на странице">${plats.map(x => `<a class="chip${x === 'mega' ? ' mega' : ''}" href="#${PLAT_SLUG[x]}">${esc(PLAT[x])}</a>`).join('')}</nav>\n`);
     html = common(html, updated);
     save('', html);
