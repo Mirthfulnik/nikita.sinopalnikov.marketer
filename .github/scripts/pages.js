@@ -132,7 +132,7 @@ function buildPages(dir, template, data, mega) {
     const sections = plats.map(p => {
       const cs = regionsOf(p), isMega = p === 'mega';
       return `<section class="hs${isMega ? ' inv' : ''}" id="${PLAT_SLUG[p]}"><div class="wrap">
-  <h2><a href="${url(p, cs[0])}">${esc(PLAT[p])}</a></h2>
+  <div class="hhead"><h2><a href="${url(p, cs[0])}">${esc(PLAT[p])}</a></h2>${cs.length > 1 ? `<div class="hnav" hidden><button type="button" data-dir="-1" aria-label="${esc(PLAT[p])}: предыдущие регионы" disabled>←</button><button type="button" data-dir="1" aria-label="${esc(PLAT[p])}: следующие регионы">→</button></div>` : ''}</div>
   ${isMega ? `<p class="ilead"><b>Сводный рейтинг</b> чартов всех музыкальных сервисов. <a href="#mega-how">Как считается</a></p>\n  ` : ''}<div class="hgrid${cs.length === 1 ? ' one' : ''}">
 ${cs.map(c => '    ' + card(pages.find(x => x.p === p && x.c === c))).join('\n')}
   </div>
@@ -157,10 +157,17 @@ ${cs.map(c => '    ' + card(pages.find(x => x.p === p && x.c === c))).join('\n')
 {const l=${json(links)},u=new URLSearchParams(location.search).get('region');if(u&&l[u])location.replace(l[u])}
 // Ссылка «Как считается» раскрывает пояснение в блоке «О данных».
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#mega-how"]');if(a)document.getElementById('mega-how').open=true});
+// Стрелки прокрутки карточек.
+for(const s of document.querySelectorAll('.hs')){
+  const g=s.querySelector('.hgrid'),n=s.querySelector('.hnav');if(!n)continue;
+  const[p,x]=n.children,upd=()=>{n.hidden=g.scrollWidth<=g.clientWidth+2;p.disabled=g.scrollLeft<4;x.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};
+  n.addEventListener('click',e=>{const b=e.target.closest('button');if(b)g.scrollBy({left:b.dataset.dir*Math.max(284,g.clientWidth-284),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+  g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+}
 </script>`);
     html = put(html, 'HEAD', headHtml(title, desc, h1Text, pageUrl));
     html = put(html, 'LD', `<script type="application/ld+json">${json(ld)}</script>`);
-    html = put(html, 'INTRO', `\n  <h1>Музыкальные чарты: <span>ТОП-100</span> лучших песен</h1>\n  <p class="ilead">Первая тройка каждого чарта по странам. Нажмите на карточку, чтобы открыть чарт целиком.</p>\n`);
+    html = put(html, 'INTRO', `\n  <h1>Музыкальные чарты: <span>ТОП-100</span> лучших песен</h1>\n  <p class="ilead">Актуальные чарты музыкальных сервисов в одном месте.<br>Время последнего обновления: <time datetime="${esc(updated)}">${esc(msk(updated))}</time> МСК</p>\n`);
     html = put(html, 'NAV', `\n    <nav class="chips" id="chips" aria-label="Чарты на странице">${plats.map(x => `<a class="chip${x === 'mega' ? ' mega' : ''}" href="#${PLAT_SLUG[x]}">${esc(PLAT[x])}</a>`).join('')}</nav>\n`);
     html = common(html, updated);
     save('', html);

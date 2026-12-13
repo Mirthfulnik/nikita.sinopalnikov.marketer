@@ -314,7 +314,7 @@ footer .wrap{align-items:center}
 .hs h2 a{text-decoration:none}.hs h2 a:hover{color:var(--acc)}
 .hs.inv h2{color:var(--orange);margin-bottom:8px}
 .hs.inv .ilead{color:var(--mut);margin-bottom:20px}.hs.inv .ilead b{color:var(--white)}
-.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.hgrid{display:flex;gap:14px;overflow-x:auto;padding-block:4px;margin-block:-4px}
 .hcard{position:relative;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--white);transition:border-color .2s}
 .hcard:hover{border-color:var(--black)}
 .inv .hcard{background:#17171A;border-color:#2A2A2D}.inv .hcard:hover{border-color:var(--orange)}
@@ -330,7 +330,17 @@ footer .wrap{align-items:center}
 .hcard .cov{width:44px;height:44px;font-size:16px}.inv .hcard .cov{background-color:#2A2A2D}
 .hcard .t b,.hcard .t span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hcard .t b{font-size:15px;line-height:1.3}.hcard .t span{font-size:13px;color:var(--mut)}
-@media(max-width:600px){.hgrid:not(.one){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}.hgrid::-webkit-scrollbar{display:none}.hgrid:not(.one) .hcard{flex:0 0 82%;scroll-snap-align:start}}
+.hgrid{scroll-snap-type:x proximity;scrollbar-width:none}
+.hgrid::-webkit-scrollbar{display:none}
+.hcard{flex:0 0 270px;scroll-snap-align:start}
+/* стрелки прокрутки: видны, только когда карточки не помещаются; на телефоне листают пальцем */
+.hhead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.hs.inv .hhead{margin-bottom:8px}.hs .hhead h2{margin:0}
+.hnav{display:flex;gap:8px}
+.hnav button{width:44px;padding:0;border-radius:50%;font-size:16px}
+.hnav button:disabled{opacity:.3;cursor:default;border-color:var(--line)}
+.inv .hnav button{background:transparent;color:#fff;border-color:#4A4A4F}.inv .hnav button:not(:disabled):hover{border-color:#fff}
+@media(max-width:600px){.hnav{display:none}.hgrid{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}.hcard{flex-basis:82%}.hgrid.one .hcard{flex-basis:100%}}
 .legal button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -346,7 +356,7 @@ footer .wrap{align-items:center}
 <section class="intro"><div class="wrap">
 <!--INTRO-->
   <h1>Музыкальные чарты: <span>ТОП-100</span> лучших песен</h1>
-  <p class="ilead">Первая тройка каждого чарта по странам. Нажмите на карточку, чтобы открыть чарт целиком.</p>
+  <p class="ilead">Актуальные чарты музыкальных сервисов в одном месте.<br>Время последнего обновления: <time datetime="2026-12-13T01:20:48.633Z">13.12.2026 04:20</time> МСК</p>
 <!--/INTRO-->
   <div class="ctl">
 <!--NAV-->
@@ -356,7 +366,7 @@ footer .wrap{align-items:center}
 </div></section>
 
 <!--CHART--><section class="hs inv" id="megachart"><div class="wrap">
-  <h2><a href="/charts/megachart-world/">МЕГА ЧАРТ</a></h2>
+  <div class="hhead"><h2><a href="/charts/megachart-world/">МЕГА ЧАРТ</a></h2><div class="hnav" hidden><button type="button" data-dir="-1" aria-label="МЕГА ЧАРТ: предыдущие регионы" disabled>←</button><button type="button" data-dir="1" aria-label="МЕГА ЧАРТ: следующие регионы">→</button></div></div>
   <p class="ilead"><b>Сводный рейтинг</b> чартов всех музыкальных сервисов. <a href="#mega-how">Как считается</a></p>
   <div class="hgrid">
     <article class="hcard"><h3><a href="/charts/megachart-world/" aria-label="МЕГА ЧАРТ: Мир, весь чарт">Мир</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/556af4b24a45d8fd6912014d706ff7d4/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Stop The Wedding</b><span>Ashe</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/41213c7f0cc443663830556afdfda846/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Snowman</b><span>Sia</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>All I Want For Christmas Is You</b><span>Mariah Carey</span></span></li></ol></article>
@@ -371,7 +381,7 @@ footer .wrap{align-items:center}
   </div>
 </div></section>
 <section class="hs" id="apple-music"><div class="wrap">
-  <h2><a href="/charts/apple-music-world/">Apple Music</a></h2>
+  <div class="hhead"><h2><a href="/charts/apple-music-world/">Apple Music</a></h2><div class="hnav" hidden><button type="button" data-dir="-1" aria-label="Apple Music: предыдущие регионы" disabled>←</button><button type="button" data-dir="1" aria-label="Apple Music: следующие регионы">→</button></div></div>
   <div class="hgrid">
     <article class="hcard"><h3><a href="/charts/apple-music-world/" aria-label="Apple Music: Мир, весь чарт">Мир</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>All I Want For Christmas Is You</b><span>Mariah Carey</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Flower In A Hurricane</b><span>Justice, SZA, King Gizzard &amp; The Lizard Wizard &amp; Tame Impala</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/02a714c827c267c60b3d3d99ab4499a4/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Last Christmas</b><span>Wham!</span></span></li></ol></article>
     <article class="hcard"><h3><a href="/charts/apple-music-azerbaijan/" aria-label="Apple Music: Азербайджан, весь чарт">Азербайджан</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Не виновен</b><span>Icegergert &amp; A-THIS 52</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Kayıp Kalp</b><span>BLOK3</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/f565419f7797364d50b4f91dcce055ec/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>KULEK</b><span>Nuri Serinlendirici &amp; Эллаи</span></span></li></ol></article>
@@ -389,7 +399,7 @@ footer .wrap{align-items:center}
   </div>
 </div></section>
 <section class="hs" id="shazam"><div class="wrap">
-  <h2><a href="/charts/shazam-world/">Shazam</a></h2>
+  <div class="hhead"><h2><a href="/charts/shazam-world/">Shazam</a></h2><div class="hnav" hidden><button type="button" data-dir="-1" aria-label="Shazam: предыдущие регионы" disabled>←</button><button type="button" data-dir="1" aria-label="Shazam: следующие регионы">→</button></div></div>
   <div class="hgrid">
     <article class="hcard"><h3><a href="/charts/shazam-world/" aria-label="Shazam: Мир, весь чарт">Мир</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Flower In A Hurricane</b><span>Justice, SZA, King Gizzard &amp; The Lizard Wizard &amp; Tame Impala</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/f794dd1931dac42fc13f938850b686c6/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>BbY WOW</b><span>KAROL G, Judeline &amp; rusowsky</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Не виновен</b><span>Icegergert &amp; A-THIS 52</span></span></li></ol></article>
     <article class="hcard"><h3><a href="/charts/shazam-belarus/" aria-label="Shazam: Беларусь, весь чарт">Беларусь</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Не виновен</b><span>Icegergert &amp; A-THIS 52</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/fda313d5c62929f5041fc076e12bdbf0/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Международная</b><span>Weeka</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Земляк</b><span>Koss &amp; ПЛУТТО</span></span></li></ol></article>
@@ -400,7 +410,7 @@ footer .wrap{align-items:center}
   </div>
 </div></section>
 <section class="hs" id="spotify"><div class="wrap">
-  <h2><a href="/charts/spotify-world/">Spotify</a></h2>
+  <div class="hhead"><h2><a href="/charts/spotify-world/">Spotify</a></h2><div class="hnav" hidden><button type="button" data-dir="-1" aria-label="Spotify: предыдущие регионы" disabled>←</button><button type="button" data-dir="1" aria-label="Spotify: следующие регионы">→</button></div></div>
   <div class="hgrid">
     <article class="hcard"><h3><a href="/charts/spotify-world/" aria-label="Spotify: Мир, весь чарт">Мир</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/02a714c827c267c60b3d3d99ab4499a4/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Last Christmas</b><span>Wham!</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>All I Want for Christmas Is You</b><span>Mariah Carey</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/43fc7653ad99c1cc86334fa48b9532f1/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Jingle Bell Rock</b><span>Bobby Helms</span></span></li></ol></article>
     <article class="hcard"><h3><a href="/charts/spotify-belarus/" aria-label="Spotify: Беларусь, весь чарт">Беларусь</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9b/7a/b8/9b7ab83b-c635-42fa-a3d3-f8ede6e5920e/198704250583_Cover.jpg/300x300bb.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Winter Ahead (w/ Park Hyo Shin)</b><span>V</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>ДИНАСТИЯ (w/ madk1d)</b><span>VILLIAN</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/7c653cf9471ae173c46a704d7433bd68/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Who</b><span>Jimin</span></span></li></ol></article>
@@ -409,7 +419,7 @@ footer .wrap{align-items:center}
   </div>
 </div></section>
 <section class="hs" id="vk-music"><div class="wrap">
-  <h2><a href="/charts/vk-music-cis/">VK Музыка</a></h2>
+  <div class="hhead"><h2><a href="/charts/vk-music-cis/">VK Музыка</a></h2><div class="hnav" hidden><button type="button" data-dir="-1" aria-label="VK Музыка: предыдущие регионы" disabled>←</button><button type="button" data-dir="1" aria-label="VK Музыка: следующие регионы">→</button></div></div>
   <div class="hgrid">
     <article class="hcard"><h3><a href="/charts/vk-music-cis/" aria-label="VK Музыка: СНГ, весь чарт">СНГ</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Не виновен</b><span>ICEGERGERT, A-THIS 52</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Земляк</b><span>Koss, ПЛУТТО</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/5c31bca0ae6e38343a9cbc8e8d988b94/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>КИС Ю</b><span>NEXTIME, Даник</span></span></li></ol></article>
     <article class="hcard"><h3><a href="/charts/vk-music-azerbaijan/" aria-label="VK Музыка: Азербайджан, весь чарт">Азербайджан</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Не виновен</b><span>ICEGERGERT, A-THIS 52</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://sun1-24.vkuserphoto.ru/impg/a14tnqjbgW5oG43dn7ktccQJLKLE1MAovnxOPg/PrmC_td_vtk.jpg?size=300x300&amp;quality=95&amp;sign=e11f01282ec7cd3c41ac5bc05b963da0&amp;c_uniq_tag=xN3xhI9sQWu3LwMIQoTjpHrIqSkFhXG9H0-Gro44nQo&amp;type=audio" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>15</b><span>Miyagi feat. Эндшпиль, MATRANG</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/f565419f7797364d50b4f91dcce055ec/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>KULEK</b><span>Nuri Serinlendirici, Эллаи</span></span></li></ol></article>
@@ -421,19 +431,19 @@ footer .wrap{align-items:center}
   </div>
 </div></section>
 <section class="hs" id="zvuk"><div class="wrap">
-  <h2><a href="/charts/zvuk-russia/">Звук</a></h2>
+  <div class="hhead"><h2><a href="/charts/zvuk-russia/">Звук</a></h2></div>
   <div class="hgrid one">
     <article class="hcard"><h3><a href="/charts/zvuk-russia/" aria-label="Звук: Россия, весь чарт">Россия</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://sun9-50.vkuserphoto.ru/impg/RhzdjIB2asdWYhJJuN0Jze1HiZKeUjNu8GAnQQ/ChFg068RHZc.jpg?size=300x300&amp;quality=95&amp;sign=888ef800854e505d18fa98f599567d89&amp;c_uniq_tag=4vGrMLAnX9rP5drJladGv_kvwlWTu6s3ILrURQyraCA&amp;type=audio" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Ты не бойся ночи</b><span>ENZRO</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>ДИНАСТИЯ</b><span>VILLIAN, madk1d</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/a05f1d259d6da1401900d4b8932490b3/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>ЭКСПОНАТ</b><span>Mia Boyka</span></span></li></ol></article>
   </div>
 </div></section>
 <section class="hs" id="kion-music"><div class="wrap">
-  <h2><a href="/charts/kion-music-russia/">КИОН Музыка</a></h2>
+  <div class="hhead"><h2><a href="/charts/kion-music-russia/">КИОН Музыка</a></h2></div>
   <div class="hgrid one">
     <article class="hcard"><h3><a href="/charts/kion-music-russia/" aria-label="КИОН Музыка: Россия, весь чарт">Россия</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Не виновен</b><span>ICEGERGERT, A-THIS 52</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>ДИНАСТИЯ</b><span>VILLIAN, madk1d</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/5c31bca0ae6e38343a9cbc8e8d988b94/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>КИС Ю</b><span>NEXTIME, Даник</span></span></li></ol></article>
   </div>
 </div></section>
 <section class="hs" id="yandex-music"><div class="wrap">
-  <h2><a href="/charts/yandex-music-russia/">Яндекс Музыка</a></h2>
+  <div class="hhead"><h2><a href="/charts/yandex-music-russia/">Яндекс Музыка</a></h2></div>
   <div class="hgrid one">
     <article class="hcard"><h3><a href="/charts/yandex-music-russia/" aria-label="Яндекс Музыка: Россия, весь чарт">Россия</a></h3><ol><li><span class="n">1</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>ДИНАСТИЯ</b><span>VILLIAN, madk1d</span></span></li><li><span class="n">2</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Не виновен</b><span>ICEGERGERT, A-THIS 52</span></span></li><li><span class="n">3</span><span class="cov"><img src="https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="t"><b>Земляк</b><span>Koss, ПЛУТТО</span></span></li></ol></article>
   </div>
@@ -480,6 +490,13 @@ footer .wrap{align-items:center}
 {const l={"global":"/charts/megachart-world/","cis":"/charts/megachart-cis/","az":"/charts/megachart-azerbaijan/","am":"/charts/megachart-armenia/","by":"/charts/megachart-belarus/","kz":"/charts/megachart-kazakhstan/","ru":"/charts/megachart-russia/","uz":"/charts/megachart-uzbekistan/","ua":"/charts/megachart-ukraine/"},u=new URLSearchParams(location.search).get('region');if(u&&l[u])location.replace(l[u])}
 // Ссылка «Как считается» раскрывает пояснение в блоке «О данных».
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#mega-how"]');if(a)document.getElementById('mega-how').open=true});
+// Стрелки прокрутки карточек.
+for(const s of document.querySelectorAll('.hs')){
+  const g=s.querySelector('.hgrid'),n=s.querySelector('.hnav');if(!n)continue;
+  const[p,x]=n.children,upd=()=>{n.hidden=g.scrollWidth<=g.clientWidth+2;p.disabled=g.scrollLeft<4;x.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};
+  n.addEventListener('click',e=>{const b=e.target.closest('button');if(b)g.scrollBy({left:b.dataset.dir*Math.max(284,g.clientWidth-284),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+  g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+}
 </script><!--/APP-->
 </body>
 </html>
