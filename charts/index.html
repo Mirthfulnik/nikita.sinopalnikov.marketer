@@ -494,7 +494,15 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 for(const s of document.querySelectorAll('.hs')){
   const g=s.querySelector('.hgrid'),n=s.querySelector('.hnav');if(!n)continue;
   const[p,x]=n.children,upd=()=>{n.hidden=g.scrollWidth<=g.clientWidth+2;p.disabled=g.scrollLeft<4;x.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};
-  n.addEventListener('click',e=>{const b=e.target.closest('button');if(b)g.scrollBy({left:b.dataset.dir*284*Math.max(1,Math.floor(g.clientWidth/284)),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+  let run=0,goal=null;
+  n.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const from=g.scrollLeft,max=g.scrollWidth-g.clientWidth,step=284*Math.max(1,Math.floor(g.clientWidth/284));
+    goal=Math.max(0,Math.min(max,(goal??from)+b.dataset.dir*step));
+    const to=goal,id=++run,t0=performance.now(),ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
+    const tick=()=>{if(id!==run)return;const k=ms?Math.min(1,(performance.now()-t0)/ms):1;g.scrollLeft=from+(to-from)*(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(tick);else{goal=null;upd()}};
+    tick();
+  });
   g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 }
 </script><!--/APP-->
