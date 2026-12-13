@@ -262,10 +262,13 @@ footer a{color:var(--black);font-weight:600}
 <footer><div class="in"><a href="/legal/consent/" data-t="other">Согласие на обработку данных</a><span>© 2026 Nikita Sinopalnikov</span></div></footer>
 <script>
 window.nsConsent=window.nsConsent||(function(){
-  var K='pf-consent',subs=[];
-  function get(){try{return localStorage.getItem(K)}catch(e){return null}}
-  function clear(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(!/^(_ym|_ga|_gid|_gat)/.test(n))return;var h=location.hostname;['',h,'.'+h,'.'+h.replace(/^www\./,'')].forEach(function(d){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:'')})})}
-  function set(v){try{localStorage.setItem(K,v)}catch(e){}if(v==='no')clear();subs.forEach(function(f){f(v)})}
+  // согласия раздельные: русская версия — Яндекс Метрика, английская и грузинская — Google Analytics
+  var subs=[];
+  function ru(){var h=document.documentElement;return (h.getAttribute('data-pl')||h.lang||'ru')==='ru'}
+  function key(){return ru()?'pf-consent-ym':'pf-consent-ga'}
+  function get(){try{return localStorage.getItem(key())}catch(e){return null}}
+  function clear(){var re=ru()?/^_ym/:/^(_ga|_gid|_gat)/;document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(!re.test(n))return;var h=location.hostname;['',h,'.'+h,'.'+h.replace(/^www\./,'')].forEach(function(d){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:'')})})}
+  function set(v){try{localStorage.setItem(key(),v);localStorage.removeItem('pf-consent')}catch(e){}if(v==='no')clear();subs.forEach(function(f){f(v)})}
   return {get:get,set:set,on:function(f){subs.push(f)}};
 })();
 (function(){
