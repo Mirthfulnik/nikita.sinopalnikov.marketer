@@ -161,7 +161,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 for(const s of document.querySelectorAll('.hs')){
   const g=s.querySelector('.hgrid'),n=s.querySelector('.hnav');if(!n)continue;
   const[p,x]=n.children,upd=()=>{n.hidden=g.scrollWidth<=g.clientWidth+2;p.disabled=g.scrollLeft<4;x.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};
-  n.addEventListener('click',e=>{const b=e.target.closest('button');if(b)g.scrollBy({left:b.dataset.dir*Math.max(284,g.clientWidth-284),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+  n.addEventListener('click',e=>{const b=e.target.closest('button');if(b)g.scrollBy({left:b.dataset.dir*284*Math.max(1,Math.floor(g.clientWidth/284)),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
   g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 }
 </script>`);
