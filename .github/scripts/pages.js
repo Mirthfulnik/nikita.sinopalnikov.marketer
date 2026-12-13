@@ -175,7 +175,7 @@ for(const s of document.querySelectorAll('.hs')){
 </script>`);
     html = put(html, 'HEAD', headHtml(title, desc, h1Text, pageUrl));
     html = put(html, 'LD', `<script type="application/ld+json">${json(ld)}</script>`);
-    html = put(html, 'INTRO', `\n  <h1>Музыкальные чарты: <span>ТОП-100</span> лучших песен</h1>\n  <p class="ilead">Актуальные чарты музыкальных сервисов в одном месте.<br>Время последнего обновления: <time datetime="${esc(updated)}">${esc(msk(updated))}</time> МСК</p>\n`);
+    html = put(html, 'INTRO', `\n  <h1>Музыкальные чарты: <span>ТОП-100</span> лучших песен</h1>\n  <p class="ilead">Актуальные чарты музыкальных сервисов в одном месте.<br>Последнее обновление: <time datetime="${esc(updated)}">${esc(msk(updated))}</time> МСК</p>\n`);
     html = put(html, 'NAV', `\n    <nav class="chips" id="chips" aria-label="Чарты на странице">${plats.map(x => `<a class="chip${x === 'mega' ? ' mega' : ''}" href="#${PLAT_SLUG[x]}">${esc(PLAT[x])}</a>`).join('')}</nav>\n`);
     html = common(html, updated);
     save('', html);
