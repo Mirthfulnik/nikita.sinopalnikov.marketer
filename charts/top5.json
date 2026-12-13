@@ -1,9 +1,9 @@
 {
  "global": [
   {
-   "track": "Stop The Wedding",
-   "artist": "Ashe",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/556af4b24a45d8fd6912014d706ff7d4/250x250-000000-80-0-0.jpg"
+   "track": "Snowman",
+   "artist": "Sia",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/41213c7f0cc443663830556afdfda846/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "All I Want For Christmas Is You",
@@ -11,9 +11,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Snowman",
-   "artist": "Sia",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/41213c7f0cc443663830556afdfda846/250x250-000000-80-0-0.jpg"
+   "track": "Stop The Wedding",
+   "artist": "Ashe",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/556af4b24a45d8fd6912014d706ff7d4/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Babydoll",
@@ -21,9 +21,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/1cd86a85a96a4aff4153dbbae008f3eb/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Housewife",
-   "artist": "Tate McRae",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/0717657c0f9540946fb9813d3383a500/250x250-000000-80-0-0.jpg"
+   "track": "Underneath the Tree",
+   "artist": "Kelly Clarkson",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/47dd566001e367363a30e32ff237b856/250x250-000000-80-0-0.jpg"
   }
  ],
  "cis": [
@@ -168,6 +168,11 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
   },
   {
+   "track": "Біз жолығамыз",
+   "artist": "Abzal Uteshov",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a3ca8eb9387bc25baa6ff14edf55ac10/250x250-000000-80-0-0.jpg"
+  },
+  {
    "track": "Aq pen Qara",
    "artist": "Kairat Nurtas & V $ X V PRiNCE",
    "cover": "https://cdn-images.dzcdn.net/images/cover/322eeeaf78dc6ab0027c2b63624f4b49/250x250-000000-80-0-0.jpg"
@@ -178,14 +183,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/18eb1b1280233fb570f63483b7a9b74c/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Біз жолығамыз",
-   "artist": "Abzal Uteshov",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/a3ca8eb9387bc25baa6ff14edf55ac10/250x250-000000-80-0-0.jpg"
-  },
-  {
-   "track": "Reflections",
-   "artist": "The Neighbourhood",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/a9d9bda18a953e9ae74e2af5d3d45610/250x250-000000-80-0-0.jpg"
+   "track": "Қайта орал",
+   "artist": "OMIR",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/1cc75404a08dafc6ecba5dc3a1519134/250x250-000000-80-0-0.jpg"
   }
  ],
  "kg": [
@@ -330,14 +330,14 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/a19d040fee1b591bde7473b9f7205973/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Sebebi Yar",
-   "artist": "BLOK3",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Сгореть",
    "artist": "NAVAI",
    "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Sebebi Yar",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Kayıp Kalp",
@@ -372,9 +372,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/33c97c948128a5734cfe8ad0d5c54134/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Flower In A Hurricane",
-   "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
+   "track": "ПАРАЛЕЛЬНІ",
+   "artist": "DOROFEEVA & Volodymyr Dantes",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a703a6560d0fa95aecae38d78ca1a2f9/250x250-000000-80-0-0.jpg"
   }
  ]
 }
