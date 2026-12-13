@@ -280,6 +280,32 @@ footer .wrap{align-items:center}
 .t5t small{font-size:11px;color:var(--grey);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:1100px){.t5l{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}.t5{flex:0 0 230px;scroll-snap-align:start}}
 @media(max-width:600px){.t5{flex-basis:78%}}
+/* Общая страница /charts/: карточки регионов с первой тройкой */
+.allch{display:inline-flex;align-items:center;min-height:32px;margin-bottom:10px;font-size:14px;font-weight:600;color:var(--grey);text-decoration:none}
+.allch:hover{color:var(--acc)}
+.hs{padding-block:clamp(28px,4vw,48px)}
+.hs+.hs:not(.inv){border-top:1px solid var(--line)}
+.hs h2{font-size:clamp(22px,2.8vw,34px);margin:0 0 18px}
+.hs h2 a{text-decoration:none}.hs h2 a:hover{color:var(--acc)}
+.hs.inv h2{color:var(--orange);margin-bottom:8px}
+.hs.inv .ilead{color:var(--mut);margin-bottom:20px}.hs.inv .ilead b{color:var(--white)}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.hcard{position:relative;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--white);transition:border-color .2s}
+.hcard:hover{border-color:var(--black)}
+.inv .hcard{background:#17171A;border-color:#2A2A2D}.inv .hcard:hover{border-color:var(--orange)}
+.hcard h3{margin:0 0 4px;font-family:var(--f-disp);font-weight:600;font-size:16px;letter-spacing:-.01em}
+.hcard h3 a{text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hcard h3 a::before{content:"";position:absolute;inset:0;border-radius:14px}
+.hcard h3 a::after{content:"→";flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--black);font-family:var(--f-body);font-size:14px}
+.hcard h3 a:focus-visible{outline:0}.hcard:has(a:focus-visible){outline:3px solid var(--orange);outline-offset:3px}
+.hcard ol{list-style:none;margin:0;padding:0}
+.hcard li{display:grid;grid-template-columns:18px 44px minmax(0,1fr);gap:10px;align-items:center;padding-top:10px}
+.hcard .n{font-family:var(--f-disp);font-weight:600;font-size:15px;text-align:center}
+.hcard li:first-child .n{color:var(--acc)}
+.hcard .cov{width:44px;height:44px;font-size:16px}.inv .hcard .cov{background-color:#2A2A2D}
+.hcard .t b,.hcard .t span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hcard .t b{font-size:15px;line-height:1.3}.hcard .t span{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.hgrid:not(.one){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}.hgrid::-webkit-scrollbar{display:none}.hgrid:not(.one) .hcard{flex:0 0 82%;scroll-snap-align:start}}
 .legal button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -299,11 +325,11 @@ footer .wrap{align-items:center}
   </div>
 </div></section>
 
-<section style="padding-bottom:64px"><div class="wrap">
+<!--CHART--><section style="padding-bottom:64px"><div class="wrap">
   <div class="chead"><span id="capDate"><!--CAP--><!--/CAP--></span></div>
   <ol class="chart" id="chart"><!--ROWS--><!--/ROWS--></ol>
   <div class="more"><!--MORE--><!--/MORE--></div>
-</div></section>
+</div></section><!--/CHART-->
 
 <section class="band" id="about" style="background:var(--soft)"><div class="wrap">
   <h2>О данных</h2>
@@ -341,7 +367,7 @@ footer .wrap{align-items:center}
 
 <!--SEED--><!--/SEED-->
 <script src="/ns.js"></script>
-<script>
+<!--APP--><script>
 {
 /* ===== Настройки ===== */
 // Защищённый доступ к полным чартам: функция в Яндекс Облаке + невидимая Yandex SmartCaptcha.
@@ -390,8 +416,6 @@ function makeRow(r,i,c,hide){
 
 const SEED=JSON.parse($('seed').textContent);
 const CTX={from:SEED.stats_from,topFrom:SEED.top_days_from,date:SEED.chart_date,first:SEED.first};
-// Старые ссылки вида /charts/?region=cis ведут на страницу МЕГА ЧАРТа региона.
-{const u=new URLSearchParams(location.search).get('region');if(u&&SEED.links&&SEED.links[u])location.replace(SEED.links[u])}
 
 // Запрос с ограничением по времени ожидания.
 function getJson(url,ms){
@@ -533,6 +557,6 @@ $('chart').addEventListener('click',e=>{
 });
 
 }
-</script>
+</script><!--/APP-->
 </body>
 </html>

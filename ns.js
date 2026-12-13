@@ -127,7 +127,7 @@ window.nsConsent=window.nsConsent||(function(){
   // какой чарт открыт: данные лежат в самой странице
   var CH={}; if(PAGE==='charts') try{ var sd=JSON.parse($('seed').textContent); CH={platform:sd.platform,country:sd.country}; }catch(e){}
   function chart(p){ p=p||{}; p.platform=CH.platform; p.country=CH.country; return p; }
-  function slug(path){ return path.replace(/^\/charts\/|\/$/g,'')||'megachart-russia'; }
+  function slug(path){ return path.replace(/^\/charts\/|\/$/g,'')||'overview'; }
 
   function link(el){
     var raw=el.getAttribute('href'), host=el.hostname.replace(/^www\./,''), path=el.pathname;
@@ -148,7 +148,7 @@ window.nsConsent=window.nsConsent||(function(){
     }
     if(/^\/legal\//.test(path)) return;
     if(/^\/charts\//.test(path)){
-      if(PAGE==='charts'){ if(path!==location.pathname) track('chart_select',{chart:slug(path),place:el.closest('#chips')?'buttons':'list'}); return; }
+      if(PAGE==='charts'){ if(path!==location.pathname) track('chart_select',{chart:slug(path),place:el.closest('#chips')?'buttons':el.closest('.hs')?'cards':el.classList.contains('allch')?'back':'list'}); return; }
       return track('tool_open',{tool:'charts',place:el.classList.contains('t5go')?'top5':'footer'});
     }
     if(/^\/isrc\//.test(path)){ if(PAGE!=='isrc') track('tool_open',{tool:'isrc',place:'footer'}); return; }

@@ -165,7 +165,7 @@ function renderHome(res, lang) {
  <ol class="t5l">
   ${list.map(card).join("\n  ")}
  </ol>
- <a class="t5go" href="/charts/megachart-cis/">${L.go} <span aria-hidden="true">→</span></a>
+ <a class="t5go" href="/charts/">${L.go} <span aria-hidden="true">→</span></a>
 </div></section>
 <!--/T5HOME-->`;
 }

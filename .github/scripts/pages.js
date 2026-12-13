@@ -1,4 +1,5 @@
-// Отдельные страницы чартов: /charts/ (МЕГА ЧАРТ России), /charts/megachart-world/, /charts/vk-music-russia/ и т. д.
+// Страницы чартов: /charts/ — общая (все чарты, карточки регионов с ТОП-3), а также отдельная страница каждого чарта:
+// /charts/megachart-russia/, /charts/megachart-world/, /charts/vk-music-russia/ и т. д.
 // У каждой страницы свой title, H1, описание, canonical и разметка schema.org, а строки чарта уже в HTML:
 // в МЕГА ЧАРТе все (после 10-й скрыты до кнопки «Показать все»), у сервисов первые 10 — остальные страница
 // подгружает через капчу по кнопке.
@@ -26,17 +27,17 @@ const CTRY_PREP = { global: 'в мире', cis: 'в СНГ', az: 'в Азерб�
 const CTRY_SLUG = { global: 'world', cis: 'cis', az: 'azerbaijan', am: 'armenia', by: 'belarus', ge: 'georgia', kz: 'kazakhstan', kg: 'kyrgyzstan', md: 'moldova', ru: 'russia', tj: 'tajikistan', tm: 'turkmenistan', uz: 'uzbekistan', ua: 'ukraine' };
 const CTRY_ORDER = ['global', 'cis', ...Object.keys(CTRY).filter(c => c !== 'global' && c !== 'cis').sort((a, b) => CTRY[a].localeCompare(CTRY[b], 'ru'))];
 const CIS = ['cis', 'ru', 'kz', 'by', 'uz', 'kg', 'tj', 'tm', 'am', 'az', 'md'];
-const HUB = ['mega', 'ru'];   // эта пара живёт на /charts/
 const SHOW = 10;              // сколько строк видно до кнопки «Показать все»
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ymd = s => { const m = String(s || '').match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; };
 // Время обновления по Москве: «12.12.2026 11:06».
 const msk = iso => { const t = Date.parse(iso); if (!t) return ymd(iso); const d = new Date(t + 3 * 3600e3).toISOString(); return `${ymd(d)} ${d.slice(11, 16)}`; };
+const ymdIso = iso => { const t = Date.parse(iso); return t ? new Date(t + 3 * 3600e3).toISOString().slice(0, 10) : String(iso || '').slice(0, 10); };
 const byOrder = ord => (a, b) => (ord.indexOf(a) + 1 || 99) - (ord.indexOf(b) + 1 || 99);
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
-const slug = (p, c) => (p === HUB[0] && c === HUB[1] ? '' : `${PLAT_SLUG[p]}-${CTRY_SLUG[c]}/`);
+const slug = (p, c) => `${PLAT_SLUG[p]}-${CTRY_SLUG[c]}/`;
 const url = (p, c) => `/charts/${slug(p, c)}`;
 
 // Разметка строки берётся из самой страницы (блок /*ROW*/ … /*/ROW*/), чтобы HTML и скрипт совпадали.
@@ -52,47 +53,7 @@ function put(html, key, value) {
   return html.replace(re, () => `<!--${key}-->${value}<!--/${key}-->`);
 }
 
-function buildPages(dir, template, data, mega) {
-  const makeRow = rowMaker(template);
-  const srcs = (data.sources || []).filter(s => PLAT[s.platform] && CTRY[s.country] && s.rows && s.rows.length);
-  const pages = [];
-  if (mega && mega.regions) for (const c of CTRY_ORDER) if (mega.regions[c] && mega.regions[c].length)
-    pages.push({ p: 'mega', c, rows: mega.regions[c], count: mega.regions[c].length, date: mega.date, updated: mega.updated, from: mega.from, first: !mega.prev_date });
-  for (const s of srcs) {
-    const from = [data.stats_from || '', PLAT_FROM[s.platform] || ''].sort().pop();
-    pages.push({ p: s.platform, c: s.country, rows: s.rows, count: s.count || s.rows.length, date: s.chart_date, updated: data.updated, from, first: !!s.first });
-  }
-  if (!pages.length) return [];
-  const has = (p, c) => pages.some(x => x.p === p && x.c === c);
-  const plats = [...new Set(pages.map(x => x.p))].sort(byOrder(PLAT_ORDER));
-  const regionsOf = p => pages.filter(x => x.p === p).map(x => x.c).sort(byOrder(CTRY_ORDER));
-  // какие сервисы входят в МЕГА ЧАРТ региона
-  const megaPlats = c => [...new Set(srcs.filter(s => (c === 'cis' ? CIS.includes(s.country) : s.country === c)).map(s => s.platform))].sort(byOrder(PLAT_ORDER));
-  const real = srcs.length, regs = new Set(srcs.map(s => s.country).filter(c => c !== 'global' && c !== 'cis')).size;
-  const svcCount = new Set(srcs.map(s => s.platform)).size;
-  const list = plats.map(p => `${esc(PLAT[p])}: ${regionsOf(p).map(c => `<a href="${url(p, c)}">${esc(CTRY[c])}</a>`).join(', ')}`).join('. ') + '.';
-  const written = [];
-
-  for (const pg of pages) {
-    const { p, c } = pg, isMega = p === 'mega', isHub = !slug(p, c);
-    const rows = pg.rows.slice().sort((a, b) => a[0] - b[0]);
-    const top = rows[0], pageUrl = SITE + url(p, c);
-    const no1 = top ? `«${top[3]}» (${top[4]})` : '';
-    const h1 = isMega
-      ? `МЕГА ЧАРТ: ТОП-${pg.count} песен <span>${esc(CTRY_GEN[c])}</span>`
-      : `Чарт ${esc(PLAT_GEN[p])}: ТОП-${pg.count} песен <span>${esc(CTRY_GEN[c])}</span>`;
-    const h1Text = h1.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
-    const mp = megaPlats(c).map(x => PLAT[x]);
-    const title = isHub ? `Музыкальные чарты: ТОП-100 лучших песен России — МЕГА ЧАРТ`
-      : isMega ? `${h1Text} по всем сервисам | Музыкальные чарты` : `${h1Text} | Музыкальные чарты`;
-    const desc = isMega
-      ? `МЕГА ЧАРТ ${CTRY_GEN[c]}: ТОП-${pg.count} песен по всем сервисам сразу — ${mp.join(', ')}. №1 — ${no1}. Обновлено ${ymd(pg.date)}.`
-      : `Чарт ${PLAT_GEN[p]} ${CTRY_PREP[c]}: ТОП-${pg.count} песен. №1 — ${no1}. Места, движение, пик трека и дни в чарте. Чарт от ${ymd(pg.date)}.`;
-    const lead = isMega
-      ? `<p class="ilead"><b>МЕГА ЧАРТ</b> — сводный рейтинг чартов музыкальных сервисов: ${esc(mp.join(', '))}. <a href="#mega-how">Как считается</a></p>`
-      : `<p class="ilead">${pg.count} самых популярных треков ${esc(PLAT_GEN[p])} ${esc(CTRY_PREP[c])}.</p>`;
-
-    const head = `
+const headHtml = (title, desc, h1Text, pageUrl) => `
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="author" content="Nikita Sinopalnikov">
@@ -118,9 +79,116 @@ function buildPages(dir, template, data, mega) {
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${SITE}/charts/og.png">
 `;
+
+function buildPages(dir, template, data, mega) {
+  const makeRow = rowMaker(template);
+  const srcs = (data.sources || []).filter(s => PLAT[s.platform] && CTRY[s.country] && s.rows && s.rows.length);
+  const pages = [];
+  if (mega && mega.regions) for (const c of CTRY_ORDER) if (mega.regions[c] && mega.regions[c].length)
+    pages.push({ p: 'mega', c, rows: mega.regions[c], count: mega.regions[c].length, date: mega.date, updated: mega.updated, from: mega.from, first: !mega.prev_date });
+  for (const s of srcs) {
+    const from = [data.stats_from || '', PLAT_FROM[s.platform] || ''].sort().pop();
+    pages.push({ p: s.platform, c: s.country, rows: s.rows, count: s.count || s.rows.length, date: s.chart_date, updated: data.updated, from, first: !!s.first });
+  }
+  if (!pages.length) return [];
+  const has = (p, c) => pages.some(x => x.p === p && x.c === c);
+  const plats = [...new Set(pages.map(x => x.p))].sort(byOrder(PLAT_ORDER));
+  const regionsOf = p => pages.filter(x => x.p === p).map(x => x.c).sort(byOrder(CTRY_ORDER));
+  // какие сервисы входят в МЕГА ЧАРТ региона
+  const megaPlats = c => [...new Set(srcs.filter(s => (c === 'cis' ? CIS.includes(s.country) : s.country === c)).map(s => s.platform))].sort(byOrder(PLAT_ORDER));
+  const real = srcs.length, regs = new Set(srcs.map(s => s.country).filter(c => c !== 'global' && c !== 'cis')).size;
+  const svcCount = new Set(srcs.map(s => s.platform)).size;
+  const list = plats.map(p => `${esc(PLAT[p])}: ${regionsOf(p).map(c => `<a href="${url(p, c)}">${esc(CTRY[c])}</a>`).join(', ')}`).join('. ') + '.';
+  const written = [];
+  const save = (sub, html) => {
+    const file = path.join(dir, sub, 'index.html');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== html) fs.writeFileSync(file, html);
+  };
+  // блок «О данных» и подвал — одинаковые на всех страницах
+  const common = (html, updated) => {
+    html = put(html, 'UPD', esc(msk(updated)));
+    html = put(html, 'CNT', String(real));
+    html = put(html, 'REGS', String(regs));
+    html = put(html, 'SVC', String(svcCount));
+    html = put(html, 'LIST', list);
+    return put(html, 'FUPD', updated ? 'Обновлено ' + esc(msk(updated)) : '');
+  };
+
+  // ---------- общая страница /charts/ ----------
+  {
+    const pageUrl = SITE + '/charts/', updated = [data.updated, mega && mega.updated].filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b)).pop();
+    const h1Text = 'Музыкальные чарты: ТОП-100 лучших песен';
+    const names = plats.filter(x => x !== 'mega').map(x => PLAT[x]);
+    const title = 'Музыкальные чарты: ТОП-100 лучших песен мира, СНГ и России';
+    const desc = `Все музыкальные чарты на одной странице: ${names.join(', ')} и сводный МЕГА ЧАРТ. Первые места по странам и ТОП-100 песен каждого чарта.`;
+    const card = pg => {
+      const top = pg.rows.slice().sort((a, b) => a[0] - b[0]).slice(0, 3);
+      return `<article class="hcard"><h3><a href="${url(pg.p, pg.c)}" aria-label="${esc(PLAT[pg.p])}: ${esc(CTRY[pg.c])}, весь чарт">${esc(CTRY[pg.c])}</a></h3><ol>${top.map(r => {
+        const img = /^https:\/\//.test(r[8] || '') ? `<img src="${esc(r[8])}" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+        return `<li><span class="n">${r[0]}</span><span class="cov">${img || '♪'}</span><span class="t"><b>${esc(r[3])}</b><span>${esc(r[4])}</span></span></li>`;
+      }).join('')}</ol></article>`;
+    };
+    const sections = plats.map(p => {
+      const cs = regionsOf(p), isMega = p === 'mega';
+      return `<section class="hs${isMega ? ' inv' : ''}" id="${PLAT_SLUG[p]}"><div class="wrap">
+  <h2><a href="${url(p, cs[0])}">${esc(PLAT[p])}</a></h2>
+  ${isMega ? `<p class="ilead"><b>Сводный рейтинг</b> чартов всех музыкальных сервисов. <a href="#mega-how">Как считается</a></p>\n  ` : ''}<div class="hgrid${cs.length === 1 ? ' one' : ''}">
+${cs.map(c => '    ' + card(pages.find(x => x.p === p && x.c === c))).join('\n')}
+  </div>
+</div></section>`;
+    }).join('\n');
+    const ld = {
+      '@context': 'https://schema.org', '@graph': [
+        { '@type': 'CollectionPage', '@id': pageUrl + '#page', url: pageUrl, name: h1Text, description: desc, inLanguage: 'ru', dateModified: updated || undefined,
+          isPartOf: { '@type': 'WebSite', url: SITE + '/', name: 'Nikita Sinopalnikov' },
+          author: { '@type': 'Person', name: 'Nikita Sinopalnikov', alternateName: 'Никита Синопальников', url: SITE + '/' },
+          breadcrumb: { '@id': pageUrl + '#crumbs' }, mainEntity: { '@id': pageUrl + '#list' } },
+        { '@type': 'BreadcrumbList', '@id': pageUrl + '#crumbs', itemListElement: [['Nikita Sinopalnikov', SITE + '/'], ['Музыкальные чарты', pageUrl]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+        { '@type': 'ItemList', '@id': pageUrl + '#list', name: h1Text, numberOfItems: pages.length,
+          itemListElement: plats.flatMap(p => regionsOf(p).map(c => [p, c])).map(([p, c], i) => ({ '@type': 'ListItem', position: i + 1, name: `${PLAT[p]}: ${CTRY[c]}`, url: SITE + url(p, c) })) }
+      ]
+    };
+    const links = Object.fromEntries(regionsOf('mega').map(x => [x, url('mega', x)]));
+    let html = template;
+    html = put(html, 'CHART', sections);
+    html = put(html, 'APP', `<script>
+// Старые ссылки вида /charts/?region=cis ведут на страницу МЕГА ЧАРТа региона.
+{const l=${json(links)},u=new URLSearchParams(location.search).get('region');if(u&&l[u])location.replace(l[u])}
+// Ссылка «Как считается» раскрывает пояснение в блоке «О данных».
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#mega-how"]');if(a)document.getElementById('mega-how').open=true});
+</script>`);
+    html = put(html, 'HEAD', headHtml(title, desc, h1Text, pageUrl));
+    html = put(html, 'LD', `<script type="application/ld+json">${json(ld)}</script>`);
+    html = put(html, 'INTRO', `\n  <h1>Музыкальные чарты: <span>ТОП-100</span> лучших песен</h1>\n  <p class="ilead">Первая тройка каждого чарта по странам. Нажмите на карточку, чтобы открыть чарт целиком.</p>\n`);
+    html = put(html, 'NAV', `\n    <nav class="chips" id="chips" aria-label="Чарты на странице">${plats.map(x => `<a class="chip${x === 'mega' ? ' mega' : ''}" href="#${PLAT_SLUG[x]}">${esc(PLAT[x])}</a>`).join('')}</nav>\n`);
+    html = common(html, updated);
+    save('', html);
+    written.push({ url: pageUrl, date: ymdIso(updated), hub: true });
+  }
+
+  for (const pg of pages) {
+    const { p, c } = pg, isMega = p === 'mega';
+    const rows = pg.rows.slice().sort((a, b) => a[0] - b[0]);
+    const top = rows[0], pageUrl = SITE + url(p, c);
+    const no1 = top ? `«${top[3]}» (${top[4]})` : '';
+    const h1 = isMega
+      ? `МЕГА ЧАРТ: ТОП-${pg.count} песен <span>${esc(CTRY_GEN[c])}</span>`
+      : `Чарт ${esc(PLAT_GEN[p])}: ТОП-${pg.count} песен <span>${esc(CTRY_GEN[c])}</span>`;
+    const h1Text = h1.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+    const mp = megaPlats(c).map(x => PLAT[x]);
+    const title = isMega ? `${h1Text} по всем сервисам | Музыкальные чарты` : `${h1Text} | Музыкальные чарты`;
+    const desc = isMega
+      ? `МЕГА ЧАРТ ${CTRY_GEN[c]}: ТОП-${pg.count} песен по всем сервисам сразу — ${mp.join(', ')}. №1 — ${no1}. Обновлено ${ymd(pg.date)}.`
+      : `Чарт ${PLAT_GEN[p]} ${CTRY_PREP[c]}: ТОП-${pg.count} песен. №1 — ${no1}. Места, движение, пик трека и дни в чарте. Чарт от ${ymd(pg.date)}.`;
+    const lead = isMega
+      ? `<p class="ilead"><b>МЕГА ЧАРТ</b> — сводный рейтинг чартов музыкальных сервисов: ${esc(mp.join(', '))}. <a href="#mega-how">Как считается</a></p>`
+      : `<p class="ilead">${pg.count} самых популярных треков ${esc(PLAT_GEN[p])} ${esc(CTRY_PREP[c])}.</p>`;
+
+    const head = headHtml(title, desc, h1Text, pageUrl);
     const shown = isMega ? rows : rows.slice(0, SHOW);
     const crumbs = [{ n: 'Nikita Sinopalnikov', u: SITE + '/' }, { n: 'Музыкальные чарты', u: SITE + '/charts/' }];
-    if (!isHub) crumbs.push({ n: h1Text, u: pageUrl });
+    crumbs.push({ n: h1Text, u: pageUrl });
     const ld = {
       '@context': 'https://schema.org', '@graph': [
         { '@type': 'WebPage', '@id': pageUrl + '#page', url: pageUrl, name: h1Text, description: desc, inLanguage: 'ru', dateModified: pg.updated || undefined,
@@ -145,35 +213,27 @@ function buildPages(dir, template, data, mega) {
     const rowsHtml = '\n' + shown.map((r, i) => makeRow(r, i, ctx, isMega && i >= SHOW)).join('') + '\n  ';
     const more = (isMega ? rows.length > SHOW : pg.count > SHOW) ? '<button id="more" type="button">Показать все</button>' : '';
     const seed = { platform: p, country: c, all: isMega, stats_from: pg.from, top_days_from: data.top_days_from || '', chart_date: pg.date, first: pg.first };
-    if (isHub) seed.links = Object.fromEntries(regionsOf('mega').map(x => [x, url('mega', x)]));
 
     let html = template;
     html = put(html, 'HEAD', head);
     html = put(html, 'LD', `<script type="application/ld+json">${json(ld)}</script>`);
-    html = put(html, 'INTRO', `\n  <h1>${h1}</h1>\n  ${lead}\n`);
+    html = put(html, 'INTRO', `\n  <a class="allch" href="/charts/">← Все чарты</a>\n  <h1>${h1}</h1>\n  ${lead}\n`);
     html = put(html, 'NAV', '\n' + nav + '\n');
     html = put(html, 'CAP', esc(`${PLAT[p]} · ${CTRY[c]} · ${ymd(pg.date)}`));
     html = put(html, 'ROWS', rowsHtml);
     html = put(html, 'MORE', more);
-    html = put(html, 'UPD', esc(msk(pg.updated)));
-    html = put(html, 'CNT', String(real));
-    html = put(html, 'REGS', String(regs));
-    html = put(html, 'SVC', String(svcCount));
-    html = put(html, 'LIST', list);
-    html = put(html, 'FUPD', pg.updated ? 'Обновлено ' + esc(msk(pg.updated)) : '');
+    html = common(html, pg.updated);
     html = put(html, 'SEED', `<script type="application/json" id="seed">${json(seed)}</script>`);
 
-    const file = path.join(dir, slug(p, c), 'index.html');
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== html) fs.writeFileSync(file, html);
-    written.push({ url: SITE + url(p, c), date: pg.date, hub: isHub, mega: isMega });
+    save(slug(p, c), html);
+    written.push({ url: SITE + url(p, c), date: pg.date, mega: isMega });
   }
 
   // sitemap.xml рядом с папкой charts: блок между <!--CHARTS--> и <!--/CHARTS-->
   const sm = path.join(dir, '..', 'sitemap.xml');
   if (fs.existsSync(sm)) {
     let x = fs.readFileSync(sm, 'utf8');
-    const block = '<!--CHARTS-->\n' + written.map(w => `  <url><loc>${w.url}</loc><lastmod>${String(w.date).slice(0, 10)}</lastmod><changefreq>daily</changefreq><priority>${w.hub ? '0.8' : w.mega ? '0.7' : '0.6'}</priority></url>`).join('\n') + '\n  <!--/CHARTS-->';
+    const block = '<!--CHARTS-->\n' + written.map(w => `  <url><loc>${w.url}</loc><lastmod>${String(w.date).slice(0, 10)}</lastmod><changefreq>daily</changefreq><priority>${w.hub ? '0.9' : w.mega ? '0.7' : '0.6'}</priority></url>`).join('\n') + '\n  <!--/CHARTS-->';
     if (/<!--CHARTS-->[\s\S]*?<!--\/CHARTS-->/.test(x)) x = x.replace(/<!--CHARTS-->[\s\S]*?<!--\/CHARTS-->/, () => block);
     else x = x.replace(/  <url><loc>[^<]*\/charts\/<\/loc>[^\n]*<\/url>/, () => '  ' + block);
     fs.writeFileSync(sm, x);
