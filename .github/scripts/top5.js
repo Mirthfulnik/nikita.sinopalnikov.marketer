@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require("path");
 const { buildPages, pagesData } = require("./pages.js");
 
-const PLAT = { vk_music: 'VK Музыка', yandex_music: 'Яндекс Музыка', zvuk: 'Звук', kion_music: 'КИОН Музыка', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam' };
+const PLAT = { vk_music: 'VK Музыка', yandex_music: 'Яндекс Музыка', zvuk: 'Звук', kion_music: 'КИОН Музыка', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam', youtube_music: 'YouTube Music' };
 const ORDER = Object.keys(PLAT);
 const CTRY = { global: 'Мир', cis: 'СНГ', az: 'Азербайджан', am: 'Армения', by: 'Беларусь', ge: 'Грузия', kz: 'Казахстан', kg: 'Киргизия', md: 'Молдова', ru: 'Россия', tj: 'Таджикистан', tm: 'Туркменистан', uz: 'Узбекистан', ua: 'Украина' };
 // Сначала Мир и СНГ, потом страны по алфавиту.
@@ -23,7 +23,7 @@ const DEFAULT_REGION = 'ru';   // какая вкладка открыта бе�
 const MIN_PLATFORMS = 3;       // меньше сервисов во всех чартах — не обновляем, оставляем прежний блок
 const FIELDS = ['position', 'prev_position', 'peak_position', 'track', 'artist', 'label', 'streams', 'top_days', 'cover', 'status', 'debut_date', 'debut_position', 'chart_days', 'no1_days'];
 // Чьё написание названия и артиста показывать, если площадки пишут по-разному.
-const NAME_PREF = ['apple_music', 'yandex_music', 'zvuk', 'vk_music', 'kion_music', 'shazam', 'spotify'];
+const NAME_PREF = ['apple_music', 'yandex_music', 'zvuk', 'vk_music', 'kion_music', 'shazam', 'spotify', 'youtube_music'];
 const SITE = 'https://nikita-sinopalnikov-marketer.ru/charts/';
 
 // В GitHub Actions итог виден как заметка у запуска, без входа в аккаунт.

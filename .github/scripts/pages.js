@@ -13,14 +13,16 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE = 'https://nikita-sinopalnikov-marketer.ru';
-const PLAT = { mega: 'МЕГА ЧАРТ', vk_music: 'VK Музыка', yandex_music: 'Яндекс Музыка', zvuk: 'Звук', kion_music: 'КИОН Музыка', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam' };
-const PLAT_GEN = { vk_music: 'VK Музыки', yandex_music: 'Яндекс Музыки', zvuk: 'Звука', kion_music: 'КИОН Музыки', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam' };
-const PLAT_SLUG = { mega: 'megachart', vk_music: 'vk-music', yandex_music: 'yandex-music', zvuk: 'zvuk', kion_music: 'kion-music', apple_music: 'apple-music', spotify: 'spotify', shazam: 'shazam' };
+const PLAT = { mega: 'МЕГА ЧАРТ', vk_music: 'VK Музыка', yandex_music: 'Яндекс Музыка', zvuk: 'Звук', kion_music: 'КИОН Музыка', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam', youtube_music: 'YouTube Music' };
+const PLAT_GEN = { vk_music: 'VK Музыки', yandex_music: 'Яндекс Музыки', zvuk: 'Звука', kion_music: 'КИОН Музыки', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam', youtube_music: 'YouTube Music' };
+const PLAT_SLUG = { mega: 'megachart', vk_music: 'vk-music', yandex_music: 'yandex-music', zvuk: 'zvuk', kion_music: 'kion-music', apple_music: 'apple-music', spotify: 'spotify', shazam: 'shazam', youtube_music: 'youtube-music' };
 // Порядок кнопок и перечислений: МЕГА ЧАРТ, затем сервисы с латинским названием по алфавиту, потом кириллические.
-const PLAT_ORDER = ['mega', 'apple_music', 'shazam', 'spotify', 'vk_music', 'zvuk', 'kion_music', 'yandex_music'];
+const PLAT_ORDER = ['mega', 'apple_music', 'shazam', 'spotify', 'vk_music', 'youtube_music', 'zvuk', 'kion_music', 'yandex_music'];
 const FREQ = { vk_music: 'примерно раз в 4 часа' };
 // Сервисы, подключённые позже общего старта статистики.
-const PLAT_FROM = { zvuk: '2026-12-11', kion_music: '2026-12-11' };
+const PLAT_FROM = { zvuk: '2026-12-11', kion_music: '2026-12-11', youtube_music: '2026-12-10' };
+// Недельные чарты: «недель в чарте» вместо «дней», в описании — «чарт за неделю».
+const WEEKLY = { youtube_music: true };
 const CTRY = { global: 'Мир', cis: 'СНГ', az: 'Азербайджан', am: 'Армения', by: 'Беларусь', ge: 'Грузия', kz: 'Казахстан', kg: 'Киргизия', md: 'Молдова', ru: 'Россия', tj: 'Таджикистан', tm: 'Туркменистан', uz: 'Узбекистан', ua: 'Украина' };
 const CTRY_GEN = { global: 'мира', cis: 'СНГ', az: 'Азербайджана', am: 'Армении', by: 'Беларуси', ge: 'Грузии', kz: 'Казахстана', kg: 'Киргизии', md: 'Молдовы', ru: 'России', tj: 'Таджикистана', tm: 'Туркменистана', uz: 'Узбекистана', ua: 'Украины' };
 const CTRY_PREP = { global: 'в мире', cis: 'в СНГ', az: 'в Азербайджане', am: 'в Армении', by: 'в Беларуси', ge: 'в Грузии', kz: 'в Казахстане', kg: 'в Киргизии', md: 'в Молдове', ru: 'в России', tj: 'в Таджикистане', tm: 'в Туркменистане', uz: 'в Узбекистане', ua: 'в Украине' };
@@ -195,10 +197,12 @@ for(const s of document.querySelectorAll('.hs')){
     const title = isMega ? `${h1Text} по всем сервисам | Музыкальные чарты` : `${h1Text} | Музыкальные чарты`;
     const desc = isMega
       ? `МЕГА ЧАРТ ${CTRY_GEN[c]}: ТОП-${pg.count} песен по всем сервисам сразу — ${mp.join(', ')}. №1 — ${no1}. Обновлено ${ymd(pg.date)}.`
-      : `Чарт ${PLAT_GEN[p]} ${CTRY_PREP[c]}: ТОП-${pg.count} песен. №1 — ${no1}. Места, движение, пик трека и дни в чарте. Чарт от ${ymd(pg.date)}.`;
+      : WEEKLY[p]
+        ? `Недельный чарт ${PLAT_GEN[p]} ${CTRY_PREP[c]}: ТОП-${pg.count} песен по просмотрам. №1 — ${no1}. Места, движение, пик трека и недели в чарте. Неделя по ${ymd(pg.date)}.`
+        : `Чарт ${PLAT_GEN[p]} ${CTRY_PREP[c]}: ТОП-${pg.count} песен. №1 — ${no1}. Места, движение, пик трека и дни в чарте. Чарт от ${ymd(pg.date)}.`;
     const lead = isMega
       ? `<p class="ilead"><b>МЕГА ЧАРТ</b> — сводный рейтинг чартов музыкальных сервисов: ${esc(mp.join(', '))}. <a href="#mega-how">Как считается</a></p>`
-      : `<p class="ilead">${pg.count} самых популярных треков ${esc(PLAT_GEN[p])} ${esc(CTRY_PREP[c])}.</p>`;
+      : `<p class="ilead">${pg.count} самых популярных треков ${esc(PLAT_GEN[p])} ${esc(CTRY_PREP[c])}${WEEKLY[p] ? ' за неделю, по просмотрам' : ''}.</p>`;
 
     const head = headHtml(title, desc, h1Text, pageUrl);
     const shown = isMega ? rows : rows.slice(0, SHOW);
@@ -224,7 +228,7 @@ for(const s of document.querySelectorAll('.hs')){
     const nav = `    <nav class="chips" id="chips" aria-label="Стриминговый сервис">${chips}</nav>
     <label id="regWrap">Регион <span class="rsel"><span class="rnow">${esc(CTRY[c])}</span><select id="fCountry" aria-label="Регион">${opts}</select></span></label>`;
 
-    const ctx = { from: pg.from, topFrom: data.top_days_from || '', date: pg.date, first: pg.first };
+    const ctx = { from: pg.from, topFrom: data.top_days_from || '', date: pg.date, first: pg.first, weekly: !!WEEKLY[p] };
     const rowsHtml = '\n' + shown.map((r, i) => makeRow(r, i, ctx, isMega && i >= SHOW)).join('') + '\n  ';
     const more = (isMega ? rows.length > SHOW : pg.count > SHOW) ? '<button id="more" type="button">Показать все</button>' : '';
     const seed = { platform: p, country: c, all: isMega, stats_from: pg.from, top_days_from: data.top_days_from || '', chart_date: pg.date, first: pg.first };
@@ -234,7 +238,7 @@ for(const s of document.querySelectorAll('.hs')){
     html = put(html, 'LD', `<script type="application/ld+json">${json(ld)}</script>`);
     html = put(html, 'INTRO', `\n  <a class="allch" href="/charts/">← Все чарты</a>\n  <h1>${h1}</h1>\n  ${lead}\n`);
     html = put(html, 'NAV', '\n' + nav + '\n');
-    html = put(html, 'CAP', esc(`${PLAT[p]} · ${CTRY[c]} · ${ymd(pg.date)}`));
+    html = put(html, 'CAP', esc(`${PLAT[p]} · ${CTRY[c]} · ${WEEKLY[p] ? 'неделя по ' : ''}${ymd(pg.date)}`));
     html = put(html, 'ROWS', rowsHtml);
     html = put(html, 'MORE', more);
     html = common(html, pg.updated);
