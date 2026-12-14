@@ -119,14 +119,14 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/fda313d5c62929f5041fc076e12bdbf0/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Весь этот мир",
-   "artist": "NEMIGA & Дорогой Дневник",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/9f5a6d2c3caa4a2b86bd281df5428d3b/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Украсть тебя",
    "artist": "МАЯК X",
    "cover": "https://cdn-images.dzcdn.net/images/cover/00ba9e36fb230e7403ee50a83fbd9fb6/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Весь этот мир",
+   "artist": "NEMIGA & Дорогой Дневник",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9f5a6d2c3caa4a2b86bd281df5428d3b/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Земляк",
@@ -357,6 +357,11 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/00c3dfa99e8ddbd978acf0437af2d9f6/250x250-000000-80-0-0.jpg"
   },
   {
+   "track": "ПАРАЛЕЛЬНІ",
+   "artist": "DOROFEEVA & Volodymyr Dantes",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a703a6560d0fa95aecae38d78ca1a2f9/250x250-000000-80-0-0.jpg"
+  },
+  {
    "track": "Не виновен",
    "artist": "Icegergert & A-THIS 52",
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
@@ -367,14 +372,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/33c97c948128a5734cfe8ad0d5c54134/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Международная",
-   "artist": "Weeka",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/fda313d5c62929f5041fc076e12bdbf0/250x250-000000-80-0-0.jpg"
-  },
-  {
-   "track": "ПАРАЛЕЛЬНІ",
-   "artist": "DOROFEEVA & Volodymyr Dantes",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/a703a6560d0fa95aecae38d78ca1a2f9/250x250-000000-80-0-0.jpg"
+   "track": "Flower In A Hurricane",
+   "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
   }
  ]
 }
