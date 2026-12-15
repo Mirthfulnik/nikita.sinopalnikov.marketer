@@ -109,11 +109,6 @@
  ],
  "by": [
   {
-   "track": "Земляк",
-   "artist": "Koss & ПЛУТТО",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Сгореть",
    "artist": "NAVAI",
    "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
@@ -132,6 +127,11 @@
    "track": "Весь этот мир",
    "artist": "NEMIGA & Дорогой Дневник",
    "cover": "https://cdn-images.dzcdn.net/images/cover/9f5a6d2c3caa4a2b86bd281df5428d3b/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Земляк",
+   "artist": "Koss & ПЛУТТО",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg"
   }
  ],
  "ge": [
