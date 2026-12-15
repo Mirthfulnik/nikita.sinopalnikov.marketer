@@ -114,6 +114,11 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
   },
   {
+   "track": "Земляк",
+   "artist": "Koss & ПЛУТТО",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg"
+  },
+  {
    "track": "Международная",
    "artist": "Weeka",
    "cover": "https://cdn-images.dzcdn.net/images/cover/fda313d5c62929f5041fc076e12bdbf0/250x250-000000-80-0-0.jpg"
@@ -127,11 +132,6 @@
    "track": "Весь этот мир",
    "artist": "NEMIGA & Дорогой Дневник",
    "cover": "https://cdn-images.dzcdn.net/images/cover/9f5a6d2c3caa4a2b86bd281df5428d3b/250x250-000000-80-0-0.jpg"
-  },
-  {
-   "track": "Земляк",
-   "artist": "Koss & ПЛУТТО",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg"
   }
  ],
  "ge": [
@@ -205,14 +205,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/02/49/63024954-f880-cccd-70ad-392b8f1b679c/8721466831886.png/300x300bb.jpg"
   },
   {
-   "track": "Flower In A Hurricane",
-   "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "11",
    "artist": "Bakr & FreeMan996",
    "cover": "https://cdn-images.dzcdn.net/images/cover/a1756e32e6e0d8bbd4a207929616e376/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Flower In A Hurricane",
+   "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
   }
  ],
  "md": [
@@ -303,19 +303,19 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f794dd1931dac42fc13f938850b686c6/250x250-000000-80-0-0.jpg"
   },
   {
+   "track": "Housewife",
+   "artist": "Tate McRae",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0717657c0f9540946fb9813d3383a500/250x250-000000-80-0-0.jpg"
+  },
+  {
    "track": "KUSURA BAKMA",
    "artist": "BLOK3",
    "cover": "https://cdn-images.dzcdn.net/images/cover/33963b8fe7e24493e1d68c51b9087683/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Gitjek däl",
-   "artist": "DK",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c5/ff/15/c5ff1518-5d5b-45f8-f8ce-2a9f78b66c83/artwork.jpg/300x300bb.jpg"
-  },
-  {
-   "track": "Housewife",
-   "artist": "Tate McRae",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/0717657c0f9540946fb9813d3383a500/250x250-000000-80-0-0.jpg"
+   "track": "Movin' To The Sun",
+   "artist": "HUGEL, Imael Angel & Ultra Naté",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/021770bfdd65ae5978680a8e3b9e8899/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Umman (feat. Jeren Halnazarowa)",
