@@ -70,14 +70,14 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f565419f7797364d50b4f91dcce055ec/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Kırgınım",
-   "artist": "BLOK3",
+   "track": "Çok Güzel Gülüyorsun",
+   "artist": "BLOK3 & Poizi",
    "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Olsun",
-   "artist": "Röya & Miro",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/3c62c9f9e9fef2154c3fb1befa7193d8/250x250-000000-80-0-0.jpg"
+   "track": "Sebebi Yar",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
   }
  ],
  "am": [
@@ -335,11 +335,6 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Kayıp Kalp",
-   "artist": "BLOK3",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Сгореть",
    "artist": "NAVAI",
    "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
@@ -348,6 +343,11 @@
    "track": "Не виновен",
    "artist": "ICEGERGERT, A-THIS 52",
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Нравишься",
+   "artist": "Чёрный капитал, Елена Народная",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/1f/03/111f03ac-bc22-9fa2-b90e-bea60d147881/0.jpg/300x300bb.jpg"
   }
  ],
  "ua": [
