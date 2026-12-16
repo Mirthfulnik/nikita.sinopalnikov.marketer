@@ -75,9 +75,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Serotonin",
-   "artist": "Kazım Can",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/41764e8040298a31c841fd17980f03a8/250x250-000000-80-0-0.jpg"
+   "track": "KULEK",
+   "artist": "Nuri Serinlendirici & Эллаи",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f565419f7797364d50b4f91dcce055ec/250x250-000000-80-0-0.jpg"
   }
  ],
  "am": [
@@ -298,11 +298,6 @@
  ],
  "tm": [
   {
-   "track": "Kayıp Kalp",
-   "artist": "BLOK3",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Sebebi Yar",
    "artist": "BLOK3",
    "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
@@ -313,14 +308,19 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f794dd1931dac42fc13f938850b686c6/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Çok Güzel Gülüyorsun",
-   "artist": "BLOK3 & Poizi",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
+   "track": "I Got Love (feat. Рем Дигга)",
+   "artist": "Miyagi & Эндшпиль",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/4f7a3c2183892695256116dcd85c3719/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Gitjek däl",
    "artist": "DK",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c5/ff/15/c5ff1518-5d5b-45f8-f8ce-2a9f78b66c83/artwork.jpg/300x300bb.jpg"
+  },
+  {
+   "track": "Kırgınım",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
   }
  ],
  "uz": [
