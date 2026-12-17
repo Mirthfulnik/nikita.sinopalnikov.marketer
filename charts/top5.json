@@ -119,14 +119,14 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/00ba9e36fb230e7403ee50a83fbd9fb6/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Весь этот мир",
-   "artist": "NEMIGA & Дорогой Дневник",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/9f5a6d2c3caa4a2b86bd281df5428d3b/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Международная",
    "artist": "Weeka",
    "cover": "https://cdn-images.dzcdn.net/images/cover/fda313d5c62929f5041fc076e12bdbf0/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Весь этот мир",
+   "artist": "NEMIGA & Дорогой Дневник",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9f5a6d2c3caa4a2b86bd281df5428d3b/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Сгореть",
@@ -205,14 +205,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/02/49/63024954-f880-cccd-70ad-392b8f1b679c/8721466831886.png/300x300bb.jpg"
   },
   {
-   "track": "Flower In A Hurricane",
-   "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "ДИНАСТИЯ",
    "artist": "VILLIAN & madk1d",
    "cover": "https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Flower In A Hurricane",
+   "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
   }
  ],
  "md": [
@@ -271,14 +271,14 @@
  ],
  "tj": [
   {
-   "track": "Не виновен",
-   "artist": "Icegergert & A-THIS 52",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "15 (feat. Endshpil & MATRANG)",
    "artist": "Miyagi",
    "cover": "https://sun1-24.vkuserphoto.ru/impg/a14tnqjbgW5oG43dn7ktccQJLKLE1MAovnxOPg/PrmC_td_vtk.jpg?size=300x300&quality=95&sign=e11f01282ec7cd3c41ac5bc05b963da0&c_uniq_tag=xN3xhI9sQWu3LwMIQoTjpHrIqSkFhXG9H0-Gro44nQo&type=audio"
+  },
+  {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Туча",
@@ -298,11 +298,6 @@
  ],
  "tm": [
   {
-   "track": "Ayamaly",
-   "artist": "Ogulbibi Reýimowa",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/cbf6011f61870df984c6c99f5914d3ee/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "KUSURA BAKMA",
    "artist": "BLOK3",
    "cover": "https://cdn-images.dzcdn.net/images/cover/33963b8fe7e24493e1d68c51b9087683/250x250-000000-80-0-0.jpg"
@@ -313,14 +308,19 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "BbY WOW",
-   "artist": "KAROL G, Judeline & rusowsky",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/f794dd1931dac42fc13f938850b686c6/250x250-000000-80-0-0.jpg"
+   "track": "Ayamaly",
+   "artist": "Ogulbibi Reýimowa",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/cbf6011f61870df984c6c99f5914d3ee/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Meňzeşim (feat. Hemra Rejepow)",
    "artist": "Gyzylgul Babayewa",
    "cover": "https://music-avatars.music.yandex.net/get-music-content/20113429/bd7ca86a.a.44849168-1/300x300"
+  },
+  {
+   "track": "Life Is Real",
+   "artist": "Dj Johnny By",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/be9aff1e872ac4eaf4d4436c35ac1068/250x250-000000-80-0-0.jpg"
   }
  ],
  "uz": [
@@ -372,9 +372,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/a703a6560d0fa95aecae38d78ca1a2f9/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Международная",
-   "artist": "Weeka",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/fda313d5c62929f5041fc076e12bdbf0/250x250-000000-80-0-0.jpg"
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
   }
  ]
 }
