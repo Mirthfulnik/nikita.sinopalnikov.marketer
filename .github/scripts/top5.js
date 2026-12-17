@@ -187,7 +187,8 @@ async function fromApps() {
   for (const s of srcs) {
     try {
       const d = await get({ platform: s.platform, country: s.country });
-      charts.push({ platform: s.platform, country: s.country, chart_date: s.chart_date, rows: norm((d.source && d.source.rows) || [], d.fields) });
+      charts.push({ platform: s.platform, country: s.country, chart_date: s.chart_date, rows: norm((d.source && d.source.rows) || [], d.fields),
+        stats_from: (d.source && d.source.stats_from) || '', top_days_from: (d.source && d.source.top_days_from) || '' });
     } catch (e) { console.warn(`${s.platform}/${s.country}: ${e.message}`); }
   }
   charts.meta = { updated: index.updated, stats_from: index.stats_from, top_days_from: index.top_days_from };

@@ -5,7 +5,8 @@
 // подгружает через капчу по кнопке.
 //
 // buildPages(chartsDir, template, data, mega)
-//   data — charts/pages.json: { updated, stats_from, top_days_from, sources: [{ platform, country, chart_date, count, first, rows }] }
+//   data — charts/pages.json: { updated, stats_from, top_days_from, sources: [{ platform, country, chart_date, count, first, rows, stats_from, top_days_from }] }
+//          (stats_from / top_days_from у источника — своё начало истории, если оно раньше общего: архив с ноября у Яндекса, VK и Звука)
 //          (rows — только первые 10 строк каждого чарта сервиса)
 //   mega — charts/mega.json
 
@@ -89,8 +90,9 @@ function buildPages(dir, template, data, mega) {
   if (mega && mega.regions) for (const c of CTRY_ORDER) if (mega.regions[c] && mega.regions[c].length)
     pages.push({ p: 'mega', c, rows: mega.regions[c], count: mega.regions[c].length, date: mega.date, updated: mega.updated, from: mega.from, first: !mega.prev_date });
   for (const s of srcs) {
-    const from = [data.stats_from || '', PLAT_FROM[s.platform] || ''].sort().pop();
-    pages.push({ p: s.platform, c: s.country, rows: s.rows, count: s.count || s.rows.length, date: s.chart_date, updated: data.updated, from, first: !!s.first });
+    const from = s.stats_from || [data.stats_from || '', PLAT_FROM[s.platform] || ''].sort().pop();
+    const topFrom = s.top_days_from || data.top_days_from || '';
+    pages.push({ p: s.platform, c: s.country, rows: s.rows, count: s.count || s.rows.length, date: s.chart_date, updated: data.updated, from, topFrom, first: !!s.first });
   }
   if (!pages.length) return [];
   const has = (p, c) => pages.some(x => x.p === p && x.c === c);
@@ -228,10 +230,10 @@ for(const s of document.querySelectorAll('.hs')){
     const nav = `    <nav class="chips" id="chips" aria-label="Стриминговый сервис">${chips}</nav>
     <label id="regWrap">Регион <span class="rsel"><span class="rnow">${esc(CTRY[c])}</span><select id="fCountry" aria-label="Регион">${opts}</select></span></label>`;
 
-    const ctx = { from: pg.from, topFrom: data.top_days_from || '', date: pg.date, first: pg.first, weekly: !!WEEKLY[p] };
+    const ctx = { from: pg.from, topFrom: pg.topFrom || data.top_days_from || '', date: pg.date, first: pg.first, weekly: !!WEEKLY[p] };
     const rowsHtml = '\n' + shown.map((r, i) => makeRow(r, i, ctx, isMega && i >= SHOW)).join('') + '\n  ';
     const more = (isMega ? rows.length > SHOW : pg.count > SHOW) ? '<button id="more" type="button">Показать все</button>' : '';
-    const seed = { platform: p, country: c, all: isMega, stats_from: pg.from, top_days_from: data.top_days_from || '', chart_date: pg.date, first: pg.first };
+    const seed = { platform: p, country: c, all: isMega, stats_from: pg.from, top_days_from: pg.topFrom || data.top_days_from || '', chart_date: pg.date, first: pg.first };
 
     let html = template;
     html = put(html, 'HEAD', head);
@@ -264,7 +266,8 @@ for(const s of document.querySelectorAll('.hs')){
 function pagesData(charts, meta, old) {
   const sources = charts.map(ch => {
     const rows = ch.rows.slice().sort((a, b) => a[0] - b[0]);
-    return { platform: ch.platform, country: ch.country, chart_date: ch.chart_date, count: rows.length, first: rows.length > 1 && rows.every(r => r[1] == null), rows: rows.slice(0, SHOW) };
+    return { platform: ch.platform, country: ch.country, chart_date: ch.chart_date, count: rows.length, first: rows.length > 1 && rows.every(r => r[1] == null), rows: rows.slice(0, SHOW),
+             ...(ch.stats_from ? { stats_from: ch.stats_from } : {}), ...(ch.top_days_from ? { top_days_from: ch.top_days_from } : {}) };
   });
   for (const o of (old && old.sources) || []) if (!sources.some(s => s.platform === o.platform && s.country === o.country)) sources.push(o);
   return { updated: meta.updated || new Date().toISOString(), stats_from: meta.stats_from || '', top_days_from: meta.top_days_from || '', sources };
