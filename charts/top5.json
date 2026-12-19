@@ -114,14 +114,14 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Международная",
-   "artist": "Weeka",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/fda313d5c62929f5041fc076e12bdbf0/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Сгореть",
    "artist": "NAVAI",
    "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Международная",
+   "artist": "Weeka",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/fda313d5c62929f5041fc076e12bdbf0/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Украсть тебя",
@@ -168,14 +168,14 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Біз жолығамыз",
-   "artist": "Abzal Uteshov",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/a3ca8eb9387bc25baa6ff14edf55ac10/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Aq pen Qara",
    "artist": "Kairat Nurtas & V $ X V PRiNCE",
    "cover": "https://cdn-images.dzcdn.net/images/cover/322eeeaf78dc6ab0027c2b63624f4b49/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Біз жолығамыз",
+   "artist": "Abzal Uteshov",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/a3ca8eb9387bc25baa6ff14edf55ac10/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Қайта орал",
@@ -325,24 +325,24 @@
  ],
  "uz": [
   {
-   "track": "Sebebi Yar",
-   "artist": "BLOK3",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Yoring Bölay",
    "artist": "G'aybulla Tursunov",
    "cover": "https://cdn-images.dzcdn.net/images/cover/a19d040fee1b591bde7473b9f7205973/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Сгореть",
-   "artist": "NAVAI",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
+   "track": "Sebebi Yar",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Chupa Chupsim",
    "artist": "Xamdam Sobirov",
    "cover": "https://cdn-images.dzcdn.net/images/cover/9c0145ee1222036f97916e2a78d906dd/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Сгореть",
+   "artist": "NAVAI",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Не виновен",
