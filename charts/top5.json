@@ -33,6 +33,11 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
   },
   {
+   "track": "Terminal C",
+   "artist": "MACAN",
+   "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
+  },
+  {
    "track": "Земляк",
    "artist": "Koss & ПЛУТТО",
    "cover": "https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg"
@@ -46,11 +51,6 @@
    "track": "КИС Ю",
    "artist": "NEXTIME & Даник",
    "cover": "https://cdn-images.dzcdn.net/images/cover/5c31bca0ae6e38343a9cbc8e8d988b94/250x250-000000-80-0-0.jpg"
-  },
-  {
-   "track": "Шадэ",
-   "artist": "By Индия, Xcho & МОТ",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/0281439452f99ed1988d4660c92cf8c0/250x250-000000-80-0-0.jpg"
   }
  ],
  "az": [
@@ -264,9 +264,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/3fa37637f6647c7350441b08ceeef78c/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Феникс",
-   "artist": "BEARWOLF",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/3fb09e3ec1b4fc96a9a1c680c20ac8ac/250x250-000000-80-0-0.jpg"
+   "track": "Terminal C",
+   "artist": "MACAN",
+   "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
   }
  ],
  "tj": [
