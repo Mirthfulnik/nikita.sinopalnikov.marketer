@@ -141,14 +141,14 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "MAX",
-   "artist": "MACAN",
-   "cover": "https://sun1-47.vkuserphoto.ru/impg/Zr6N3RneFx2_RkuI85fMKeFYqKDSA4t-suNG0g/Fz2TOaKX57U.jpg?size=300x300&quality=95&sign=3ccf9082884ca4a69f54741f917fb353&c_uniq_tag=KrbFNMqNm76qBwLDtbqdy5OOm9YfkgSgYYX0SwAfGq4&type=audio"
-  },
-  {
    "track": "Flower In A Hurricane",
    "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
    "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "MAX",
+   "artist": "MACAN",
+   "cover": "https://sun1-47.vkuserphoto.ru/impg/Zr6N3RneFx2_RkuI85fMKeFYqKDSA4t-suNG0g/Fz2TOaKX57U.jpg?size=300x300&quality=95&sign=3ccf9082884ca4a69f54741f917fb353&c_uniq_tag=KrbFNMqNm76qBwLDtbqdy5OOm9YfkgSgYYX0SwAfGq4&type=audio"
   },
   {
    "track": "Goodbye America",
@@ -156,9 +156,9 @@
    "cover": "https://sun1-22.vkuserphoto.ru/impg/XW2XGG3X0sd0adJPZx_aoIzgMqXBJdOJpNyamg/VfbwZrqkM1I.jpg?size=300x300&quality=95&sign=a44c4d5a58b5f3ef56fdcff58a07ded0&c_uniq_tag=mv1aszIWnnTwmWXPGnB9vEmo3nHT11BuRfP1WtxYZdo&type=audio"
   },
   {
-   "track": "Без названия 2",
-   "artist": "MACAN",
-   "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
+   "track": "Нас укроет ночь",
+   "artist": "MACAN & Kiliana",
+   "cover": "https://sun1-19.vkuserphoto.ru/impg/Iem7osvEcSmIDHbcpiXy_KsgEDwBQqy_coOjkw/KbE4ay2TtPs.jpg?size=300x300&quality=95&sign=9311aab7253e8e9e9f4fce90e4353d4e&c_uniq_tag=zG5U-QH47-1_P7a-Lx680E7hG-3VGwR47ZW-y-3yr8E&type=audio"
   }
  ],
  "kz": [
@@ -227,14 +227,14 @@
    "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
   },
   {
-   "track": "Terminal C",
-   "artist": "MACAN",
-   "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
-  },
-  {
    "track": "Нас укроет ночь",
    "artist": "MACAN & Kiliana",
    "cover": "https://sun1-19.vkuserphoto.ru/impg/Iem7osvEcSmIDHbcpiXy_KsgEDwBQqy_coOjkw/KbE4ay2TtPs.jpg?size=300x300&quality=95&sign=9311aab7253e8e9e9f4fce90e4353d4e&c_uniq_tag=zG5U-QH47-1_P7a-Lx680E7hG-3VGwR47ZW-y-3yr8E&type=audio"
+  },
+  {
+   "track": "Terminal C",
+   "artist": "MACAN",
+   "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
   },
   {
    "track": "Goodbye America",
@@ -298,19 +298,19 @@
  ],
  "tm": [
   {
-   "track": "Barsam bolyamy (feat. MAD Nazarov)",
-   "artist": "Jelil",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/f277416aba45bca37f9e035bedb1cdfd/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Beni Al (Ta Ki Seni Görene Kadar) [Beni Al Afro House Remix]",
    "artist": "Ankara Echoes",
    "cover": "https://sun1-19.vkuserphoto.ru/impg/Iem7osvEcSmIDHbcpiXy_KsgEDwBQqy_coOjkw/KbE4ay2TtPs.jpg?size=300x300&quality=95&sign=9311aab7253e8e9e9f4fce90e4353d4e&c_uniq_tag=zG5U-QH47-1_P7a-Lx680E7hG-3VGwR47ZW-y-3yr8E&type=audio"
   },
   {
-   "track": "Не виновен",
-   "artist": "Icegergert & A-THIS 52",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+   "track": "Barsam bolyamy (feat. MAD Nazarov)",
+   "artist": "Jelil",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f277416aba45bca37f9e035bedb1cdfd/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Meňzeşim (feat. Hemra Rejepow)",
+   "artist": "Gyzylgul Babayewa",
+   "cover": "https://music-avatars.music.yandex.net/get-music-content/20113429/bd7ca86a.a.44849168-1/300x300"
   },
   {
    "track": "BbY WOW",
@@ -318,9 +318,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f794dd1931dac42fc13f938850b686c6/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Housewife",
-   "artist": "Tate McRae",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/0717657c0f9540946fb9813d3383a500/250x250-000000-80-0-0.jpg"
+   "track": "Life Is Real",
+   "artist": "Dj Johnny By",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/be9aff1e872ac4eaf4d4436c35ac1068/250x250-000000-80-0-0.jpg"
   }
  ],
  "uz": [
@@ -367,14 +367,14 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "All I Want for Christmas Is You",
-   "artist": "Mariah Carey",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Дві весни",
    "artist": "Jerry Heil & Sviatoslav Vakarchuk",
    "cover": "https://cdn-images.dzcdn.net/images/cover/33c97c948128a5734cfe8ad0d5c54134/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "All I Want for Christmas Is You",
+   "artist": "Mariah Carey",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/250x250-000000-80-0-0.jpg"
   }
  ]
 }
