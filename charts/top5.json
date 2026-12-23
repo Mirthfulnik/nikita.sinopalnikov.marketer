@@ -33,12 +33,12 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Terminal C",
+   "track": "Без названия 2",
    "artist": "MACAN",
    "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
   },
   {
-   "track": "Без названия 2",
+   "track": "Terminal C",
    "artist": "MACAN",
    "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
   },
@@ -119,14 +119,14 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/9f5a6d2c3caa4a2b86bd281df5428d3b/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Сгореть",
-   "artist": "NAVAI",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Украсть тебя",
    "artist": "МАЯК X",
    "cover": "https://cdn-images.dzcdn.net/images/cover/00ba9e36fb230e7403ee50a83fbd9fb6/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Сгореть",
+   "artist": "NAVAI",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Международная",
@@ -136,14 +136,14 @@
  ],
  "ge": [
   {
-   "track": "Flower In A Hurricane",
-   "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Не виновен",
    "artist": "Icegergert & A-THIS 52",
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "track": "Flower In A Hurricane",
+   "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Нас укроет ночь",
@@ -168,6 +168,11 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
   },
   {
+   "track": "Нас укроет ночь",
+   "artist": "MACAN & Kiliana",
+   "cover": "https://sun1-19.vkuserphoto.ru/impg/Iem7osvEcSmIDHbcpiXy_KsgEDwBQqy_coOjkw/KbE4ay2TtPs.jpg?size=300x300&quality=95&sign=9311aab7253e8e9e9f4fce90e4353d4e&c_uniq_tag=zG5U-QH47-1_P7a-Lx680E7hG-3VGwR47ZW-y-3yr8E&type=audio"
+  },
+  {
    "track": "Біз жолығамыз",
    "artist": "Abzal Uteshov",
    "cover": "https://cdn-images.dzcdn.net/images/cover/a3ca8eb9387bc25baa6ff14edf55ac10/250x250-000000-80-0-0.jpg"
@@ -181,11 +186,6 @@
    "track": "Aq pen Qara",
    "artist": "Kairat Nurtas & V $ X V PRiNCE",
    "cover": "https://cdn-images.dzcdn.net/images/cover/322eeeaf78dc6ab0027c2b63624f4b49/250x250-000000-80-0-0.jpg"
-  },
-  {
-   "track": "Нас укроет ночь",
-   "artist": "MACAN & Kiliana",
-   "cover": "https://sun1-19.vkuserphoto.ru/impg/Iem7osvEcSmIDHbcpiXy_KsgEDwBQqy_coOjkw/KbE4ay2TtPs.jpg?size=300x300&quality=95&sign=9311aab7253e8e9e9f4fce90e4353d4e&c_uniq_tag=zG5U-QH47-1_P7a-Lx680E7hG-3VGwR47ZW-y-3yr8E&type=audio"
   }
  ],
  "kg": [
@@ -210,9 +210,9 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/02/49/63024954-f880-cccd-70ad-392b8f1b679c/8721466831886.png/300x300bb.jpg"
   },
   {
-   "track": "Без названия 2",
-   "artist": "MACAN",
-   "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
+   "track": "Нас укроет ночь",
+   "artist": "MACAN & Kiliana",
+   "cover": "https://sun1-19.vkuserphoto.ru/impg/Iem7osvEcSmIDHbcpiXy_KsgEDwBQqy_coOjkw/KbE4ay2TtPs.jpg?size=300x300&quality=95&sign=9311aab7253e8e9e9f4fce90e4353d4e&c_uniq_tag=zG5U-QH47-1_P7a-Lx680E7hG-3VGwR47ZW-y-3yr8E&type=audio"
   }
  ],
  "md": [
@@ -259,12 +259,12 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/5c31bca0ae6e38343a9cbc8e8d988b94/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Без названия 2",
-   "artist": "MACAN",
-   "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
+   "track": "Весь этот мир",
+   "artist": "NEMIGA & Дорогой Дневник",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9f5a6d2c3caa4a2b86bd281df5428d3b/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Terminal C",
+   "track": "Без названия 2",
    "artist": "MACAN",
    "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
   }
@@ -274,6 +274,11 @@
    "track": "Без названия 2",
    "artist": "MACAN",
    "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
+  },
+  {
+   "track": "Нас укроет ночь",
+   "artist": "MACAN & Kiliana",
+   "cover": "https://sun1-19.vkuserphoto.ru/impg/Iem7osvEcSmIDHbcpiXy_KsgEDwBQqy_coOjkw/KbE4ay2TtPs.jpg?size=300x300&quality=95&sign=9311aab7253e8e9e9f4fce90e4353d4e&c_uniq_tag=zG5U-QH47-1_P7a-Lx680E7hG-3VGwR47ZW-y-3yr8E&type=audio"
   },
   {
    "track": "Terminal C",
@@ -286,14 +291,9 @@
    "cover": "https://sun1-24.vkuserphoto.ru/impg/a14tnqjbgW5oG43dn7ktccQJLKLE1MAovnxOPg/PrmC_td_vtk.jpg?size=300x300&quality=95&sign=e11f01282ec7cd3c41ac5bc05b963da0&c_uniq_tag=xN3xhI9sQWu3LwMIQoTjpHrIqSkFhXG9H0-Gro44nQo&type=audio"
   },
   {
-   "track": "Нас укроет ночь",
-   "artist": "MACAN & Kiliana",
-   "cover": "https://sun1-19.vkuserphoto.ru/impg/Iem7osvEcSmIDHbcpiXy_KsgEDwBQqy_coOjkw/KbE4ay2TtPs.jpg?size=300x300&quality=95&sign=9311aab7253e8e9e9f4fce90e4353d4e&c_uniq_tag=zG5U-QH47-1_P7a-Lx680E7hG-3VGwR47ZW-y-3yr8E&type=audio"
-  },
-  {
-   "track": "Goodbye America",
-   "artist": "MACAN",
-   "cover": "https://sun1-22.vkuserphoto.ru/impg/XW2XGG3X0sd0adJPZx_aoIzgMqXBJdOJpNyamg/VfbwZrqkM1I.jpg?size=300x300&quality=95&sign=a44c4d5a58b5f3ef56fdcff58a07ded0&c_uniq_tag=mv1aszIWnnTwmWXPGnB9vEmo3nHT11BuRfP1WtxYZdo&type=audio"
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
   }
  ],
  "tm": [
@@ -303,9 +303,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Barsam bolyamy (feat. MAD Nazarov)",
-   "artist": "Jelil",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/f277416aba45bca37f9e035bedb1cdfd/250x250-000000-80-0-0.jpg"
+   "track": "Sebebi Yar",
+   "artist": "BLOK3",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "I Got Love (feat. Рем Дигга)",
@@ -313,14 +313,14 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/4f7a3c2183892695256116dcd85c3719/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Meňzeşim (feat. Hemra Rejepow)",
-   "artist": "Gyzylgul Babayewa",
-   "cover": "https://music-avatars.music.yandex.net/get-music-content/20113429/bd7ca86a.a.44849168-1/300x300"
+   "track": "Barsam bolyamy (feat. MAD Nazarov)",
+   "artist": "Jelil",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f277416aba45bca37f9e035bedb1cdfd/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Nur ýüzlim (feat. Hemra Rejepow)",
-   "artist": "DZ-ED",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/a8c01ab8dee56763e8ed0a17e2021ac8/250x250-000000-80-0-0.jpg"
+   "track": "Life Is Real",
+   "artist": "Dj Johnny By",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/be9aff1e872ac4eaf4d4436c35ac1068/250x250-000000-80-0-0.jpg"
   }
  ],
  "uz": [
@@ -372,9 +372,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/97b81fddd1fa280adb7ebc41c5a255e6/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Shotta's.",
-   "artist": "Season 25",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/00c3dfa99e8ddbd978acf0437af2d9f6/250x250-000000-80-0-0.jpg"
+   "track": "Діджей",
+   "artist": "Alena Omargalieva",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/2d/d7/be2dd733-1e76-8fa3-0c1d-6e7a6c95fb1d/711641471929.jpg/300x300bb.jpg"
   }
  ]
 }
