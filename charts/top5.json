@@ -55,6 +55,11 @@
  ],
  "az": [
   {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
    "track": "KULEK",
    "artist": "Nuri Serinlendirici & Эллаи",
    "cover": "https://cdn-images.dzcdn.net/images/cover/f565419f7797364d50b4f91dcce055ec/250x250-000000-80-0-0.jpg"
@@ -73,11 +78,6 @@
    "track": "Запах духов",
    "artist": "MACAN & Полка",
    "cover": "https://sun1-24.vkuserphoto.ru/impg/a14tnqjbgW5oG43dn7ktccQJLKLE1MAovnxOPg/PrmC_td_vtk.jpg?size=300x300&quality=95&sign=e11f01282ec7cd3c41ac5bc05b963da0&c_uniq_tag=xN3xhI9sQWu3LwMIQoTjpHrIqSkFhXG9H0-Gro44nQo&type=audio"
-  },
-  {
-   "track": "Terminal C",
-   "artist": "MACAN",
-   "cover": "https://sun1-47.vkuserphoto.ru/impg/5_xwM6gODEUtrNUGlkGF4RlmHu8O6xLQzlXFbw/0w5_ivYfGMg.jpg?size=300x300&quality=95&sign=90d2b32a26598ce30268e04dc3c8df62&c_uniq_tag=UGX4CwSAY5U4L0ahfSb3R4o3Q6JnrSvbtzxITAspI18&type=audio"
   }
  ],
  "am": [
@@ -330,7 +330,7 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/a19d040fee1b591bde7473b9f7205973/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Sebebi Yar",
+   "track": "Kayıp Kalp",
    "artist": "BLOK3",
    "cover": "https://cdn-images.dzcdn.net/images/cover/379a6348bf4d09c6d21a8cbca6a10444/250x250-000000-80-0-0.jpg"
   },
