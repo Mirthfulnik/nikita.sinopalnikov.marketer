@@ -92,7 +92,7 @@ function buildPages(dir, template, data, mega) {
   for (const s of srcs) {
     const from = s.stats_from || [data.stats_from || '', PLAT_FROM[s.platform] || ''].sort().pop();
     const topFrom = s.top_days_from || data.top_days_from || '';
-    pages.push({ p: s.platform, c: s.country, rows: s.rows, count: s.count || s.rows.length, date: s.chart_date, updated: data.updated, from, topFrom, first: !!s.first });
+    pages.push({ p: s.platform, c: s.country, rows: s.rows, count: s.count || s.rows.length, date: s.chart_date, collected: s.collected_at, updated: data.updated, from, topFrom, first: !!s.first });
   }
   if (!pages.length) return [];
   const has = (p, c) => pages.some(x => x.p === p && x.c === c);
@@ -241,6 +241,8 @@ for(const s of document.querySelectorAll('.hs')){
     html = put(html, 'INTRO', `\n  <a class="allch" href="/charts/">← Все чарты</a>\n  <h1>${h1}</h1>\n  ${lead}\n`);
     html = put(html, 'NAV', '\n' + nav + '\n');
     html = put(html, 'CAP', esc(`${PLAT[p]} · ${CTRY[c]} · ${WEEKLY[p] ? 'неделя по ' : ''}${ymd(pg.date)}`));
+    const collected = !isMega && /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(pg.collected || '') ? `Снимок от ${ymd(pg.collected)} ${pg.collected.slice(11)} МСК` : '';
+    html = put(html, 'COLLECTED', esc(collected));
     html = put(html, 'ROWS', rowsHtml);
     html = put(html, 'MORE', more);
     html = common(html, pg.updated);
@@ -266,7 +268,7 @@ for(const s of document.querySelectorAll('.hs')){
 function pagesData(charts, meta, old) {
   const sources = charts.map(ch => {
     const rows = ch.rows.slice().sort((a, b) => a[0] - b[0]);
-    return { platform: ch.platform, country: ch.country, chart_date: ch.chart_date, count: rows.length, first: rows.length > 1 && rows.every(r => r[1] == null), rows: rows.slice(0, SHOW),
+    return { platform: ch.platform, country: ch.country, chart_date: ch.chart_date, collected_at: ch.collected_at || '', count: rows.length, first: rows.length > 1 && rows.every(r => r[1] == null), rows: rows.slice(0, SHOW),
              ...(ch.stats_from ? { stats_from: ch.stats_from } : {}), ...(ch.top_days_from ? { top_days_from: ch.top_days_from } : {}) };
   });
   for (const o of (old && old.sources) || []) if (!sources.some(s => s.platform === o.platform && s.country === o.country)) sources.push(o);
