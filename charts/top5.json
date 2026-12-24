@@ -352,14 +352,14 @@
  ],
  "ua": [
   {
+   "track": "Діджей",
+   "artist": "Alena Omargalieva",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/2d/d7/be2dd733-1e76-8fa3-0c1d-6e7a6c95fb1d/711641471929.jpg/300x300bb.jpg"
+  },
+  {
    "track": "ПАРАЛЕЛЬНІ",
    "artist": "DOROFEEVA & Volodymyr Dantes",
    "cover": "https://cdn-images.dzcdn.net/images/cover/a703a6560d0fa95aecae38d78ca1a2f9/250x250-000000-80-0-0.jpg"
-  },
-  {
-   "track": "Международная",
-   "artist": "Weeka",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/fda313d5c62929f5041fc076e12bdbf0/250x250-000000-80-0-0.jpg"
   },
   {
    "track": "Не виновен",
@@ -372,9 +372,9 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/60d8f7635ead9b3c5e571aec47a8c73e/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Діджей",
-   "artist": "Alena Omargalieva",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/2d/d7/be2dd733-1e76-8fa3-0c1d-6e7a6c95fb1d/711641471929.jpg/300x300bb.jpg"
+   "track": "Loser",
+   "artist": "Tame Impala",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/23b006b2e956536d97612847bbd7a3b7/250x250-000000-80-0-0.jpg"
   }
  ]
 }
