@@ -30,7 +30,7 @@ const CTRY_PREP = { global: 'в мире', cis: 'в СНГ', az: 'в Азерб�
 const CTRY_SLUG = { global: 'world', cis: 'cis', az: 'azerbaijan', am: 'armenia', by: 'belarus', ge: 'georgia', kz: 'kazakhstan', kg: 'kyrgyzstan', md: 'moldova', ru: 'russia', tj: 'tajikistan', tm: 'turkmenistan', uz: 'uzbekistan', ua: 'ukraine' };
 const CTRY_ORDER = ['global', 'cis', ...Object.keys(CTRY).filter(c => c !== 'global' && c !== 'cis').sort((a, b) => CTRY[a].localeCompare(CTRY[b], 'ru'))];
 // География сводного рейтинга сайта.
-const CIS = ['cis', 'ru', 'kz', 'by', 'uz', 'kg', 'tj', 'tm', 'am', 'az', 'md', 'ua'];
+const CIS = ['ru', 'kz', 'by', 'uz', 'kg', 'tj', 'tm', 'am', 'az', 'md', 'ua'];
 const inMegaRegion = (region, country) => region === 'cis' ? CIS.includes(country) : country === region;
 const SHOW = 10;              // сколько строк видно до кнопки «Показать все»
 
