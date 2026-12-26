@@ -29,7 +29,9 @@ const CTRY_GEN = { global: 'мира', cis: 'СНГ', az: 'Азербайджа�
 const CTRY_PREP = { global: 'в мире', cis: 'в СНГ', az: 'в Азербайджане', am: 'в Армении', by: 'в Беларуси', ge: 'в Грузии', kz: 'в Казахстане', kg: 'в Киргизии', md: 'в Молдове', ru: 'в России', tj: 'в Таджикистане', tm: 'в Туркменистане', uz: 'в Узбекистане', ua: 'в Украине' };
 const CTRY_SLUG = { global: 'world', cis: 'cis', az: 'azerbaijan', am: 'armenia', by: 'belarus', ge: 'georgia', kz: 'kazakhstan', kg: 'kyrgyzstan', md: 'moldova', ru: 'russia', tj: 'tajikistan', tm: 'turkmenistan', uz: 'uzbekistan', ua: 'ukraine' };
 const CTRY_ORDER = ['global', 'cis', ...Object.keys(CTRY).filter(c => c !== 'global' && c !== 'cis').sort((a, b) => CTRY[a].localeCompare(CTRY[b], 'ru'))];
-const CIS = ['cis', 'ru', 'kz', 'by', 'uz', 'kg', 'tj', 'tm', 'am', 'az', 'md'];
+// География сводного рейтинга сайта.
+const CIS = ['cis', 'ru', 'kz', 'by', 'uz', 'kg', 'tj', 'tm', 'am', 'az', 'md', 'ua'];
+const inMegaRegion = (region, country) => region === 'cis' ? CIS.includes(country) : country === region;
 const SHOW = 10;              // сколько строк видно до кнопки «Показать все»
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -99,10 +101,23 @@ function buildPages(dir, template, data, mega) {
   const plats = [...new Set(pages.map(x => x.p))].sort(byOrder(PLAT_ORDER));
   const regionsOf = p => pages.filter(x => x.p === p).map(x => x.c).sort(byOrder(CTRY_ORDER));
   // какие сервисы входят в МЕГА ЧАРТ региона
-  const megaPlats = c => [...new Set(srcs.filter(s => (c === 'cis' ? CIS.includes(s.country) : s.country === c)).map(s => s.platform))].sort(byOrder(PLAT_ORDER));
+  const megaSources = c => srcs.filter(s => inMegaRegion(c, s.country));
+  const megaPlats = sources => [...new Set(sources.map(s => s.platform))].sort(byOrder(PLAT_ORDER));
+  const megaList = regionsOf('mega').map(c => {
+    const sources = megaSources(c);
+    const entries = megaPlats(sources).map(p => {
+      const countries = [...new Set(sources.filter(s => s.platform === p).map(s => s.country))].sort(byOrder(CTRY_ORDER));
+      const links = countries.map(country => `<a href="${url(p, country)}">${esc(CTRY[country])}</a>`).join(', ');
+      return `<li><b>${esc(PLAT[p])}</b> — ${links}</li>`;
+    }).join('');
+    return `<tr><th scope="row"><a href="${url('mega', c)}">${esc(CTRY[c])}</a></th><td><ul>${entries}</ul></td></tr>`;
+  }).join('\n');
   const real = srcs.length, regs = new Set(srcs.map(s => s.country).filter(c => c !== 'global' && c !== 'cis')).size;
   const svcCount = new Set(srcs.map(s => s.platform)).size;
-  const list = plats.map(p => `${esc(PLAT[p])}: ${regionsOf(p).map(c => `<a href="${url(p, c)}">${esc(CTRY[c])}</a>`).join(', ')}`).join('. ') + '.';
+  const list = plats.map(p => {
+    const links = regionsOf(p).map(c => `<a href="${url(p, c)}">${esc(CTRY[c])}</a>`).join(', ');
+    return `<tr><th scope="row">${esc(PLAT[p])}</th><td>${links}</td></tr>`;
+  }).join('\n');
   const written = [];
   const save = (sub, html) => {
     const file = path.join(dir, sub, 'index.html');
@@ -116,6 +131,11 @@ function buildPages(dir, template, data, mega) {
     html = put(html, 'REGS', String(regs));
     html = put(html, 'SVC', String(svcCount));
     html = put(html, 'LIST', list);
+    html = put(html, 'MEGASOURCES', megaList ? `
+      <table class="data-table mega-sources" aria-label="Источники расчёта МЕГА ЧАРТа">
+        <thead><tr><th scope="col">Регион МЕГА ЧАРТа</th><th scope="col">Площадки и регионы их чартов</th></tr></thead>
+        <tbody>${megaList}</tbody>
+      </table>` : '');
     return put(html, 'FUPD', updated ? 'Обновлено ' + esc(msk(updated)) : '');
   };
 
@@ -195,7 +215,7 @@ for(const s of document.querySelectorAll('.hs')){
       ? `МЕГА ЧАРТ: ТОП-${pg.count} песен <span>${esc(CTRY_GEN[c])}</span>`
       : `Чарт ${esc(PLAT_GEN[p])}: ТОП-${pg.count} песен <span>${esc(CTRY_GEN[c])}</span>`;
     const h1Text = h1.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
-    const mp = megaPlats(c).map(x => PLAT[x]);
+    const mp = megaPlats(megaSources(c)).map(x => PLAT[x]);
     const title = isMega ? `${h1Text} по всем сервисам | Музыкальные чарты` : `${h1Text} | Музыкальные чарты`;
     const desc = isMega
       ? `МЕГА ЧАРТ ${CTRY_GEN[c]}: ТОП-${pg.count} песен по всем сервисам сразу — ${mp.join(', ')}. №1 — ${no1}. Обновлено ${ymd(pg.date)}.`
@@ -273,4 +293,4 @@ function pagesData(charts, meta, old) {
   return { updated: meta.updated || new Date().toISOString(), stats_from: meta.stats_from || '', top_days_from: meta.top_days_from || '', sources };
 }
 
-module.exports = { buildPages, pagesData, url, slug };
+module.exports = { buildPages, pagesData, url, slug, inMegaRegion };
