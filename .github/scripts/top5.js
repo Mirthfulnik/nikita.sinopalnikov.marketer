@@ -10,15 +10,13 @@
 
 const fs = require('fs');
 const path = require("path");
-const { buildPages, pagesData } = require("./pages.js");
+const { buildPages, pagesData, inMegaRegion } = require("./pages.js");
 
 const PLAT = { vk_music: 'VK Музыка', yandex_music: 'Яндекс Музыка', zvuk: 'Звук', kion_music: 'КИОН Музыка', apple_music: 'Apple Music', spotify: 'Spotify', shazam: 'Shazam', youtube_music: 'YouTube Music' };
 const ORDER = Object.keys(PLAT);
 const CTRY = { global: 'Мир', cis: 'СНГ', az: 'Азербайджан', am: 'Армения', by: 'Беларусь', ge: 'Грузия', kz: 'Казахстан', kg: 'Киргизия', md: 'Молдова', ru: 'Россия', tj: 'Таджикистан', tm: 'Туркменистан', uz: 'Узбекистан', ua: 'Украина' };
 // Сначала Мир и СНГ, потом страны по алфавиту.
 const REGIONS = ['global', 'cis', ...Object.keys(CTRY).filter(c => c !== 'global' && c !== 'cis').sort((a, b) => CTRY[a].localeCompare(CTRY[b], 'ru'))];
-// В СНГ входят общий чарт СНГ, Россия и страны Содружества.
-const CIS = ['cis', 'ru', 'kz', 'by', 'uz', 'kg', 'tj', 'tm', 'am', 'az', 'md'];
 const DEFAULT_REGION = 'ru';   // какая вкладка открыта без JS (и для поисковиков)
 const MIN_PLATFORMS = 3;       // меньше сервисов во всех чартах — не обновляем, оставляем прежний блок
 const FIELDS = ['position', 'prev_position', 'peak_position', 'track', 'artist', 'label', 'streams', 'top_days', 'cover', 'status', 'debut_date', 'debut_position', 'chart_days', 'no1_days'];
@@ -86,7 +84,7 @@ function computeMega(charts, old, now) {
   const prevDay = !old ? null : old.date < D ? old.date : (old.prev_date || null);
   const out = { updated: now.toISOString(), date: D, prev_date: prevDay, from: (old && old.from) || D, regions: {}, hist: {} };
   for (const r of REGIONS) {
-    const cs = charts.filter(c => (r === 'cis' ? CIS.includes(c.country) : c.country === r));
+    const cs = charts.filter(c => inMegaRegion(r, c.country));
     if (new Set(cs.map(c => c.platform)).size < MEGA_MIN_PLATFORMS) continue;
     const list = rank(cs).slice(0, MEGA_SIZE);
     const H = (old && old.hist && old.hist[r]) || {}, NH = {};
@@ -114,7 +112,7 @@ function computeMega(charts, old, now) {
 function compute(charts) {
   const out = {};
   for (const r of REGIONS) {
-    const cs = charts.filter(c => (r === 'cis' ? CIS.includes(c.country) : c.country === r));
+    const cs = charts.filter(c => inMegaRegion(r, c.country));
     if (cs.length) out[r] = build(cs);
   }
   return out;

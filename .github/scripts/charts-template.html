@@ -74,6 +74,12 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;white-space:n
 .chip[aria-current="page"]{background:var(--black);color:var(--white);border-color:var(--black)}
 .chip.mega[aria-current="page"]{background:var(--orange);border-color:var(--orange);color:var(--black)}
 #svcList a{color:inherit}
+.data-table th[scope="row"]{font-size:inherit;letter-spacing:normal;text-transform:none;color:inherit;vertical-align:top}
+.data-table td{vertical-align:top}
+.mega-sources a{color:inherit}
+.mega-sources ul{list-style:none;margin:0;padding:0}
+.mega-sources li+li{margin-top:6px}
+@media(max-width:520px){.data-table th,.data-table td{padding:8px 5px;letter-spacing:normal;overflow-wrap:anywhere}}
 /* Выбор региона — оранжевое слово со стрелкой, как раньше в ТОП-5; поверх лежит прозрачный список */
 .rsel{position:relative;display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-family:var(--f-disp);font-weight:600;font-size:clamp(18px,1.9vw,22px);line-height:1;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;cursor:pointer;min-height:44px;transition:color .2s}
 .rsel::after{content:"▾";font-size:.7em}
@@ -348,19 +354,33 @@ footer .wrap{align-items:center}
   <div style="margin-top:20px">
     <details><summary>Старт сбора статистики<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
       <div class="kv"><span><b>13.11.2026</b><i>начало истории</i></span><span><b id="upd"><!--UPD--><!--/UPD--></b><i>последнее обновление, МСК</i></span></div>
-      <p>История чартов России есть с ноября: VK Музыка — с 13.11.2026, Звук — с 15.11.2026, Яндекс Музыка — с 16.11.2026. Остальные чарты собираются с 10.12.2026, КИОН Музыка — с 11.12.2026, YouTube Music — с недели по 10.12.2026.</p>
-      <p>Чарты обновляются по мере выхода новых версий: VK Музыка примерно раз в 4 часа, YouTube Music раз в неделю (чарт по просмотрам за неделю, неделя заканчивается в четверг), остальные сервисы раз в сутки.</p>
+      <table class="data-table" aria-label="История и частота обновления чартов">
+        <thead><tr><th scope="col">Площадка</th><th scope="col">Начало истории</th><th scope="col">Частота обновления</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">VK Музыка</th><td>13.11.2026 (Россия)</td><td>Примерно раз в 4 часа</td></tr>
+          <tr><th scope="row">Звук</th><td>15.11.2026 (Россия)</td><td>Раз в сутки</td></tr>
+          <tr><th scope="row">Яндекс Музыка</th><td>16.11.2026 (Россия)</td><td>Раз в сутки</td></tr>
+          <tr><th scope="row">Apple Music, Shazam, Spotify</th><td>10.12.2026</td><td>Раз в сутки</td></tr>
+          <tr><th scope="row">YouTube Music</th><td>Неделя по 10.12.2026</td><td>Раз в неделю. Рейтинг по просмотрам, неделя заканчивается в четверг.</td></tr>
+          <tr><th scope="row">КИОН Музыка</th><td>11.12.2026</td><td>Раз в сутки</td></tr>
+        </tbody>
+      </table>
     </div></details>
     <details><summary>Охват<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
       <div class="kv"><span><b id="cnt"><!--CNT--><!--/CNT--></b><i>чартов на сайте</i></span><span><b id="regs"><!--REGS--><!--/REGS--></b><i>регионов</i></span><span><b id="svc"><!--SVC--><!--/SVC--></b><i>сервисов</i></span></div>
-      <p id="svcList"><!--LIST--><!--/LIST--></p>
+      <table class="data-table" aria-label="Регионы по площадкам">
+        <thead><tr><th scope="col">Площадка</th><th scope="col">Регионы</th></tr></thead>
+        <tbody id="svcList"><!--LIST--><!--/LIST--></tbody>
+      </table>
     </div></details>
     <details id="mega-how"><summary>Как считается МЕГА ЧАРТ<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
       <p>За каждое место в чарте сервиса трек получает очки: 1-е место — 100 очков, 100-е — 1. Очки по всем сервисам региона складываются. Если у сервиса в регионе несколько чартов (например, в СНГ), берётся их среднее, чтобы каждый сервис весил одинаково. При равенстве очков выше тот, кто есть на большем числе площадок.</p>
       <p>МЕГА ЧАРТ собирается для регионов, где есть данные хотя бы двух сервисов, и пересчитывается несколько раз в день. Первые пять мест — это ТОП-5 треков по всем площадкам. История мест (прошлое место, пик, дни в чарте) ведётся с 12.12.2026.</p>
+      <!--MEGASOURCES--><!--/MEGASOURCES-->
     </div></details>
     <details><summary>Источники<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
       <p>Все позиции взяты из открытых источников: публичных чартов и плейлистов Apple Music, Spotify, Shazam, YouTube Music, Яндекс Музыки, VK Музыки, Звука и КИОН Музыки. Лейблы и обложки определяются по открытым данным Deezer, Apple Music, Яндекс Музыки и VK Музыки.</p>
+      <p>У некоторых треков может отображаться обложка другого релиза. Чтобы уточнить, какая запись попала в чарт, воспользуйтесь инструментом <a href="/isrc/">«Поиск ISRC трека»</a>.</p>
     </div></details>
     <details><summary>Правообладатели<span class="chev" aria-hidden="true">↓</span></summary><div class="body">
       <p>Сайт не связан с Apple, Spotify, Shazam, YouTube (Google), Яндексом, VK, Звуком, МТС и Deezer. Названия сервисов и треков принадлежат их владельцам.</p>
