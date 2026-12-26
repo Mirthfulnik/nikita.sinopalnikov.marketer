@@ -338,7 +338,7 @@ footer .wrap{align-items:center}
 </div></section>
 
 <!--CHART--><section style="padding-bottom:64px"><div class="wrap">
-  <div class="chead"><span id="capDate"><!--CAP--><!--/CAP--></span></div>
+  <div class="chead"><span id="capDate"><!--CAP--><!--/CAP--></span><small id="chartCollected" style="display:block"><!--COLLECTED--><!--/COLLECTED--></small></div>
   <ol class="chart" id="chart"><!--ROWS--><!--/ROWS--></ol>
   <div class="more"><!--MORE--><!--/MORE--></div>
 </div></section><!--/CHART-->
@@ -543,6 +543,7 @@ if(more)more.addEventListener('click',()=>{
     const c={...CTX,date:s.chart_date||CTX.date,first:rows.length>1&&rows.every(r=>r[1]==null)};
     list.innerHTML=rows.map((r,i)=>makeRow(r,i,c)).join('');
     if(s.chart_date&&s.chart_date!==CTX.date)$('capDate').textContent=$('capDate').textContent.replace(fmtDate(CTX.date),fmtDate(s.chart_date));
+    $('chartCollected').textContent = /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(s.collected_at || '') ? `Снимок от ${fmtDate(s.collected_at)} МСК` : '';
   }).catch(()=>{ev('chart_load_error',evp);const l=list.querySelector('.ldr');if(l)l.remove();more.hidden=false;more.textContent='Не удалось загрузить. Попробовать ещё раз'});
 });
 

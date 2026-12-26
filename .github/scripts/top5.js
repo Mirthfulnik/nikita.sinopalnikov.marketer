@@ -187,8 +187,13 @@ async function fromApps() {
   for (const s of srcs) {
     try {
       const d = await get({ platform: s.platform, country: s.country });
-      charts.push({ platform: s.platform, country: s.country, chart_date: s.chart_date, rows: norm((d.source && d.source.rows) || [], d.fields),
-        stats_from: (d.source && d.source.stats_from) || '', top_days_from: (d.source && d.source.top_days_from) || '' });
+      const snapshot = d.source;
+      if (!snapshot || snapshot.platform !== s.platform || snapshot.country !== s.country || !snapshot.chart_date || !snapshot.rows?.length) {
+        throw new Error('Ответ не содержит снимка запрошенного чарта');
+      }
+      charts.push({ platform: snapshot.platform, country: snapshot.country, chart_date: snapshot.chart_date,
+        collected_at: snapshot.collected_at || '', rows: norm(snapshot.rows, d.fields),
+        stats_from: snapshot.stats_from || '', top_days_from: snapshot.top_days_from || '' });
     } catch (e) { console.warn(`${s.platform}/${s.country}: ${e.message}`); }
   }
   charts.meta = { updated: index.updated, stats_from: index.stats_from, top_days_from: index.top_days_from };
