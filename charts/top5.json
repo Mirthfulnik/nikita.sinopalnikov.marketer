@@ -335,11 +335,6 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/9c0145ee1222036f97916e2a78d906dd/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Сгореть",
-   "artist": "NAVAI",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
-  },
-  {
    "track": "Не виновен",
    "artist": "ICEGERGERT, A-THIS 52",
    "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
@@ -348,6 +343,11 @@
    "track": "Нравишься",
    "artist": "Чёрный капитал, Елена Народная",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/1f/03/111f03ac-bc22-9fa2-b90e-bea60d147881/0.jpg/300x300bb.jpg"
+  },
+  {
+   "track": "Сгореть",
+   "artist": "NAVAI",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2e1e8bf5cabd5c29aab7439d12250a83/250x250-000000-80-0-0.jpg"
   }
  ],
  "ua": [
