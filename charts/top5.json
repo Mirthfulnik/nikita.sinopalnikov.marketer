@@ -124,14 +124,14 @@
    "cover": "https://sun1-19.vkuserphoto.ru/impg/Iem7osvEcSmIDHbcpiXy_KsgEDwBQqy_coOjkw/KbE4ay2TtPs.jpg?size=300x300&quality=95&sign=9311aab7253e8e9e9f4fce90e4353d4e&c_uniq_tag=zG5U-QH47-1_P7a-Lx680E7hG-3VGwR47ZW-y-3yr8E&type=audio"
   },
   {
+   "track": "Не виновен",
+   "artist": "ICEGERGERT, A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
    "track": "Земляк",
    "artist": "Koss & ПЛУТТО",
    "cover": "https://cdn-images.dzcdn.net/images/cover/ffb552bbdd4151956d49d85822443424/250x250-000000-80-0-0.jpg"
-  },
-  {
-   "track": "Украсть тебя",
-   "artist": "МАЯК X",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/00ba9e36fb230e7403ee50a83fbd9fb6/250x250-000000-80-0-0.jpg"
   }
  ],
  "ge": [
@@ -163,6 +163,11 @@
  ],
  "kz": [
   {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
    "track": "Гранатовый",
    "artist": "Соня Белькевич",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a2/9d/c5/a29dc594-11a8-3846-3fd6-6364a90fbecf/cover.jpg/300x300bb.jpg"
@@ -181,11 +186,6 @@
    "track": "Нас укроет ночь",
    "artist": "MACAN & Kiliana",
    "cover": "https://sun1-19.vkuserphoto.ru/impg/Iem7osvEcSmIDHbcpiXy_KsgEDwBQqy_coOjkw/KbE4ay2TtPs.jpg?size=300x300&quality=95&sign=9311aab7253e8e9e9f4fce90e4353d4e&c_uniq_tag=zG5U-QH47-1_P7a-Lx680E7hG-3VGwR47ZW-y-3yr8E&type=audio"
-  },
-  {
-   "track": "Не виновен",
-   "artist": "Icegergert & A-THIS 52",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
   }
  ],
  "kg": [
@@ -362,19 +362,19 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/33c97c948128a5734cfe8ad0d5c54134/250x250-000000-80-0-0.jpg"
   },
   {
+   "track": "Не виновен",
+   "artist": "Icegergert & A-THIS 52",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/f4413127251aec15622340f646b4d336/250x250-000000-80-0-0.jpg"
+  },
+  {
    "track": "Flower In A Hurricane",
    "artist": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
    "cover": "https://cdn-images.dzcdn.net/images/cover/8772a255e44ebb7acdb7d6ca5030ed5f/250x250-000000-80-0-0.jpg"
   },
   {
-   "track": "Shotta's.",
-   "artist": "Season 25",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/00c3dfa99e8ddbd978acf0437af2d9f6/250x250-000000-80-0-0.jpg"
-  },
-  {
-   "track": "Мадонна",
-   "artist": "Наталія Могилевська & Максим Бородін",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c0/aa/a4/c0aaa4df-dc99-a0d7-1f1b-6a05772b11f4/cover.jpg/300x300bb.jpg"
+   "track": "БУСИ",
+   "artist": "PANI BABLOVSKA",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/22050a08fedbe80ed15af30d1b49f99a/250x250-000000-80-0-0.jpg"
   }
  ]
 }
